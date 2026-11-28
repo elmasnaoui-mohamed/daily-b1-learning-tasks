@@ -84,7 +84,7 @@ export function createTelcApp({ root, headerRoot, entryLink, showToast = () => {
       const [b1, b2] = await Promise.all([loadLevel("B1"), loadLevel("B2")]);
       if (token !== renderToken) return;
       root.innerHTML = renderLevelSelector(b1, b2, state);
-      document.title = "TELC Prüfungsstudio | Deutsch mit Mira";
+      document.title = "TELC Prüfungsstudio | Deutsch mit Rinkute";
       return;
     }
 
@@ -93,7 +93,7 @@ export function createTelcApp({ root, headerRoot, entryLink, showToast = () => {
 
     if (!route.area) {
       root.innerHTML = renderDashboard(route.level, data, state);
-      document.title = `TELC ${route.level} | Deutsch mit Mira`;
+      document.title = `TELC ${route.level} | Deutsch mit Rinkute`;
       return;
     }
 

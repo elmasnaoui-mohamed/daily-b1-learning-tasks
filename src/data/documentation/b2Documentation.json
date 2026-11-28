@@ -5740,5 +5740,869 @@
       "middle_represented": true,
       "end_represented": true
     }
+  },
+  {
+    "level": "B2",
+    "lesson_id": 21,
+    "video_id": "ykMYYgmVNQw",
+    "source_type": "captions",
+    "source_language": "ar+de",
+    "review_status": "source_partial",
+    "source_duration_seconds": 885,
+    "editorial_enrichment": true,
+    "reading_time_minutes": 14,
+    "summary": "تصف صيغة Konjunktiv II der Vergangenheit ما كان يمكن أن يحدث في الماضي لو تغيّر شرط أو قرار، أو ما تمنّينا حدوثه. يتتبّع الشرح أمثلة الفيديو المتحقّق منها، ويقدّم بعد ذلك قواعد وتمارين إضافية من إعداد التطبيق.",
+    "video_outline": [
+      {
+        "heading": "ماذا لو جرى الماضي بطريقة أخرى؟",
+        "summary": "تبدأ المعلّمة بموقف طالب لم ينجح في الامتحان ويتمنى لو درس أكثر. ثم تميّز بين ما وقع فعلًا وما نتخيّل أنه كان يمكن أن يحدث.",
+        "timestamp": "00:00",
+        "origin": "video"
+      },
+      {
+        "heading": "من Perfekt إلى Konjunktiv II",
+        "summary": "الخطوة الأولى هي النظر إلى المساعد في Perfekt: إذا كان haben نستعمل hätte، وإذا كان sein نستعمل wäre. لا نغيّر Partizip II. تتدرّب المعلّمة على التحويل مع تفويت القطار ونسيان المفتاح والسقوط.",
+        "timestamp": "01:39",
+        "origin": "video"
+      },
+      {
+        "heading": "الشرط والنتيجة مع wenn",
+        "summary": "تشرح المعلّمة مثالين: لو أكلت أقلّ أمس لنامت أفضل، ولو كان عندها وقت أكثر لرافقت الآخرين. تبدأ الجملة بـ wenn ويأتي المساعد المصرّف في آخر جملة الشرط؛ بعد الفاصلة يبدأ الجزء الثاني بالمساعد ثم الفاعل. لاحظ اختلاف المساعد بين امتلاك الوقت والذهاب مع الآخرين.",
+        "timestamp": "04:07",
+        "origin": "video"
+      },
+      {
+        "heading": "تطبيقات التحويل والترجمة وملء الفراغ",
+        "summary": "تطلب المعلّمة تحويل سؤال الوقت والزيارة إلى افتراض في الماضي، ثم ترجمة شرط الدعوة والمجيء بسرور، ثم إكمال جملة عن ضبط المنبّه. تنبّه إلى أن verschlafen يأخذ haben حتى لو وصف التأخّر بسبب النوم.",
+        "timestamp": "08:13",
+        "origin": "video"
+      },
+      {
+        "heading": "التمنّي بشأن الماضي",
+        "summary": "تعود المعلّمة إلى الندم على عدم الدراسة بما يكفي، وتوضح أن doch تقوّي التمنّي وأن الفعل المساعد يأتي أولًا في هذه الصيغة. تعرض مواقف شحن الهاتف وضبط المنبّه ومرافقة الآخرين، ثم تترك تمنّي البقاء في المنزل للتعليقات.",
+        "timestamp": "11:26",
+        "origin": "video"
+      },
+      {
+        "heading": "تطبيقات يومية وحدود القاعدة",
+        "summary": "في آخر الفيديو أمثلة عن الامتحان والحافلة والانتظار والإصغاء والمظلّة. تشير المعلّمة عند 14:20 إلى أن Modalverben تحتاج بناءً مختلفًا وتؤجلها إلى الدرس التالي. شرحها في قسم القواعد أدناه إضافة تعليمية.",
+        "timestamp": "13:14",
+        "origin": "video"
+      }
+    ],
+    "learning_objectives": [
+      "اختيار hätte أو wäre وتصريفهما مع جميع الضمائر.",
+      "التمييز بين الخبر والافتراض، وبين الافتراض الحاضر والماضي.",
+      "تركيب الشرط والنتيجة والتمنّي مع ترتيب الأفعال الصحيح.",
+      "استخدام الأفعال الناقصة في الافتراض الماضي وتصحيح الأخطاء الشائعة."
+    ],
+    "grammar_rules": [
+      {
+        "rule": "استعمال الصيغة",
+        "explanation": "تصف قرارًا أو شرطًا أو نتيجة نتخيّلها على خلاف ما حدث، وقد تُستخدم للندم أو لتقييم فرصة فائتة. في الماضي تقول hätte Zeit gehabt، أما hätte Zeit وحدها فتدل غالبًا على الحاضر. السياق الزمني هو الذي يحسم المعنى.",
+        "pattern": "Ich hätte mehr Zeit gehabt. / Ich hätte jetzt mehr Zeit.",
+        "origin": "editorial_clarification"
+      },
+      {
+        "rule": "البناء مع haben",
+        "explanation": "إذا كان Perfekt يستعمل haben فاستعمل hätte مصرّفًا مع Partizip II للفعل الأساسي. صرّف المساعد وحده حسب الفاعل. ينطبق ذلك على معظم الأفعال المتعدية والمنعكسة.",
+        "pattern": "Sie hat sich beeilt. → Sie hätte sich beeilt.",
+        "origin": "editorial_clarification"
+      },
+      {
+        "rule": "البناء مع sein",
+        "explanation": "إذا كان Perfekt يستعمل sein فاستعمل wäre مصرّفًا. هذا شائع مع أفعال انتقال الفاعل وتغيّر حالته، ويشمل bleiben و sein و werden. راجع استعمال الفعل في السياق عند الشك.",
+        "pattern": "Wir sind angekommen. → Wir wären angekommen.",
+        "origin": "editorial_clarification"
+      },
+      {
+        "rule": "ترتيب الجملة الرئيسية",
+        "explanation": "الفعل المساعد المصرّف في الموضع الثاني بعد العنصر الأول، وPartizip II قرب نهاية الجملة. قد يكون العنصر الأول ظرفًا أو جملة شرط كاملة.",
+        "pattern": "Ohne Hilfe hätte ich den Bericht nicht geschrieben.",
+        "origin": "editorial_clarification"
+      },
+      {
+        "rule": "ترتيب جملة wenn",
+        "explanation": "تتقدّم wenn ويأتي Partizip II قبل الفعل المساعد في النهاية. افصل الشرط والنتيجة بفاصلة. إذا قدّمت الشرط، تبدأ النتيجة بالفعل المصرّف. إذا أخّرت الشرط، تُرتّب النتيجة مثل أي جملة رئيسية.",
+        "pattern": "Wenn es nicht geregnet hätte, wären wir spazieren gegangen.",
+        "origin": "editorial_clarification"
+      },
+      {
+        "rule": "الندم والأمنيات",
+        "explanation": "يمكن استعمال جملة wenn مستقلة أو البدء بالمساعد مباشرة. تضيف doch أو nur نبرة التمنّي. قارن الندم على قرار سابق بالوصف الخبري لما حدث فعلًا.",
+        "pattern": "Wäre ich doch früher losgegangen!",
+        "origin": "editorial_clarification"
+      },
+      {
+        "rule": "النتيجة الافتراضية",
+        "explanation": "تختار زمن النتيجة بحسب معناها. قد يكون الشرط والنتيجة ماضيين، أو تكون النتيجة الحالية مرتبطة بشرط ماضٍ. يمكن أيضًا التعبير عن الشرط بعبارة ohne أو sonst إذا كان السياق واضحًا.",
+        "pattern": "Wenn ich früher gebucht hätte, hätte ich weniger bezahlt.",
+        "origin": "editorial_clarification"
+      },
+      {
+        "rule": "الأفعال الناقصة في الماضي",
+        "explanation": "إضافة تعليمية: تؤجل المعلّمة الأفعال الناقصة إلى الدرس التالي. عند وجود فعل أساسي مع Modalverb، استعمل hätte ولو كان الفعل الأساسي يأخذ sein بمفرده. استعمل مصدر الفعل الأساسي ثم مصدر الفعل الناقص (Ersatzinfinitiv). في التابعة يأتي المساعد المصرّف قبل المصدرين.",
+        "pattern": "Ich hätte gehen müssen. / wenn ich hätte gehen müssen",
+        "origin": "editorial_clarification"
+      },
+      {
+        "rule": "التمييز عن الماضي الخبري",
+        "explanation": "Perfekt و Präteritum يصفان أحداثًا في صيغة الخبر. Plusquamperfekt الخبري يستخدم hatte أو war لحدث سبق حدثًا ماضيًا آخر. في الافتراض الماضي يختلف المساعد: hätte أو wäre، مع بقاء Partizip II نفسه.",
+        "pattern": "Sie war gegangen. / Sie wäre gegangen.",
+        "origin": "editorial_clarification"
+      }
+    ],
+    "examples": [
+      {
+        "de": "Wenn ich die Anzeige früher gesehen hätte, hätte ich mich beworben.",
+        "ar": "لو رأيت الإعلان في وقت أبكر، لتقدّمت بطلب.",
+        "note": "فرصة فائتة: الفعلان يأخذان haben.",
+        "origin": "editorial_clarification"
+      },
+      {
+        "de": "Hätte ich doch den Termin bestätigt!",
+        "ar": "ليتني أكّدت الموعد!",
+        "note": "تمنٍّ في الماضي بصيغة تبدأ بالفعل المساعد.",
+        "origin": "editorial_clarification"
+      },
+      {
+        "de": "Wenn wir früher losgefahren wären, hätten wir den Anschluss erreicht.",
+        "ar": "لو انطلقنا أبكر، لأدركنا وسيلة النقل التالية.",
+        "note": "الشرط مع sein والنتيجة مع haben.",
+        "origin": "editorial_clarification"
+      },
+      {
+        "de": "Das Team hätte die Frist eingehalten, wenn es die Aufgaben früher verteilt hätte.",
+        "ar": "لالتزم الفريق بالموعد النهائي لو وزّع المهام مبكرًا.",
+        "note": "يمكن تقديم النتيجة ثم إلحاق الشرط بها.",
+        "origin": "editorial_clarification"
+      },
+      {
+        "de": "Ich hätte dir Bescheid sagen sollen.",
+        "ar": "كان ينبغي أن أخبرك.",
+        "note": "sagen sollen مصدران بعد hätte.",
+        "origin": "editorial_clarification"
+      },
+      {
+        "de": "Wenn ich länger hätte bleiben können, hätte ich dir geholfen.",
+        "ar": "لو استطعت البقاء مدة أطول، لساعدتك.",
+        "note": "في الجملة التابعة يأتي hätte قبل المصدرين.",
+        "origin": "editorial_clarification"
+      },
+      {
+        "de": "Wenn sie gestern früher eingeschlafen wäre, wäre sie jetzt nicht so müde.",
+        "ar": "لو نامت أبكر أمس، لما كانت متعبة الآن.",
+        "note": "شرط ماضٍ ونتيجة حاضرة: wäre مع الصفة لا يحتاج إلى Partizip II.",
+        "origin": "editorial_clarification"
+      },
+      {
+        "de": "Ohne deine Nachricht hätte ich den Schlüssel vergessen.",
+        "ar": "لولا رسالتك لنسيت المفتاح.",
+        "note": "ohne + Akkusativ يعبّر هنا عن شرط ضمني.",
+        "origin": "editorial_clarification"
+      },
+      {
+        "de": "An deiner Stelle hätte ich um mehr Zeit gebeten.",
+        "ar": "لو كنت مكانك، لطلبت مزيدًا من الوقت.",
+        "note": "صيغة مفيدة لتقييم قرار سابق.",
+        "origin": "editorial_clarification"
+      },
+      {
+        "de": "Wenn wir doch in der Nähe geblieben wären!",
+        "ar": "ليتنا بقينا قريبين!",
+        "note": "تمنٍّ ماضٍ بصيغة wenn مستقلة.",
+        "origin": "editorial_clarification"
+      }
+    ],
+    "tables": [
+      {
+        "title": "تصريف hätte و wäre",
+        "headers": [
+          "الضمير",
+          "haben",
+          "sein"
+        ],
+        "rows": [
+          [
+            "ich",
+            "hätte",
+            "wäre"
+          ],
+          [
+            "du",
+            "hättest",
+            "wärst"
+          ],
+          [
+            "er / sie / es",
+            "hätte",
+            "wäre"
+          ],
+          [
+            "wir",
+            "hätten",
+            "wären"
+          ],
+          [
+            "ihr",
+            "hättet",
+            "wärt"
+          ],
+          [
+            "sie / Sie",
+            "hätten",
+            "wären"
+          ]
+        ]
+      },
+      {
+        "title": "اختيار الفعل المساعد",
+        "headers": [
+          "قاعدة Perfekt",
+          "مثال",
+          "صيغة الافتراض"
+        ],
+        "rows": [
+          [
+            "haben: معظم الأفعال، ومنها الأفعال المتعدية والمنعكسة",
+            "hat gearbeitet / hat sich beeilt",
+            "hätte gearbeitet / hätte sich beeilt"
+          ],
+          [
+            "sein: أفعال كثيرة تدل على انتقال أو تغيّر حالة",
+            "ist gefahren / ist eingeschlafen",
+            "wäre gefahren / wäre eingeschlafen"
+          ],
+          [
+            "sein: الأفعال sein و bleiben و werden",
+            "ist geblieben",
+            "wäre geblieben"
+          ],
+          [
+            "السياق النحوي قد يغيّر الاختيار",
+            "ist nach Berlin gefahren / hat den Wagen gefahren",
+            "wäre nach Berlin gefahren / hätte den Wagen gefahren"
+          ]
+        ]
+      },
+      {
+        "title": "بناء الجملة",
+        "headers": [
+          "البناء",
+          "الصيغة",
+          "مثال"
+        ],
+        "rows": [
+          [
+            "الجملة الرئيسية",
+            "عنصر أول + مساعد مصرّف + بقية الجملة + Partizip II",
+            "Gestern hätte ich den Vertrag unterschrieben."
+          ],
+          [
+            "الجملة التابعة",
+            "wenn + الفاعل + بقية الجملة + Partizip II + المساعد",
+            "wenn ich den Vertrag unterschrieben hätte"
+          ],
+          [
+            "الشرط في أول الجملة",
+            "Wenn-Satz, + المساعد المصرّف + الفاعل",
+            "Wenn ich Zeit gehabt hätte, hätte ich unterschrieben."
+          ],
+          [
+            "تمنٍّ أو ندم",
+            "Wenn + … + doch / nur + Partizip II + المساعد",
+            "Wenn ich doch früher angefangen hätte!"
+          ],
+          [
+            "فعل ناقص مع فعل آخر",
+            "hätte + مصدر الفعل الأساسي + مصدر الفعل الناقص",
+            "Ich hätte früher anfangen sollen."
+          ]
+        ]
+      },
+      {
+        "title": "الحقيقة والافتراض في الحاضر والماضي",
+        "headers": [
+          "الدلالة",
+          "الصيغة",
+          "مثال"
+        ],
+        "rows": [
+          [
+            "خبر عن الماضي",
+            "Indikativ Perfekt",
+            "Ich habe den Zug verpasst."
+          ],
+          [
+            "خبر عن حدث أسبق في الماضي",
+            "Indikativ Plusquamperfekt",
+            "Ich hatte den Zug schon verpasst."
+          ],
+          [
+            "افتراض في الحاضر",
+            "Konjunktiv II der Gegenwart",
+            "Wenn ich Zeit hätte, würde ich mitkommen."
+          ],
+          [
+            "افتراض في الماضي",
+            "Konjunktiv II der Vergangenheit",
+            "Wenn ich Zeit gehabt hätte, wäre ich mitgekommen."
+          ]
+        ]
+      },
+      {
+        "title": "ترتيب الأفعال مع Modalverben",
+        "headers": [
+          "نوع الجملة",
+          "الصيغة",
+          "مثال"
+        ],
+        "rows": [
+          [
+            "رئيسية",
+            "hätte … Infinitiv + Modalinfinitiv",
+            "Sie hätte länger bleiben können."
+          ],
+          [
+            "تابعة",
+            "المساعد قبل المصدرين: hätte + Infinitiv + Modalinfinitiv",
+            "wenn sie länger hätte bleiben können"
+          ],
+          [
+            "فعل ناقص دون مصدر تابع",
+            "يمكن استعمال Partizip II للفعل الناقص",
+            "Das hätte ich nicht gekonnt."
+          ]
+        ]
+      },
+      {
+        "title": "صحيح أم خطأ؟",
+        "headers": [
+          "غير صحيح في السياق",
+          "التصحيح",
+          "السبب"
+        ],
+        "rows": [
+          [
+            "Ich hätte nach Hause gegangen.",
+            "Ich wäre nach Hause gegangen.",
+            "gehen يأخذ sein."
+          ],
+          [
+            "Ich hätte das Buch gelest.",
+            "Ich hätte das Buch gelesen.",
+            "Partizip II من lesen هو gelesen."
+          ],
+          [
+            "wenn ich hätte mehr gelernt",
+            "wenn ich mehr gelernt hätte",
+            "المساعد في نهاية الجملة التابعة العادية."
+          ],
+          [
+            "Wenn ich mehr gelernt hätte, ich hätte bestanden.",
+            "Wenn ich mehr gelernt hätte, hätte ich bestanden.",
+            "جملة الشرط تشغل الموضع الأول."
+          ],
+          [
+            "Ich hätte länger geblieben können.",
+            "Ich hätte länger bleiben können.",
+            "مع Modalverb نستخدم مصدرين."
+          ]
+        ]
+      }
+    ],
+    "vocabulary": [
+      {
+        "de": "die Gelegenheit verpassen",
+        "ar": "تفويت الفرصة",
+        "note": "Ich hätte die Gelegenheit beinahe verpasst.",
+        "origin": "editorial_clarification"
+      },
+      {
+        "de": "sich bewerben um + Akkusativ",
+        "ar": "يتقدّم بطلب للحصول على",
+        "note": "Ich hätte mich um die Stelle beworben.",
+        "origin": "editorial_clarification"
+      },
+      {
+        "de": "Bedauern ausdrücken",
+        "ar": "يعبّر عن الندم أو الأسف",
+        "note": "Mit „Hätte ich doch …!“ kann man Bedauern ausdrücken.",
+        "origin": "editorial_clarification"
+      },
+      {
+        "de": "die Frist einhalten",
+        "ar": "يلتزم بالموعد النهائي",
+        "note": "Wir hätten die Frist einhalten können.",
+        "origin": "editorial_clarification"
+      },
+      {
+        "de": "Bescheid sagen",
+        "ar": "يخبر أحدًا أو يُعلمه",
+        "note": "Du hättest mir Bescheid sagen können.",
+        "origin": "editorial_clarification"
+      },
+      {
+        "de": "den Anschluss erreichen",
+        "ar": "يدرك وسيلة النقل التالية",
+        "note": "Wir hätten den Anschluss erreicht.",
+        "origin": "editorial_clarification"
+      },
+      {
+        "de": "um etwas bitten",
+        "ar": "يطلب شيئًا",
+        "note": "Ich hätte um Hilfe gebeten.",
+        "origin": "editorial_clarification"
+      },
+      {
+        "de": "sich beeilen",
+        "ar": "يستعجل",
+        "note": "Wenn ich mich beeilt hätte, wäre ich pünktlich gewesen.",
+        "origin": "editorial_clarification"
+      },
+      {
+        "de": "rechtzeitig",
+        "ar": "في الوقت المناسب",
+        "note": "Sie wäre rechtzeitig angekommen.",
+        "origin": "editorial_clarification"
+      },
+      {
+        "de": "etwas rückgängig machen",
+        "ar": "يتراجع عن شيء أو يعكس أثره",
+        "note": "Ich hätte die Buchung gern rückgängig gemacht.",
+        "origin": "editorial_clarification"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "wrong": "Ich hätte nach Hause gegangen.",
+        "correct": "Ich wäre nach Hause gegangen.",
+        "explanation": "gehen يأخذ sein.",
+        "origin": "editorial_clarification"
+      },
+      {
+        "wrong": "Ich hätte das Buch gelest.",
+        "correct": "Ich hätte das Buch gelesen.",
+        "explanation": "Partizip II من lesen هو gelesen.",
+        "origin": "editorial_clarification"
+      },
+      {
+        "wrong": "wenn ich hätte mehr gelernt",
+        "correct": "wenn ich mehr gelernt hätte",
+        "explanation": "المساعد في نهاية الجملة التابعة العادية.",
+        "origin": "editorial_clarification"
+      },
+      {
+        "wrong": "Wenn ich mehr gelernt hätte, ich hätte bestanden.",
+        "correct": "Wenn ich mehr gelernt hätte, hätte ich bestanden.",
+        "explanation": "جملة الشرط تشغل الموضع الأول.",
+        "origin": "editorial_clarification"
+      },
+      {
+        "wrong": "Ich hätte länger geblieben können.",
+        "correct": "Ich hätte länger bleiben können.",
+        "explanation": "مع Modalverb نستخدم مصدرين.",
+        "origin": "editorial_clarification"
+      },
+      {
+        "wrong": "Wenn ich gestern mehr Zeit hätte, hätte ich die Mail geschrieben.",
+        "correct": "Wenn ich gestern mehr Zeit gehabt hätte, hätte ich die Mail geschrieben.",
+        "explanation": "عندما يتعلّق الشرط نفسه بماضٍ منتهٍ، نستخدم Zeit gehabt hätte. الشرط الحاضر له استعمال مختلف.",
+        "origin": "editorial_clarification"
+      }
+    ],
+    "chronological_sections": [
+      {
+        "heading": "ماذا لو جرى الماضي بطريقة أخرى؟",
+        "source_start": "00:00",
+        "source_end": "01:29",
+        "paragraphs": [
+          "تبدأ المعلّمة بموقف طالب لم ينجح في الامتحان ويتمنى لو درس أكثر. ثم تميّز بين ما وقع فعلًا وما نتخيّل أنه كان يمكن أن يحدث."
+        ],
+        "examples": [
+          {
+            "de": "Hätte ich doch mehr gelernt!",
+            "ar": "ليتني درست أكثر!",
+            "note": "تمنٍّ بشأن امتحان مضى، و doch تؤكّد الندم.",
+            "timestamp": "00:22",
+            "origin": "video",
+            "verified": true,
+            "highlight": "Hätte ich doch"
+          }
+        ],
+        "origin": "video"
+      },
+      {
+        "heading": "من Perfekt إلى Konjunktiv II",
+        "source_start": "01:39",
+        "source_end": "03:57",
+        "paragraphs": [
+          "الخطوة الأولى هي النظر إلى المساعد في Perfekt: إذا كان haben نستعمل hätte، وإذا كان sein نستعمل wäre. لا نغيّر Partizip II. تتدرّب المعلّمة على التحويل مع تفويت القطار ونسيان المفتاح والسقوط."
+        ],
+        "examples": [
+          {
+            "de": "Ich hätte den Zug verpasst.",
+            "ar": "كنت سأفوّت القطار.",
+            "note": "verpassen يأخذ haben؛ يتحول المساعد إلى hätte.",
+            "timestamp": "03:12",
+            "origin": "video",
+            "verified": true,
+            "highlight": "hätte"
+          },
+          {
+            "de": "Ich hätte meinen Schlüssel vergessen.",
+            "ar": "كنت سأنسى مفتاحي.",
+            "note": "vergessen هو Partizip II هنا، ويأتي في نهاية الجملة.",
+            "timestamp": "03:25",
+            "origin": "video",
+            "verified": true,
+            "highlight": "hätte"
+          }
+        ],
+        "origin": "video"
+      },
+      {
+        "heading": "الشرط والنتيجة مع wenn",
+        "source_start": "04:07",
+        "source_end": "08:03",
+        "paragraphs": [
+          "تشرح المعلّمة مثالين: لو أكلت أقلّ أمس لنامت أفضل، ولو كان عندها وقت أكثر لرافقت الآخرين. تبدأ الجملة بـ wenn ويأتي المساعد المصرّف في آخر جملة الشرط؛ بعد الفاصلة يبدأ الجزء الثاني بالمساعد ثم الفاعل. لاحظ اختلاف المساعد بين امتلاك الوقت والذهاب مع الآخرين."
+        ],
+        "examples": [
+          {
+            "de": "Wenn ich mehr Zeit gehabt hätte, wäre ich mitgekommen.",
+            "ar": "لو كان لديّ وقت أكثر، لذهبت معكم.",
+            "note": "gehabt hätte في آخر الشرط، و wäre قبل ich في النتيجة.",
+            "timestamp": "06:43",
+            "origin": "video",
+            "verified": true,
+            "highlight": "gehabt hätte"
+          }
+        ],
+        "origin": "video"
+      },
+      {
+        "heading": "تطبيقات التحويل والترجمة وملء الفراغ",
+        "source_start": "08:13",
+        "source_end": "11:18",
+        "paragraphs": [
+          "تطلب المعلّمة تحويل سؤال الوقت والزيارة إلى افتراض في الماضي، ثم ترجمة شرط الدعوة والمجيء بسرور، ثم إكمال جملة عن ضبط المنبّه. تنبّه إلى أن verschlafen يأخذ haben حتى لو وصف التأخّر بسبب النوم."
+        ],
+        "examples": [
+          {
+            "de": "Wenn ich den Wecker gestellt hätte, hätte ich nicht verschlafen.",
+            "ar": "لو ضبطت المنبّه، لما غلبني النوم وتأخّرت.",
+            "note": "gestellt hätte في نهاية الشرط، و verschlafen يأخذ haben.",
+            "timestamp": "10:47",
+            "origin": "video",
+            "verified": true,
+            "highlight": "gestellt hätte"
+          }
+        ],
+        "origin": "video"
+      },
+      {
+        "heading": "التمنّي بشأن الماضي",
+        "source_start": "11:26",
+        "source_end": "13:07",
+        "paragraphs": [
+          "تعود المعلّمة إلى الندم على عدم الدراسة بما يكفي، وتوضح أن doch تقوّي التمنّي وأن الفعل المساعد يأتي أولًا في هذه الصيغة. تعرض مواقف شحن الهاتف وضبط المنبّه ومرافقة الآخرين، ثم تترك تمنّي البقاء في المنزل للتعليقات."
+        ],
+        "examples": [
+          {
+            "de": "Hätte ich doch mein Handy aufgeladen!",
+            "ar": "ليتني شحنت هاتفي!",
+            "note": "يبدأ التمنّي بالفعل المساعد؛ الفعل المنفصل aufladen يعطي aufgeladen.",
+            "timestamp": "12:15",
+            "origin": "video",
+            "verified": true,
+            "highlight": "Hätte ich doch"
+          },
+          {
+            "de": "Wäre ich doch mit euch mitgekommen!",
+            "ar": "ليتني ذهبت معكم!",
+            "note": "mitkommen يأخذ sein؛ يبدأ التمنّي هنا بـ Wäre.",
+            "timestamp": "12:54",
+            "origin": "video",
+            "verified": true,
+            "highlight": "Wäre ich doch"
+          }
+        ],
+        "origin": "video"
+      },
+      {
+        "heading": "تطبيقات يومية وحدود القاعدة",
+        "source_start": "13:14",
+        "source_end": "14:43",
+        "paragraphs": [
+          "في آخر الفيديو أمثلة عن الامتحان والحافلة والانتظار والإصغاء والمظلّة. تشير المعلّمة عند 14:20 إلى أن Modalverben تحتاج بناءً مختلفًا وتؤجلها إلى الدرس التالي. شرحها في قسم القواعد أدناه إضافة تعليمية."
+        ],
+        "examples": [
+          {
+            "de": "Wenn ich früher aufgestanden wäre, hätte ich den Bus nicht verpasst.",
+            "ar": "لو استيقظت أبكر، لما فاتتني الحافلة.",
+            "note": "aufstehen يأخذ sein، بينما verpassen يأخذ haben.",
+            "timestamp": "13:36",
+            "origin": "video",
+            "verified": true,
+            "highlight": "aufgestanden wäre"
+          },
+          {
+            "de": "Wenn du mir Bescheid gesagt hättest, hätte ich auf dich gewartet.",
+            "ar": "لو أخبرتني، لانتظرتك.",
+            "note": "بعد الفاصلة يأتي hätte قبل الفاعل ich.",
+            "timestamp": "13:45",
+            "origin": "video",
+            "verified": true,
+            "highlight": "gesagt hättest"
+          },
+          {
+            "de": "Wenn du mir zugehört hättest, hätten wir das Problem nicht gehabt.",
+            "ar": "لو أصغيت إليّ، لما واجهنا هذه المشكلة.",
+            "note": "لاحظ hättest مع du و hätten مع wir.",
+            "timestamp": "13:54",
+            "origin": "video",
+            "verified": true,
+            "highlight": "zugehört hättest"
+          },
+          {
+            "de": "Wenn ich einen Schirm mitgenommen hätte, wäre ich nicht nass geworden.",
+            "ar": "لو أخذت معي مظلّة، لما ابتللت.",
+            "note": "mitnehmen يأخذ haben، أما werden فيأخذ sein.",
+            "timestamp": "14:04",
+            "origin": "video",
+            "verified": true,
+            "highlight": "nass geworden"
+          }
+        ],
+        "origin": "video"
+      },
+      {
+        "heading": "1. ملء الفراغ وتصريف الفعل",
+        "origin": "editorial_clarification",
+        "paragraphs": [
+          "صرّف الفعل المساعد وفق الضمير، وأكمل Partizip II عند الحاجة."
+        ],
+        "exercise": {
+          "questions": [
+            "Du ___ gestern mehr Zeit gehabt.",
+            "Ihr ___ beinahe zu spät angekommen.",
+            "Wenn wir doch zu Hause ___! (bleiben)"
+          ],
+          "editorial_answers": [
+            {
+              "de": "Du hättest gestern mehr Zeit gehabt."
+            },
+            {
+              "de": "Ihr wärt beinahe zu spät angekommen."
+            },
+            {
+              "de": "Wenn wir doch zu Hause geblieben wären!"
+            }
+          ]
+        }
+      },
+      {
+        "heading": "2. الاختيار بين hätte و wäre",
+        "origin": "editorial_clarification",
+        "paragraphs": [
+          "حدّد المساعد انطلاقًا من Perfekt ثم غيّر صيغته إلى Konjunktiv II."
+        ],
+        "exercise": {
+          "questions": [
+            "Ich ___ mich früher entschuldigt.",
+            "Sie (جمع) ___ früher aufgestanden.",
+            "Der Techniker ___ das Gerät repariert."
+          ],
+          "editorial_answers": [
+            {
+              "de": "Ich hätte mich früher entschuldigt."
+            },
+            {
+              "de": "Sie wären früher aufgestanden."
+            },
+            {
+              "de": "Der Techniker hätte das Gerät repariert."
+            }
+          ]
+        }
+      },
+      {
+        "heading": "3. التحويل من الخبر إلى الافتراض",
+        "origin": "editorial_clarification",
+        "paragraphs": [
+          "حوّل كل خبر في Perfekt إلى نتيجة ماضية افتراضية مع الحفاظ على الفاعل."
+        ],
+        "exercise": {
+          "questions": [
+            "Ich habe den Bericht gelesen.",
+            "Du bist rechtzeitig angekommen.",
+            "Sie hat sich entschuldigt.",
+            "Wir sind zu Hause geblieben.",
+            "Ihr habt die Frist eingehalten."
+          ],
+          "editorial_answers": [
+            {
+              "de": "Ich hätte den Bericht gelesen."
+            },
+            {
+              "de": "Du wärst rechtzeitig angekommen."
+            },
+            {
+              "de": "Sie hätte sich entschuldigt."
+            },
+            {
+              "de": "Wir wären zu Hause geblieben."
+            },
+            {
+              "de": "Ihr hättet die Frist eingehalten."
+            }
+          ]
+        }
+      },
+      {
+        "heading": "4. تصحيح الأخطاء",
+        "origin": "editorial_clarification",
+        "paragraphs": [
+          "صحّح الجمل وحدّد نوع الخطأ قبل فتح الإجابات."
+        ],
+        "exercise": {
+          "questions": [
+            "Ich wäre den Termin abgesagt.",
+            "Sie hätte den Schlüssel gefindet.",
+            "Wenn wir früher hätten reserviert, wir hätten einen Tisch bekommen.",
+            "Wir wären länger bleiben können.",
+            "Wenn ich gestern mehr Zeit hätte, hätte ich dir geholfen. (شرط ماضٍ)"
+          ],
+          "editorial_answers": [
+            {
+              "de": "Ich hätte den Termin abgesagt."
+            },
+            {
+              "de": "Sie hätte den Schlüssel gefunden."
+            },
+            {
+              "de": "Wenn wir früher reserviert hätten, hätten wir einen Tisch bekommen."
+            },
+            {
+              "de": "Wir hätten länger bleiben können."
+            },
+            {
+              "de": "Wenn ich gestern mehr Zeit gehabt hätte, hätte ich dir geholfen."
+            }
+          ]
+        }
+      },
+      {
+        "heading": "5. إكمال الشرط والنتيجة",
+        "origin": "editorial_clarification",
+        "paragraphs": [
+          "أكمل الجملة باستخدام الكلمات المعطاة. راقب ترتيب الأفعال عند تغيير موضع الشرط."
+        ],
+        "exercise": {
+          "questions": [
+            "Wenn der Zug pünktlich angekommen wäre, … (wir / den Anschluss / erreichen)",
+            "Ich hätte die Stelle angenommen, … (das Unternehmen / mir / mehr / anbieten)",
+            "Wenn ich früher hätte gehen können, … (ich / dich / abholen)"
+          ],
+          "editorial_answers": [
+            {
+              "de": "Wenn der Zug pünktlich angekommen wäre, hätten wir den Anschluss erreicht."
+            },
+            {
+              "de": "Ich hätte die Stelle angenommen, wenn das Unternehmen mir mehr angeboten hätte."
+            },
+            {
+              "de": "Wenn ich früher hätte gehen können, hätte ich dich abgeholt."
+            }
+          ]
+        }
+      },
+      {
+        "heading": "6. الترجمة إلى الألمانية",
+        "origin": "editorial_clarification",
+        "paragraphs": [
+          "ترجم المعنى وجِه الخطاب كما هو محدد. هذه إجابات نموذجية وتوجد صيغ صحيحة أخرى."
+        ],
+        "exercise": {
+          "questions": [
+            "ليتني قرأت العقد قبل التوقيع!",
+            "لو حجزنا مبكرًا، لدفعنا أقل.",
+            "كان ينبغي أن تخبرني أبكر. (du)"
+          ],
+          "editorial_answers": [
+            {
+              "de": "Hätte ich doch den Vertrag vor der Unterschrift gelesen!"
+            },
+            {
+              "de": "Wenn wir früher gebucht hätten, hätten wir weniger bezahlt."
+            },
+            {
+              "de": "Du hättest mir früher Bescheid sagen sollen."
+            }
+          ]
+        }
+      },
+      {
+        "heading": "7. كتابة حرة",
+        "origin": "editorial_clarification",
+        "paragraphs": [
+          "اكتب جملك أولًا، ثم قارن اختيار المساعد وترتيب الأفعال بالنماذج."
+        ],
+        "exercise": {
+          "questions": [
+            "اكتب تمنّيًا بشأن فرصة فاتتك في العمل.",
+            "اكتب شرطًا ماضيًا ونتيجته بشأن رحلة لم تسر كما خططت.",
+            "اكتب نصيحة بأثر رجعي لصديق باستخدام sollen."
+          ],
+          "editorial_answers": [
+            {
+              "de": "Hätte ich mich doch für die Stelle beworben!"
+            },
+            {
+              "de": "Wenn wir die Strecke vorher geprüft hätten, hätten wir uns nicht verfahren."
+            },
+            {
+              "de": "Du hättest die Bestätigung speichern sollen."
+            }
+          ]
+        }
+      }
+    ],
+    "quick_recap": [
+      "اتّبع Perfekt: hat → hätte، و ist → wäre، ثم أبقِ Partizip II.",
+      "الجملة الرئيسية: Ich hätte früher gebucht. في التابعة: wenn ich früher gebucht hätte.",
+      "إذا بدأنا بجملة wenn، يأتي الفعل المصرّف أولًا بعد الفاصلة.",
+      "التمنّي في الماضي: Hätte ich doch früher gebucht!",
+      "مع فعل ناقص وفعل أساسي: Ich hätte früher buchen sollen. في التابعة: wenn ich früher hätte buchen sollen.",
+      "كان عندي وقت: Ich hatte Zeit. لو كان عندي وقت آنذاك: Wenn ich Zeit gehabt hätte …"
+    ],
+    "task_preparation": [
+      {
+        "task_index": 0,
+        "guidance": "راجع الفرق بين تمنٍّ ماضٍ وشرط ماضٍ، ثم نوّع بين hätte و wäre.",
+        "video_required": false
+      },
+      {
+        "task_index": 1,
+        "guidance": "اكتب جدول التصريف من الذاكرة وقارنه بالجدول.",
+        "video_required": false
+      },
+      {
+        "task_index": 2,
+        "guidance": "ابدأ من Perfekt، واحتفظ بالفعل الأساسي عند تحويله إلى صيغة الافتراض.",
+        "video_required": false
+      },
+      {
+        "task_index": 3,
+        "guidance": "اكتب ثلاث جمل تبدأ بالشرط وجملتين تبدأان بالنتيجة.",
+        "video_required": false
+      },
+      {
+        "task_index": 4,
+        "guidance": "قارن ترتيب الأفعال باختيارك للمساعد في نموذج الإجابة.",
+        "video_required": false
+      }
+    ]
   }
 ]

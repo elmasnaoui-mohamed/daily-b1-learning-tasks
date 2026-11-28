@@ -1,5 +1,5 @@
 {
-  "playlist_title": "مستوى B2 باللغة الألمانية - Deutsch mit Mira",
+  "playlist_title": "مستوى B2 باللغة الألمانية - Deutsch mit Rinkute",
   "playlist_url": "https://www.youtube.com/playlist?list=PLawKOZJF6P4bi-3OC22Fw_uptWQwqtuiA",
   "lessons": [
     {
@@ -300,6 +300,33 @@
         "أعد صياغة 8 أزواج من الجمل البسيطة في جملة واحدة باستعمال sowohl … als auch، weder … noch، nicht nur … sondern auch أو entweder … oder.",
         "صحح 8 جمل فيها نفي مزدوج أو شريك ربط خاطئ أو ترتيب فعل غير صحيح أو فاصلة ناقصة أو صيغة مقارنة غير مناسبة.",
         "اكتب نصاً من 120 كلمة عن العمل أو الدراسة يستعمل خمس أدوات ربط ثنائية مختلفة، منها einerseits … andererseits و je … desto/umso."
+      ]
+    },
+    {
+      "id": 21,
+      "url": "https://www.youtube.com/watch?v=ykMYYgmVNQw",
+      "title": "Konjunktiv II der Vergangenheit — صيغة التمني والافتراض في الماضي",
+      "focus": "Konjunktiv II der Vergangenheit",
+      "what_you_learn": "التعبير عن التمنّي والافتراض في الماضي باستخدام Konjunktiv II.",
+      "conversational_goal": "التحدّث عن موقف ماضٍ وتوضيح ما كنت ستفعله لو تغيّرت الظروف.",
+      "tasks": [
+        "اكتب ثلاث جمل عن أمنيات أو افتراضات في الماضي باستخدام hätte أو wäre مع Partizip II.",
+        {
+          "id": "conjugation",
+          "text": "صرّف hätte و wäre مع جميع الضمائر، ثم اكتب مثالين مع ihr و Sie."
+        },
+        {
+          "id": "transformations",
+          "text": "حوّل خمس جمل خبرية في Perfekt إلى Konjunktiv II der Vergangenheit، باستعمال فعلين على الأقل مع sein."
+        },
+        {
+          "id": "past-conditions",
+          "text": "اكتب خمس جمل شرطية عن أحداث ماضية باستخدام wenn، ونوّع بين تقديم الشرط وتأخيره."
+        },
+        {
+          "id": "written-practice",
+          "text": "حلّ مجموعات التمارين السبع، ثم قارن إجاباتك بالنماذج وصحّح كل خطأ مع ذكر سببه."
+        }
       ]
     }
   ]

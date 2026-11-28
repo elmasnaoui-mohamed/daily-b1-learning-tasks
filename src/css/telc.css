@@ -1172,16 +1172,14 @@ body.is-telc-view>main {
 
 .telc-radio-question label.is-correct,
 .telc-text-card.is-correct,
-.telc-situation-card.is-correct,
-.telc-select-question.is-correct {
+.telc-situation-card.is-correct {
   border-color: rgba(118, 185, 138, 0.55);
   background: rgba(118, 185, 138, 0.08);
 }
 
 .telc-radio-question label.is-wrong,
 .telc-text-card.is-wrong,
-.telc-situation-card.is-wrong,
-.telc-select-question.is-wrong {
+.telc-situation-card.is-wrong {
   border-color: rgba(240, 170, 170, 0.5);
   background: rgba(240, 170, 170, 0.06);
 }
@@ -1288,18 +1286,6 @@ body.is-telc-view>main {
 .telc-inline-select.is-wrong .telc-custom-select__trigger {
   border-color: rgba(240, 170, 170, 0.65);
   background: rgba(240, 170, 170, 0.07);
-}
-
-.telc-select-question {
-  display: grid;
-  grid-template-columns: 80px 1fr;
-  gap: 10px;
-  align-items: center;
-  margin-top: 8px;
-  padding: 8px;
-  border: 1px solid transparent;
-  border-radius: 10px;
-  font-size: 0.8rem;
 }
 
 .telc-listening-intro {

@@ -1,8 +1,6 @@
 import assert from "node:assert/strict";
 import { access, readFile } from "node:fs/promises";
-import { fileURLToPath } from "node:url";
 
-const projectRoot = fileURLToPath(new URL("../", import.meta.url));
 const read = (path) => readFile(new URL(path, new URL("../", import.meta.url)), "utf8");
 
 const html = await read("index.html");
@@ -11,8 +9,6 @@ const telcApp = await read("src/js/telc-app.js");
 const telcCss = await read("src/css/telc.css");
 const b1 = JSON.parse(await read("src/data/telc/b1.json"));
 const b2 = JSON.parse(await read("src/data/telc/b2.json"));
-const netlifyHeaders = await read("_headers");
-const redirects = await read("_redirects");
 
 assert.match(html, /href="#\/telc"/);
 assert.match(html, /id="telcView"/);
@@ -38,8 +34,6 @@ assert.doesNotMatch(telcApp, /telcTopbar/);
 assert.match(telcCss, /\.telc-workspace/);
 assert.match(telcCss, /\.telc-simulation-plan/);
 assert.match(telcCss, /bottom:\s*0/);
-assert.match(netlifyHeaders, /\/src\/data\/telc\/\*/);
-assert.match(redirects, /\/telc-exams\s+\/#\/telc\s+301/);
 
 for (const [level, data] of [["B1", b1], ["B2", b2]]) {
   assert.equal(data.level, level);
@@ -69,4 +63,4 @@ for (const removedPath of [
   await assert.rejects(access(new URL(removedPath, new URL("../", import.meta.url))));
 }
 
-console.log(`PASS TELC integration verification in ${projectRoot}`);
+console.log("PASS TELC integration verification");

@@ -1,0 +1,11 @@
+{
+  "name": "Deutsch mit Rinkute",
+  "short_name": "Rinkute",
+  "start_url": "./",
+  "display": "standalone",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    { "src": "./src/assets/Deutsch%20mit%20Rinkute.ico", "sizes": "any", "type": "image/x-icon" }
+  ]
+}

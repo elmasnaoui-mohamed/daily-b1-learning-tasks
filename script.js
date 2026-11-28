@@ -9,6 +9,14 @@ import {
 import { createProgressStore } from "./src/js/progress-store.js";
 import { loadLevelDocumentation } from "./src/js/documentation-data.js";
 import { createTelcApp } from "./src/js/telc-app.js";
+import b2Playlist from "./src/data/b2Playlist.json" with { type: "json" };
+
+const b2LessonsByVideoId = new Map(COURSE_LEVELS.B2.lessons.map((lesson) => [
+  new URL(lesson.url, location.href).searchParams.get("v"), lesson,
+]));
+const b2VideosByLessonId = new Map(b2Playlist.videos.map((video) => [
+  b2LessonsByVideoId.get(video.id)?.id, video,
+]));
 
 const BACK_TO_TOP_THRESHOLD = 500;
 const BACK_TO_TOP_COLLISION_SELECTOR = "a, button:not(#backToTopButton), input, select, textarea, .site-footer p";
@@ -169,14 +177,13 @@ function bindEvents() {
     if (timestampLink instanceof HTMLAnchorElement) {
       const seconds = Number(timestampLink.dataset.videoTime);
       const iframe = elements.lessonView.querySelector(".video-frame iframe");
-      if (Number.isFinite(seconds) && iframe instanceof HTMLIFrameElement && iframe.contentWindow) {
+      if (Number.isFinite(seconds) && iframe instanceof HTMLIFrameElement) {
         event.preventDefault();
+        const source = new URL(iframe.src);
+        source.searchParams.set("start", String(Math.floor(seconds)));
+        source.searchParams.set("autoplay", "1");
+        iframe.src = source.href;
         activateLessonMode("video", { save: true, focus: false });
-        iframe.contentWindow.postMessage(JSON.stringify({
-          event: "command",
-          func: "seekTo",
-          args: [seconds, true],
-        }), "https://www.youtube-nocookie.com");
         iframe.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "center" });
       }
       return;
@@ -316,7 +323,7 @@ function renderDashboard() {
   elements.lessonView.hidden = true;
   elements.telcView.hidden = true;
   document.body.classList.remove("is-telc-view");
-  document.title = `${state.activeLevel} | Deutsch mit Mira`;
+  document.title = `${state.activeLevel} | Deutsch mit Rinkute`;
   renderGlobalProgress();
   renderLevelTabs();
   renderLevelSummary();
@@ -504,6 +511,16 @@ function closeCustomSelect(root, restoreFocus = false) {
 
 function renderLessonList() {
   const level = COURSE_LEVELS[state.activeLevel];
+  const collection = document.querySelector("#b2Collection");
+  collection.hidden = state.activeLevel !== "B2";
+  if (!collection.hidden) {
+    document.querySelector("#b2CollectionTitle").textContent = `${b2Playlist.title} (${b2Playlist.videos.length})`;
+    document.querySelector("#b2CollectionSource").href = b2Playlist.url;
+    document.querySelector("#b2CollectionGrid").innerHTML = b2Playlist.videos.flatMap((video) => {
+      const lesson = b2LessonsByVideoId.get(video.id);
+      return lesson ? [createLessonCard({ ...lesson, title: video.title }, lesson.id - 1)] : [];
+    }).join("");
+  }
   const filters = currentFilters();
   const search = normalizeForSearch(filters.search);
   const lessons = level.lessons.filter((lesson) => {
@@ -569,13 +586,14 @@ function renderLessonDetail(levelKey, lessonId) {
   elements.lessonView.hidden = false;
   elements.telcView.hidden = true;
   document.body.classList.remove("is-telc-view");
-  document.title = `${lesson.title} | ${levelKey}`;
+  document.title = `${lesson.title} | ${levelKey} | Deutsch mit Rinkute`;
+  const sourceVideo = levelKey === "B2" ? b2VideosByLessonId.get(lesson.id) : null;
 
   elements.lessonView.innerHTML = `
     <header class="lesson-header">
       <div>
         <div class="lesson-header__meta"><span class="level-badge">${levelKey}</span><span>الدرس ${escapeHtml(lesson.id)} من ${level.lessons.length}</span><span class="status status--${stats.status}" data-lesson-status>${statusLabel}</span></div>
-        <h1 id="lessonDetailTitle" >${escapeHtml(lesson.title)}</h1>
+        <h1 id="lessonDetailTitle" >${formatMixedTitle(lesson.title)}</h1>
         <p class="lesson-focus" >${escapeHtml(lesson.focus)}</p>
       </div>
       <a class="button button--secondary" href="${levelHref(levelKey)}">العودة إلى الدروس</a>
@@ -595,6 +613,12 @@ function renderLessonDetail(levelKey, lessonId) {
       ? `<div class="video-frame"><iframe src="${escapeAttribute(embedUrl)}" title="فيديو: ${escapeAttribute(lesson.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>`
       : '<div class="video-fallback"><p>تعذّر تضمين هذا الفيديو.</p><a class="button button--secondary" href="' + escapeAttribute(lesson.url) + '" target="_blank" rel="noopener noreferrer">مشاهدة الفيديو</a></div>'}
           </section>
+
+          ${sourceVideo ? `<details class="video-card">
+            <summary>معلومات الفيديو <bdi>${Math.floor(sourceVideo.durationSeconds / 60)}:${String(sourceVideo.durationSeconds % 60).padStart(2, "0")}</bdi></summary>
+            <p dir="auto">${escapeHtml(sourceVideo.title)}</p>
+            ${sourceVideo.description ? `<p dir="auto" style="white-space: pre-line; overflow-wrap: anywhere">${escapeHtml(sourceVideo.description)}</p>` : ""}
+          </details>` : ""}
 
           <section class="learning-grid" aria-label="أهداف الدرس">
             <article><h2>ما ستتعلّمه</h2><p>${escapeHtml(lesson.what_you_learn)}</p></article>
@@ -725,9 +749,11 @@ function createReadingArticle(entry, lesson) {
   const chronologicalSections = Array.isArray(entry.chronological_sections) ? entry.chronological_sections : [];
   const explanations = Array.isArray(entry.explanation) ? entry.explanation : [];
   const standaloneExplanations = chronologicalSections.length ? [] : explanations;
-  const rules = Array.isArray(entry.rules_from_video) ? entry.rules_from_video : entry.grammar_rules ?? [];
-  const examples = Array.isArray(entry.examples_from_video) ? entry.examples_from_video : entry.examples ?? [];
-  const vocabulary = Array.isArray(entry.vocabulary_from_video) ? entry.vocabulary_from_video : entry.vocabulary ?? [];
+  const rules = entry.rules_from_video?.length ? entry.rules_from_video : entry.grammar_rules ?? [];
+  const examples = entry.examples_from_video?.length ? entry.examples_from_video : entry.examples ?? [];
+  const vocabulary = entry.vocabulary_from_video?.length ? entry.vocabulary_from_video : entry.vocabulary ?? [];
+  const editorialExercises = chronologicalSections.filter((section) => section.exercise && section.origin === "editorial_clarification");
+  const videoSections = chronologicalSections.filter((section) => !editorialExercises.includes(section));
   const teacherNotes = Array.isArray(entry.teacher_notes) ? entry.teacher_notes : [];
   const exercises = Array.isArray(entry.exercises_demonstrated) ? entry.exercises_demonstrated : [];
   const sourceLanguage = entry.source_language ?? entry.caption_language;
@@ -739,7 +765,7 @@ function createReadingArticle(entry, lesson) {
   const tocSections = [
     ["reading-summary", "ملخص الدرس", true],
     ["reading-outline", "مسار الفيديو", outline.length > 0],
-    ["reading-chronology", "الشرح الزمني الكامل", chronologicalSections.length > 0],
+    ["reading-chronology", "الشرح الزمني الكامل", videoSections.length > 0],
     ["reading-objectives", "أهداف التعلّم", (entry.learning_objectives ?? []).length > 0],
     ["reading-explanation", "الشرح", standaloneExplanations.length > 0],
     ["reading-rules", "القواعد", rules.length > 0],
@@ -748,6 +774,7 @@ function createReadingArticle(entry, lesson) {
     ["reading-teacher-notes", "ملاحظات المعلّم", teacherNotes.length > 0],
     ["reading-exercises", "تطبيقات الفيديو", exercises.length > 0],
     ["reading-mistakes", "أخطاء شائعة", (entry.common_mistakes ?? []).length > 0],
+    ["reading-practice", "تمارين تطبيقية", editorialExercises.length > 0],
     ["reading-recap", "خلاصة سريعة", (entry.quick_recap ?? []).length > 0],
     ["reading-tasks", "الاستعداد للمهام", (entry.task_preparation ?? []).length > 0],
   ].filter(([, , visible]) => visible);
@@ -787,7 +814,7 @@ function createReadingArticle(entry, lesson) {
     <div class="reading-prose">
       <section id="reading-summary" class="reading-section"><h3>ملخص الدرس</h3><p>${escapeHtml(entry.summary)}</p></section>
       ${createOutlineSection(outline, lesson)}
-      ${createChronologicalSections(chronologicalSections, lesson)}
+      ${createChronologicalSections(videoSections, lesson)}
       ${createListSection("reading-objectives", "أهداف التعلّم", entry.learning_objectives ?? [])}
       ${standaloneExplanations.map((section, index) => `<section id="${index === 0 ? "reading-explanation" : `reading-explanation-${index + 1}`}" class="reading-section"><h3>${escapeHtml(section.heading)}</h3><p>${escapeHtml(section.content)}</p>${createSourceRangeLink(section, lesson)}</section>`).join("")}
       ${createRulesSection(rules, lesson)}
@@ -797,6 +824,7 @@ function createReadingArticle(entry, lesson) {
       ${createListSection("reading-teacher-notes", "ملاحظات المعلّم", teacherNotes, lesson)}
       ${createListSection("reading-exercises", "تطبيقات عرضها الفيديو", exercises, lesson)}
       ${createMistakesSection(entry.common_mistakes ?? [])}
+      ${editorialExercises.length ? `<section id="reading-practice" class="reading-section"><h3>تمارين تطبيقية</h3><div class="chronology-stack">${editorialExercises.map((section) => `<article class="chronology-section"><h4>${escapeHtml(section.heading)}</h4>${(section.paragraphs ?? []).map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("")}${createSourceExercise(section.exercise, { editorial: true })}</article>`).join("")}</div></section>` : ""}
       ${createListSection("reading-recap", "خلاصة سريعة", entry.quick_recap ?? [])}
       ${createTaskPreparationSection(entry.task_preparation ?? [], lesson)}
       <div class="reading-return"><button class="button button--secondary" type="button" data-return-video>العودة إلى الفيديو</button></div>
@@ -825,18 +853,28 @@ function createChronologicalSections(sections, lesson) {
     const warnings = section.warnings?.length ? `<div class="source-callout"><strong>تنبيه المعلّمة</strong><ul>${section.warnings.map((warning) => `<li>${escapeHtml(warning)}</li>`).join("")}</ul></div>` : "";
     const uncertainties = section.needs_human_review?.length ? `<div class="source-callout source-callout--review"><strong>needs_human_review</strong><ul>${section.needs_human_review.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul></div>` : "";
     const table = section.table ? createSourceTable(section.table) : "";
-    const examples = section.examples?.length ? `<div class="source-section-examples"><h5>أمثلة هذا المقطع</h5>${section.examples.map((example) => `<article class="language-example"><p lang="de" dir="ltr">${escapeHtml(example.de)}</p><p>${escapeHtml(example.ar)}</p>${example.note ? `<small>${escapeHtml(example.note)}</small>` : ""}${example.verified === false ? '<small class="source-uncertain">needs_human_review — الصياغة الألمانية غير مؤكدة نصيًا بالكامل</small>' : ""}${createTimestampLink(example.timestamp, lesson)}</article>`).join("")}</div>` : "";
+    const examples = section.examples?.length ? `<div class="source-section-examples"><h5>أمثلة هذا المقطع</h5>${section.examples.map((example) => `<article class="language-example"><p lang="de" dir="ltr">${formatSourceExample(example)}</p><p>${escapeHtml(example.ar)}</p>${example.note ? `<small>${escapeHtml(example.note)}</small>` : ""}${example.verified === false ? '<small class="source-uncertain">needs_human_review — الصياغة الألمانية غير مؤكدة نصيًا بالكامل</small>' : ""}${createTimestampLink(example.timestamp, lesson)}</article>`).join("")}</div>` : "";
     const exercise = section.exercise ? createSourceExercise(section.exercise) : "";
     return `<article class="chronology-section"><header><h4>${escapeHtml(section.heading)}</h4>${createSourceRangeLink(section, lesson)}</header>${paragraphs}${table}${examples}${exercise}${warnings}${uncertainties}${concepts}</article>`;
   }).join("")}</div></section>`;
+}
+
+function formatSourceExample({ de, highlight }) {
+  const text = escapeHtml(de);
+  if (!highlight) return text;
+  const phrase = escapeHtml(highlight);
+  return text.replace(phrase, () => `<strong>${phrase}</strong>`);
 }
 
 function createSourceTable(table) {
   return `<div class="reading-table-wrap source-table"><table><thead><tr>${table.headers.map((header) => `<th scope="col">${escapeHtml(header)}</th>`).join("")}</tr></thead><tbody>${table.rows.map((row) => `<tr>${row.map((cell) => `<td><bdi>${escapeHtml(cell)}</bdi></td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 }
 
-function createSourceExercise(exercise) {
-  const questions = exercise.questions?.length ? `<ol>${exercise.questions.map((question) => `<li>${escapeHtml(question)}</li>`).join("")}</ol>` : "";
+function createSourceExercise(exercise, { editorial = false } = {}) {
+  const questions = exercise.questions?.length ? `<ol>${exercise.questions.map((question) => `<li>${editorial ? `<bdi>${escapeHtml(question)}</bdi>` : escapeHtml(question)}</li>`).join("")}</ol>` : "";
+  if (editorial) {
+    return `<div class="source-exercise">${questions}<details class="editorial-answers"><summary>عرض الحلول النموذجية</summary><ol>${exercise.editorial_answers.map((answer) => `<li lang="de" dir="ltr">${escapeHtml(answer.de)}</li>`).join("")}</ol></details></div>`;
+  }
   const answers = exercise.editorial_answers?.length ? `<div class="editorial-answers"><strong>إجابات إرشادية من التطبيق — لم يقدّمها الفيديو</strong><ul>${exercise.editorial_answers.map((answer) => `<li lang="de" dir="ltr">${escapeHtml(answer.de)}</li>`).join("")}</ul></div>` : "";
   return `<div class="source-exercise"><h5>تطبيق الفيديو</h5>${questions}${exercise.teacher_answers_provided ? "" : "<p>تطلب المعلّمة الحل، ولا تعرض الإجابات داخل الفيديو.</p>"}${answers}</div>`;
 }
@@ -849,7 +887,9 @@ function createRulesSection(rules, lesson) {
 function createExamplesSection(examples, lesson) {
   if (!examples.length) return "";
   const hasEditorialExamples = examples.some((example) => example.origin === "editorial_clarification");
-  const title = hasEditorialExamples ? "أمثلة من الدرس وتطبيقات إضافية" : "أمثلة من الفيديو";
+  const title = examples.every((example) => example.origin === "editorial_clarification")
+    ? "أمثلة تعليمية من إعداد التطبيق"
+    : hasEditorialExamples ? "أمثلة من الدرس وتطبيقات إضافية" : "أمثلة من الفيديو";
   return `<section id="reading-examples" class="reading-section"><h3>${title}</h3><div class="example-list">${examples.map((example) => `<article class="language-example"><p lang="de" dir="ltr">${escapeHtml(example.de)}</p><p>${escapeHtml(example.ar)}</p>${example.note ? `<small>${escapeHtml(example.note)}</small>` : ""}${example.verified === false ? '<small class="source-uncertain">تفريغ غير مؤكّد بالكامل</small>' : ""}${createTimestampLink(example.timestamp, lesson)}</article>`).join("")}</div></section>`;
 }
 
@@ -860,7 +900,8 @@ function createTablesSection(tables) {
 
 function createVocabularySection(words, lesson) {
   if (!words.length) return "";
-  return `<section id="reading-vocabulary" class="reading-section"><h3>مفردات من الفيديو</h3><dl class="vocabulary-list">${words.map((word) => `<div><dt lang="de" dir="ltr">${escapeHtml(word.de)}</dt><dd>${escapeHtml(word.ar)}${word.article ? `<small>${escapeHtml(word.article)}</small>` : ""}${word.plural ? `<small>الجمع: ${escapeHtml(word.plural)}</small>` : ""}${word.note ? `<small>${escapeHtml(word.note)}</small>` : ""}${createTimestampLink(word.timestamp, lesson)}</dd></div>`).join("")}</dl></section>`;
+  const title = words.every((word) => word.origin === "editorial_clarification") ? "مفردات للتطبيق" : "مفردات من الفيديو";
+  return `<section id="reading-vocabulary" class="reading-section"><h3>${title}</h3><dl class="vocabulary-list">${words.map((word) => `<div><dt lang="de" dir="ltr">${escapeHtml(word.de)}</dt><dd>${escapeHtml(word.ar)}${word.article ? `<small>${escapeHtml(word.article)}</small>` : ""}${word.plural ? `<small>الجمع: ${escapeHtml(word.plural)}</small>` : ""}${word.note ? `<small>${escapeHtml(word.note)}</small>` : ""}${createTimestampLink(word.timestamp, lesson)}</dd></div>`).join("")}</dl></section>`;
 }
 
 function createSourceRangeLink(section, lesson) {

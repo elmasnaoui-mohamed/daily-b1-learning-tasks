@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import b2Playlist from "../src/data/b2Playlist.json" with { type: "json" };
 import {
   COURSE_LEVELS,
   LEVEL_KEYS,
@@ -24,8 +25,8 @@ class MemoryStorage {
 }
 
 assert.deepEqual(LEVEL_KEYS, ["A1", "A2", "B1", "B2"]);
-assert.equal(Object.values(COURSE_LEVELS).reduce((sum, level) => sum + level.lessons.length, 0), 143);
-assert.equal(Object.values(COURSE_LEVELS).flatMap((level) => level.lessons).reduce((sum, lesson) => sum + lesson.tasks.length, 0), 592);
+assert.equal(Object.values(COURSE_LEVELS).reduce((sum, level) => sum + level.lessons.length, 0), 144);
+assert.equal(Object.values(COURSE_LEVELS).flatMap((level) => level.lessons).reduce((sum, lesson) => sum + lesson.tasks.length, 0), 597);
 
 for (const levelKey of LEVEL_KEYS) {
   const level = COURSE_LEVELS[levelKey];
@@ -42,10 +43,10 @@ assert.equal(getYoutubeEmbedUrl("not a url"), "");
 const emptyStorage = new MemoryStorage();
 const store = createProgressStore(COURSE_LEVELS, emptyStorage);
 assert.deepEqual(store.getOverallStats(), {
-  totalLessons: 143,
+  totalLessons: 144,
   completedLessons: 0,
-  remainingLessons: 143,
-  totalTasks: 592,
+  remainingLessons: 144,
+  totalTasks: 597,
   completedTasks: 0,
   percent: 0,
 });
@@ -86,6 +87,14 @@ const a1Documentation = await loadLevelDocumentation("A1");
 const b2Documentation = await loadLevelDocumentation("B2");
 assert.equal(a1Documentation.entries.length, COURSE_LEVELS.A1.lessons.length);
 assert.equal(b2Documentation.entries.length, COURSE_LEVELS.B2.lessons.length);
+assert.equal(getLesson("B2", 21).tasks[0].id, "B2:21:0");
+assert.ok(b2Documentation.entries.every((entry) => getLesson("B2", entry.lesson_id)));
+const b2VideoIds = COURSE_LEVELS.B2.lessons.map((lesson) => new URL(lesson.url).searchParams.get("v"));
+assert.equal(new Set(b2VideoIds).size, b2VideoIds.length);
+assert.deepEqual(b2Playlist.videos.map((video) => video.id), [
+  ...b2VideoIds.slice(0, 16), b2VideoIds[17], b2VideoIds[16], ...b2VideoIds.slice(18),
+]);
+assert.equal(b2VideoIds.at(-1), "ykMYYgmVNQw");
 assert.match(buildDocumentationSearchText(a1Documentation.byLessonId.get("1")), /das Auto/i);
 assert.ok(a1Documentation.searchableByLessonId.get("5").includes("الملكية"));
 assert.match(buildDocumentationSearchText(b2Documentation.byLessonId.get("1")), /lachend/i);

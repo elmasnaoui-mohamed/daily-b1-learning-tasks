@@ -5,13 +5,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description"
-    content="مسار عملي لتعلّم الألمانية من A1 إلى B2 مع دروس فيديو، مهام تطبيقية، ومتابعة تقدم محفوظة.">
-  <title>Deutsch mit Mira</title>
+    content="Deutsch mit Rinkute — مسار لتعلّم الألمانية من A1 إلى B2 مع دروس فيديو ومتابعة التقدم وتدريبات TELC.">
+  <meta name="application-name" content="Deutsch mit Rinkute">
+  <meta property="og:title" content="Deutsch mit Rinkute">
+  <meta property="og:description" content="دروس ألمانية من A1 إلى B2 وتدريبات TELC مع متابعة التقدم.">
+  <meta property="og:type" content="website">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <title>Deutsch mit Rinkute</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" href="./src/assets/Deutsch mit Rinkute.ico">
-  <link rel="stylesheet" href="./styles.css?v=20261110-2">
+  <link rel="stylesheet" href="./styles.css?v=20261128-1">
   <link rel="stylesheet" href="./src/css/telc.css?v=20261030-8">
 </head>
 
@@ -22,7 +27,7 @@
         <span class="app-loader__ring"></span>
         <img class="app-loader__logo" src="./src/assets/Deutsch mit Rinkute.ico" alt="">
       </div>
-      <span class="app-loader__text">جارٍ التحميل...</span>
+      <span class="app-loader__text">جارٍ تحميل <bdi>Deutsch mit Rinkute</bdi>…</span>
     </div>
   </div>
 
@@ -30,11 +35,11 @@
 
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="#/level/A1" aria-label="Deutsch mit Mira — الصفحة الرئيسية">
+      <a class="brand" href="#/level/A1" aria-label="Deutsch mit Rinkute — الصفحة الرئيسية">
         <span class="brand-logo-shell" aria-hidden="true">
           <img class="brand-logo" src="./src/assets/Deutsch mit Rinkute.ico" alt="">
         </span>
-        <span class="brand-copy"><strong>Deutsch mit Mira</strong><small>مسارك لتعلّم الألمانية</small></span>
+        <span class="brand-copy"><strong>Deutsch mit Rinkute</strong><small>مسارك لتعلّم الألمانية</small></span>
       </a>
       <div class="header-actions" id="headerActions">
         <button class="extension-download" id="extensionGuideOpenButton" type="button" aria-haspopup="dialog"
@@ -315,6 +320,11 @@
             <button class="button button--quiet" id="resetFiltersButton" type="reset">إعادة الضبط</button>
           </form>
 
+          <details class="lesson-collection" id="b2Collection" hidden>
+            <summary id="b2CollectionTitle"></summary>
+            <p><a id="b2CollectionSource" target="_blank" rel="noopener noreferrer">فتح قائمة التشغيل في YouTube</a></p>
+            <div class="lesson-grid" id="b2CollectionGrid"></div>
+          </details>
           <div class="lesson-grid" id="lessonGrid"></div>
           <div class="empty-state" id="emptyState" hidden>
             <span aria-hidden="true">⌕</span>
@@ -331,7 +341,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>خطة عملية لتعلّم الألمانية خطوة بخطوة <span aria-hidden="true">•</span> Mit ❤️ von Rinkute</p>
+    <p>خطة عملية لتعلّم الألمانية خطوة بخطوة <span aria-hidden="true">•</span> © <bdi>Deutsch mit Rinkute</bdi></p>
   </footer>
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
   <button type="button" class="back-to-top" id="backToTopButton" aria-label="العودة إلى أعلى الصفحة"
@@ -341,7 +351,7 @@
         stroke-linejoin="round" />
     </svg>
   </button>
-  <script type="module" src="./script.js?v=20261110-2"></script>
+  <script type="module" src="./script.js?v=20261128-2"></script>
 </body>
 
 </html>

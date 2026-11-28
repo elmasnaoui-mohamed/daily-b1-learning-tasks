@@ -7,7 +7,7 @@ const expected = {
   a1: { lessons: 57, tasks: 228 },
   a2: { lessons: 42, tasks: 168 },
   b1: { lessons: 24, tasks: 96 },
-  b2: { lessons: 20, tasks: 100 },
+  b2: { lessons: 21, tasks: 105 },
 };
 const requiredFields = ["id", "title", "focus", "what_you_learn", "conversational_goal", "url", "tasks"];
 const textFields = ["title", "focus", "what_you_learn", "conversational_goal", "url"];
@@ -37,6 +37,69 @@ function validateText(level, lessonId, label, value) {
   if (htmlPattern.test(value)) fail(level, `lesson ${lessonId} ${label} contains accidental HTML`);
   if (mixedLanguageJoinPattern.test(value)) fail(level, `lesson ${lessonId} ${label} joins Arabic and German/Latin text without a space`);
   if (brokenArabicJoinPattern.test(value)) fail(level, `lesson ${lessonId} ${label} contains broken Arabic spacing`);
+}
+
+function validateDocumentation(level, lessons, entries) {
+  const byId = new Map(lessons.map((lesson) => [lesson.id, lesson]));
+  const documented = new Set();
+  for (const entry of entries) {
+    const id = entry.lesson_id;
+    if (!byId.has(id) || documented.has(id) || entry.level !== level.toUpperCase()) {
+      fail(level, `invalid or duplicate documentation identifier: ${id}`);
+      continue;
+    }
+    documented.add(id);
+    if (typeof entry.summary !== "string" || !entry.summary.trim()) fail(level, `lesson ${id} has an empty documentation summary`);
+    if (level !== "b2" || id !== 21) continue;
+    validateText(level, id, "documentation summary", entry.summary);
+    if (entry.video_id !== new URL(byId.get(id).url).searchParams.get("v")) fail(level, "lesson 21 documentation video mismatch");
+    for (const key of ["learning_objectives", "grammar_rules", "examples", "tables", "vocabulary", "common_mistakes", "quick_recap", "chronological_sections"]) {
+      if (!Array.isArray(entry[key]) || !entry[key].length) fail(level, `lesson 21 missing ${key}`);
+    }
+    if (byId.get(id).tasks.length < 5) fail(level, "lesson 21 requires five tracked tasks");
+    for (const [items, fields] of [
+      [entry.grammar_rules, ["rule", "explanation", "pattern"]],
+      [entry.examples, ["de", "ar", "note"]],
+      [entry.vocabulary, ["de", "ar", "note"]],
+      [entry.common_mistakes, ["wrong", "correct", "explanation"]],
+    ]) {
+      for (const item of items ?? []) {
+        if (fields.some((field) => !item[field]?.trim())) fail(level, `lesson 21 has empty content in ${fields.join("/")}`);
+      }
+    }
+    for (const table of entry.tables ?? []) {
+      if (!table.title?.trim() || !table.headers?.length || !table.rows?.length
+        || table.rows.some((row) => row.length !== table.headers.length || row.some((cell) => !cell?.trim()))) {
+        fail(level, `lesson 21 has an incomplete table: ${table.title}`);
+      }
+    }
+    const sourceExamples = (entry.chronological_sections ?? []).flatMap((section) => section.examples ?? []);
+    if (!sourceExamples.length || sourceExamples.some(({ de, ar, timestamp, verified }) => !de?.trim() || !ar?.trim() || !timestamp || !verified)) {
+      fail(level, "lesson 21 has missing or unverified source examples");
+    }
+    const practice = (entry.chronological_sections ?? []).filter((section) => section.origin === "editorial_clarification");
+    if (practice.length < 7) fail(level, "lesson 21 requires seven practice sets");
+    for (const section of practice) {
+      const { questions, editorial_answers: answers } = section.exercise ?? {};
+      if (!questions?.length || questions.length !== answers?.length
+        || questions.some((question) => !question?.trim()) || answers.some((answer) => !answer.de?.trim())) {
+        fail(level, `lesson 21 incomplete exercise or solutions: ${section.heading}`);
+      }
+    }
+    function checkTimestamps(value) {
+      if (!value || typeof value !== "object") return;
+      for (const [key, item] of Object.entries(value)) {
+        if (["timestamp", "source_start", "source_end"].includes(key)) {
+          const match = /^(\d{2,}):([0-5]\d)$/.exec(item);
+          if (!match || Number(match[1]) * 60 + Number(match[2]) >= entry.source_duration_seconds) {
+            fail(level, `lesson 21 invalid ${key}: ${item}`);
+          }
+        } else checkTimestamps(item);
+      }
+    }
+    checkTimestamps(entry);
+  }
+  for (const id of byId.keys()) if (!documented.has(id)) fail(level, `lesson ${id} missing documentation`);
 }
 
 function validateYoutubeUrl(level, lessonId, value) {
@@ -90,18 +153,23 @@ for (const [level, expectedCounts] of Object.entries(expected)) {
       }
 
       const seenTasks = new Set();
+      const taskIds = new Set();
       levelTasks += lesson.tasks.length;
       lesson.tasks.forEach((task, taskIndex) => {
-        validateText(level, lessonId, `tasks[${taskIndex}]`, task);
-        if (typeof task === "string") {
-          if (seenTasks.has(task)) fail(level, `lesson ${lessonId} repeats task text at index ${taskIndex}`);
-          seenTasks.add(task);
-        }
+        const taskText = typeof task === "string" ? task : task?.text;
+        const taskId = String(task?.id ?? taskIndex);
+        validateText(level, lessonId, `tasks[${taskIndex}]`, taskText);
+        if (taskIds.has(taskId)) fail(level, `lesson ${lessonId} has duplicate task ID ${taskId}`);
+        if (seenTasks.has(taskText)) fail(level, `lesson ${lessonId} repeats task text at index ${taskIndex}`);
+        taskIds.add(taskId);
+        seenTasks.add(taskText);
       });
     });
 
     totalLessons += data.lessons.length;
     totalTasks += levelTasks;
+    const documentationFile = path.join(root, "src", "data", "documentation", `${level}Documentation.json`);
+    validateDocumentation(level, data.lessons, JSON.parse(await readFile(documentationFile, "utf8")));
     if (data.lessons.length !== expectedCounts.lessons) fail(level, `expected ${expectedCounts.lessons} lessons, found ${data.lessons.length}`);
     if (levelTasks !== expectedCounts.tasks) fail(level, `expected ${expectedCounts.tasks} tasks, found ${levelTasks}`);
     console.log(`${failed ? "CHECKED" : "PASS"} ${level.toUpperCase()}: ${data.lessons.length} lessons, ${levelTasks} tasks`);
@@ -111,8 +179,8 @@ for (const [level, expectedCounts] of Object.entries(expected)) {
 }
 
 console.log(`Validated ${totalLessons} lessons and ${totalTasks} tasks.`);
-if (totalLessons !== 143 || totalTasks !== 592) {
+if (totalLessons !== 144 || totalTasks !== 597) {
   failed = true;
-  console.error(`FAIL TOTAL: expected 143 lessons and 592 tasks, found ${totalLessons} and ${totalTasks}`);
+  console.error(`FAIL TOTAL: expected 144 lessons and 597 tasks, found ${totalLessons} and ${totalTasks}`);
 }
 if (failed) process.exitCode = 1;
