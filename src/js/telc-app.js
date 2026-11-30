@@ -1,3 +1,5 @@
+import { installTelcKeywords } from "./telc-keywords.js";
+
 const STORAGE_KEY = "deutschRinkute:telc:v1";
 
 const AREA_META = {
@@ -20,6 +22,13 @@ const AREA_META = {
     de: "Hörverstehen",
     description: "تدريب على فهم المقابلات والإعلانات والمواقف المسموعة.",
     modules: ["hoerenTeil1", "hoerenTeil2", "hoerenTeil3"],
+    accent: "cyan",
+  },
+  tuerkei: {
+    label: "Türkei Hören",
+    de: "Türkei Hören",
+    description: "Hörverstehen · Teile 1–3",
+    modules: ["hoerenTuerkeiTeil1", "hoerenTuerkeiTeil2", "hoerenTuerkeiTeil3"],
     accent: "cyan",
   },
   schreiben: {
@@ -47,11 +56,18 @@ const MODULE_LABELS = {
   hoerenTeil1: "Hören Teil 1",
   hoerenTeil2: "Hören Teil 2",
   hoerenTeil3: "Hören Teil 3",
+  hoerenTuerkeiTeil1: "Türkei Hören Teil 1",
+  hoerenTuerkeiTeil2: "Türkei Hören Teil 2",
+  hoerenTuerkeiTeil3: "Türkei Hören Teil 3",
   schreiben: "Schreiben",
   sprechen: "Sprechen",
 };
 
+const PUBLIC_AREAS = Object.entries(AREA_META).filter(([area]) => area !== "tuerkei");
+const PUBLIC_MODULES = new Set(PUBLIC_AREAS.flatMap(([, area]) => area.modules));
+
 const dataCache = new Map();
+let keywordEvidenceRequest;
 
 export function createTelcApp({ root, headerRoot, entryLink, showToast = () => { } }) {
   const state = readState();
@@ -73,6 +89,9 @@ export function createTelcApp({ root, headerRoot, entryLink, showToast = () => {
   document.addEventListener("click", handleDocumentClick);
 
   async function render(route) {
+    const sameExercise = route.exercise != null && ["level", "area", "module", "exercise", "variant"]
+      .every((part) => activeRoute?.[part] === route[part]);
+    const priorScroll = sameExercise ? window.scrollY : null;
     activeRoute = route;
     syncSimulationForRoute(route);
     hideVocabularyPopover();
@@ -88,8 +107,21 @@ export function createTelcApp({ root, headerRoot, entryLink, showToast = () => {
       return;
     }
 
-    const data = await loadLevel(route.level);
+    const hasKeywordControls = route.level === "B2" && ["lesen", "hoeren", "tuerkei"].includes(route.area);
+    const [data, keywordEvidence] = await Promise.all([
+      loadLevel(route.level),
+      hasKeywordControls && route.exercise != null
+        && !isSimulationExercise(route, state.simulations.B2) ? loadKeywordEvidence() : null,
+    ]);
     if (token !== renderToken) return;
+    if (route.level === "B2") {
+      const migratedV1 = migrateFidelityAnswers(data, state, "sourceFidelityV1", "sourceFidelityAnswerMigration");
+      const migratedV2 = migrateFidelityAnswers(data, state, "sourceFidelityV2", "sourceFidelityAnswerMigrationV2");
+      const migratedV3 = migrateFidelityAnswers(data, state, "sourceFidelityV3", "sourceFidelityAnswerMigrationV3");
+      const migratedIntegrity = migrateFidelityAnswers(data, state, "answerIntegrityV1", "answerIntegrityChoiceMigration");
+      const archivedRepairChoices = archiveRevisedChoices(data, state);
+      if (migratedV1 || migratedV2 || migratedV3 || migratedIntegrity || archivedRepairChoices) saveState(state);
+    }
 
     if (!route.area) {
       root.innerHTML = renderDashboard(route.level, data, state);
@@ -111,7 +143,11 @@ export function createTelcApp({ root, headerRoot, entryLink, showToast = () => {
     }
 
     const area = AREA_META[route.area];
-    if (!area) {
+    if (route.area === "tuerkei" && route.level === "B2" && (!route.module || route.exercise == null)) {
+      location.replace("#/telc/B2/hoeren");
+      return;
+    }
+    if (!area || (route.area === "tuerkei" && route.level !== "B2")) {
       location.hash = `#/telc/${route.level}`;
       return;
     }
@@ -125,12 +161,42 @@ export function createTelcApp({ root, headerRoot, entryLink, showToast = () => {
     const items = data.modules[route.module];
     const index = Number.parseInt(route.exercise, 10);
     if (!area.modules.includes(route.module) || !items || !Number.isInteger(index) || !items[index]) {
-      location.hash = `#/telc/${route.level}/${route.area}`;
+      location.replace(`#/telc/${route.level}/${route.area === "tuerkei" ? "hoeren" : route.area}`);
       return;
     }
 
-    root.innerHTML = renderExercise(route.level, route.area, route.module, index, items[index], items.length, state);
+    const item = items[index];
+    const variant = route.level === "B2" && route.module === "lesenTeil2" ? Number(route.variant) : 0;
+    const selected = Number.isInteger(variant) && variant > 0 && item.variants?.[variant] ? variant : 0;
+    const exercise = selected ? { ...item, key: `${item.key ?? item.id}:variant:${selected}`, questions: item.variants[selected].fragen, text: item.variants[selected].text ?? item.text } : item;
+    root.innerHTML = renderExercise(route.level, route.area, route.module, index, exercise, items.length, state, selected);
+    if (isSimulationExercise(route, state.simulations[route.level])) {
+      root.querySelector("[data-exercise-key]")?.classList.add("telc-simulation-exercise");
+    }
+    const player = root.querySelector("[data-telc-audio]");
+    const audioStatus = root.querySelector("[data-telc-audio-status]");
+    if (player && audioStatus) {
+      player.addEventListener("loadstart", () => { audioStatus.textContent = "Audio wird geladen …"; });
+      player.addEventListener("waiting", () => { audioStatus.textContent = "Audio puffert …"; });
+      player.addEventListener("canplay", () => { audioStatus.textContent = ""; });
+      player.addEventListener("playing", () => { audioStatus.textContent = ""; });
+      player.addEventListener("error", () => { audioStatus.textContent = "Audio konnte nicht geladen werden."; });
+    }
+    {
+      const shell = root.querySelector("[data-exercise-key]");
+      shell.querySelectorAll("[data-vocabulary-passage], .telc-radio-question, .telc-self-check__text, .telc-transcript, .telc-prompt-card, .telc-gap-paper p, .telc-heading-option > span").forEach((element) => {
+        element.lang = "de";
+        element.dir = "ltr";
+      });
+      shell.querySelector("[data-telc-draft]")?.setAttribute("dir", "ltr");
+      if (hasKeywordControls && !isSimulationExercise(route, state.simulations.B2)) {
+        installTelcKeywords(shell, route.module, exercise,
+          keywordEvidence?.source?.[route.module]?.[item.key ?? item.id] || {}, selected, gapItems,
+          keywordEvidence?.contextual?.[route.module]?.[item.key ?? item.id] || {});
+      }
+    }
     restoreVocabularyHighlights();
+    if (priorScroll != null) window.scrollTo({ top: priorScroll, behavior: "instant" });
     document.title = `${exerciseTitle(items[index])} · TELC ${route.level}`;
   }
 
@@ -634,11 +700,31 @@ export function createTelcApp({ root, headerRoot, entryLink, showToast = () => {
     select.classList.add("is-open");
     trigger.setAttribute("aria-expanded", "true");
     const menu = select.querySelector("[data-telc-select-menu]");
+    const inlineKeywordSelect = select.matches(".telc-keyword-answer > .telc-inline-select");
+    if (inlineKeywordSelect) {
+      const viewport = document.documentElement.clientWidth;
+      const { left, width } = select.getBoundingClientRect();
+      const menuWidth = Math.min(Math.max(width, 230), 300, viewport - 32);
+      const gutter = 8;
+      const menuLeft = Math.max(gutter, Math.min(left, viewport - menuWidth - gutter));
+      menu.style.setProperty("--telc-keyword-menu-offset", `${menuLeft - left}px`);
+    }
     menu.hidden = false;
+    const actions = select.closest(".telc-exam-shell")?.querySelector(".telc-exam-actions");
+    if (actions) {
+      const bottom = Math.min(document.documentElement.clientHeight, actions.getBoundingClientRect().top);
+      const headerBottom = document.querySelector(".site-header")?.getBoundingClientRect().bottom ?? 0;
+      const anchor = trigger.getBoundingClientRect();
+      const above = anchor.top - headerBottom - 8;
+      const below = bottom - anchor.bottom - 8;
+      const opensAbove = below < menu.scrollHeight && above > below;
+      menu.toggleAttribute("data-menu-above", opensAbove);
+      menu.style.setProperty("--telc-menu-space", `${Math.max(44, opensAbove ? above : below)}px`);
+    }
     if (focusTarget) {
       const options = [...menu.querySelectorAll("[data-telc-select-option]")];
       const target = focusTarget === "last" ? options.at(-1) : menu.querySelector('[aria-selected="true"]') || options[0];
-      target?.focus();
+      target?.focus({ preventScroll: inlineKeywordSelect });
     }
   }
 
@@ -717,7 +803,8 @@ export function createTelcApp({ root, headerRoot, entryLink, showToast = () => {
       return;
     }
 
-    const score = entries.filter(([question, value]) => String(answers[question]) === String(value)).length;
+    const accepted = JSON.parse(exercise.dataset.acceptedAnswers || "{}");
+    const score = entries.filter(([question, value]) => matchesAnswer(answers[question], accepted[question] || value)).length;
     state.results[key] = {
       score,
       total: entries.length,
@@ -733,7 +820,7 @@ export function createTelcApp({ root, headerRoot, entryLink, showToast = () => {
 
   function rerenderCurrentRoute() {
     const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean).map(decodeURIComponent);
-    render({ view: "telc", level: parts[1], area: parts[2], module: parts[3], exercise: parts[4] });
+    render({ view: "telc", level: parts[1], area: parts[2], module: parts[3], exercise: parts[4], variant: parts[5] });
   }
 
   function updateSavedIndicator() {
@@ -746,16 +833,21 @@ export function createTelcApp({ root, headerRoot, entryLink, showToast = () => {
 
   async function startSimulation(level) {
     const data = await loadLevel(level);
-    const plan = Object.entries(data.modules).map(([module, items]) => {
-      const index = Math.floor(Math.random() * items.length);
+    const plan = Object.entries(data.modules).flatMap(([module, items]) => {
+      if (!PUBLIC_MODULES.has(module)) return [];
+      const eligible = items.flatMap((item, index) => level !== "B2" ||
+        (!item.sourceEditionAliasOf && hasSimulationQuestions(module, item) &&
+          (!module.startsWith("hoeren") || isVerifiedB2Listening(item, module))) ? [index] : []);
+      if (!eligible.length) return [];
+      const index = eligible[Math.floor(Math.random() * eligible.length)];
       const item = items[index];
-      return {
+      return [{
         module,
         area: areaForModule(module),
         index,
         key: exerciseKey(level, module, item),
         title: exerciseTitle(item),
-      };
+      }];
     });
     state.simulations[level] = {
       startedAt: Date.now(),
@@ -905,11 +997,38 @@ async function loadLevel(level) {
   return dataCache.get(level);
 }
 
+function loadKeywordEvidence() {
+  keywordEvidenceRequest ??= Promise.all(
+    ["b2-keyword-evidence.json", "b2-contextual-hints.json"].map((file) =>
+      fetch(`./src/data/telc/${file}`)
+        .then((response) => response.ok ? response.json() : null)
+        .catch(() => null)),
+  ).then(([source, contextual]) => ({ source, contextual }));
+  return keywordEvidenceRequest;
+}
+
+function listeningAvailability(item, module) {
+  if (isVerifiedB2Listening(item, module)) return "verified";
+  return item.audioReferences?.some((url) => typeof url === "string" && url.startsWith("https://telccfree.com/"))
+    ? "unverified" : "unavailable";
+}
+
 function readState() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    const answers = saved?.answers || {};
+    const migrations = saved?.migrations || {};
+    const key = "B2:sprachbausteineTeil1:b2_sb1_heike";
+    if (!migrations.heikeGapOrder && answers[key]) {
+      const previous = answers[key];
+      migrations.heikeGapOrder = { previous };
+      answers[key] = Object.fromEntries(Object.entries(previous).filter(([index]) => /^\d$/.test(index) && Number(index) < 9)
+        .map(([index, value]) => [Number(index) < 4 ? index : String(Number(index) + 1), value]));
+    }
     return {
-      answers: saved?.answers || {},
+      ...(saved && typeof saved === "object" && !Array.isArray(saved) ? saved : {}),
+      answers,
+      migrations,
       drafts: saved?.drafts || {},
       results: saved?.results || {},
       completed: saved?.completed || {},
@@ -923,6 +1042,53 @@ function readState() {
 
 function saveState(state) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function migrateFidelityAnswers(data, state, version, mappingField) {
+  state.migrations ??= {};
+  if (state.migrations[version]) return false;
+  const previous = {};
+  for (const [module, items] of Object.entries(data.modules)) {
+    for (const item of items) {
+      const mapping = item[mappingField];
+      const key = exerciseKey("B2", module, item);
+      const saved = state.answers[key];
+      if (!mapping || !saved || typeof saved !== "object") continue;
+      previous[key] = saved;
+      const retained = {};
+      for (const [position, value] of Object.entries(saved)) {
+        const target = mapping[position];
+        if (target && Object.hasOwn(target.values, String(value))) {
+          retained[target.position] = target.values[String(value)];
+        }
+      }
+      state.answers[key] = retained;
+    }
+  }
+  state.migrations[version] = { previous };
+  return true;
+}
+
+function archiveRevisedChoices(data, state) {
+  state.migrations ??= {};
+  if (state.migrations.answerIntegrityV2) return false;
+  const previous = {};
+  for (const [module, items] of Object.entries(data.modules)) {
+    for (const item of items) {
+      if (!item.answerIntegrityV2Archive) continue;
+      const key = exerciseKey("B2", module, item);
+      const saved = state.answers[key];
+      if (!saved) continue;
+      for (const [position, values] of Object.entries(item.answerIntegrityV2Archive)) {
+        if (!Object.hasOwn(saved, position) || (values && !values.includes(String(saved[position])))) continue;
+        previous[key] ??= {};
+        previous[key][position] = saved[position];
+        delete saved[position];
+      }
+    }
+  }
+  state.migrations.answerIntegrityV2 = { previous };
+  return true;
 }
 
 function renderLevelSelector(b1, b2, state) {
@@ -959,7 +1125,7 @@ function renderDashboard(level, data, state) {
       <div class="telc-progress-card"><strong>${stats.percent}%</strong><span>${stats.completed} من ${stats.total} مجموعة مكتملة</span><div class="telc-progress"><span style="width:${stats.percent}%"></span></div></div>
     </header>
     <section class="telc-area-grid" aria-label="أقسام امتحان TELC ${level}">
-      ${Object.entries(AREA_META).map(([key, area]) => areaCard(level, key, area, data, state)).join("")}
+      ${PUBLIC_AREAS.map(([key, area], index) => areaCard(level, key, area, index, data, state)).join("")}
     </section>
     ${renderSimulationCard(level, data, state)}
   </div>`;
@@ -967,7 +1133,7 @@ function renderDashboard(level, data, state) {
 
 function renderSimulationCard(level, data, state) {
   const session = state.simulations[level];
-  const moduleCount = Object.keys(data.modules).length;
+  const moduleCount = session?.plan.length ?? Object.keys(data.modules).filter((module) => PUBLIC_MODULES.has(module)).length;
   const completed = session?.completed?.length || 0;
   return `<section class="telc-simulation-card" data-simulation-level="${level}">
     <div class="telc-simulation-card__copy"><span class="telc-kicker">Prüfungssimulation · محاكاة الامتحان</span><h2>اختبر استعدادك في جلسة كاملة</h2><p>تمرين واحد من كل جزء، مؤقت مستمر، وإجابات محفوظة حتى عند مغادرة الصفحة.</p></div>
@@ -981,7 +1147,7 @@ function renderSimulation(level, data, state) {
   if (!session) {
     return `<div class="telc-shell telc-simulation" data-simulation-level="${level}">
       <header class="telc-simulation-hero"><span class="telc-kicker">TELC ${level} · Prüfungssimulation</span><h1>محاكاة امتحان كاملة</h1><p>سنختار تمرينًا من كل جزء من أجزاء الامتحان. يعمل المؤقت باستمرار، وتبقى إجاباتك محفوظة محليًا إذا غادرت وعدت لاحقًا.</p></header>
-      <section class="telc-simulation-overview"><div><strong>${Object.keys(data.modules).length}</strong><span>أجزاء امتحانية</span></div><div><strong>${level === "B1" ? "150" : "180"}</strong><span>دقيقة</span></div><div><strong>∞</strong><span>إعادة بلا حدود</span></div></section>
+      <section class="telc-simulation-overview"><div><strong>${Object.keys(data.modules).filter((module) => PUBLIC_MODULES.has(module)).length}</strong><span>أجزاء امتحانية</span></div><div><strong>${level === "B1" ? "150" : "180"}</strong><span>دقيقة</span></div><div><strong>∞</strong><span>إعادة بلا حدود</span></div></section>
       <button class="telc-primary-link telc-simulation-start" type="button" data-simulation-start="${level}">ابدأ المحاكاة الآن</button>
     </div>`;
   }
@@ -999,7 +1165,8 @@ function renderSimulation(level, data, state) {
 
 function renderResults(level, data, state) {
   const stats = levelStats(level, data, state);
-  const scored = Object.entries(state.results).filter(([key]) => key.startsWith(`${level}:`));
+  const scored = Object.entries(state.results).filter(([key]) =>
+    key.startsWith(`${level}:`) && PUBLIC_MODULES.has(key.split(":")[1]));
   const correct = scored.reduce((sum, [, result]) => sum + result.score, 0);
   const total = scored.reduce((sum, [, result]) => sum + result.total, 0);
   const average = total ? Math.round((correct / total) * 100) : 0;
@@ -1010,7 +1177,7 @@ function renderResults(level, data, state) {
       <article><span>متوسط التصحيح</span><strong>${average}%</strong><p>${correct} من ${total || 0} إجابة صحيحة</p></article>
       <article><span>محاولات مصححة</span><strong>${scored.length}</strong><p>يمكنك إعادة أي تمرين بلا حدود</p></article>
     </section>
-    <section class="telc-result-breakdown">${Object.entries(AREA_META).map(([areaKey, area]) => {
+    <section class="telc-result-breakdown">${PUBLIC_AREAS.map(([areaKey, area]) => {
     const moduleNames = new Set(area.modules);
     const areaResults = scored.filter(([key]) => moduleNames.has(key.split(":")[1]));
     const areaCorrect = areaResults.reduce((sum, [, result]) => sum + result.score, 0);
@@ -1021,13 +1188,13 @@ function renderResults(level, data, state) {
   </div>`;
 }
 
-function areaCard(level, key, area, data, state) {
+function areaCard(level, key, area, index, data, state) {
   const keys = area.modules.flatMap((module) => (data.modules[module] || []).map((item) => exerciseKey(level, module, item)));
   const completed = keys.filter((itemKey) => state.completed[itemKey]).length;
   return `<a class="telc-area-card" data-accent="${area.accent}" href="#/telc/${level}/${key}">
-    <div class="telc-area-card__top"><span class="telc-area-index">${String(Object.keys(AREA_META).indexOf(key) + 1).padStart(2, "0")}</span><span>${completed}/${keys.length}</span></div>
+    <div class="telc-area-card__top"><span class="telc-area-index">${String(index + 1).padStart(2, "0")}</span><span>${completed}/${keys.length}</span></div>
     <h2>${area.label}</h2><strong>${area.de}</strong><p>${area.description}</p>
-    <div class="telc-area-card__footer"><span>${keys.length} مجموعة</span><span aria-hidden="true">←</span></div>
+    <div class="telc-area-card__footer"><span>عرض التمارين</span><span aria-hidden="true">←</span></div>
   </a>`;
 }
 
@@ -1036,49 +1203,186 @@ function renderLibrary(level, areaKey, data, state, selectedModule) {
   const modules = selectedModule && area.modules.includes(selectedModule) ? [selectedModule] : area.modules;
   return `<div class="telc-shell">
     <header class="telc-library-head"><span class="telc-kicker">${area.de}</span><h1>${area.label}</h1><p>${area.description}</p></header>
-    <nav class="telc-module-tabs" aria-label="أجزاء ${area.de}">
+    ${area.modules.length > 1 ? `<nav class="telc-module-tabs" aria-label="أجزاء ${area.de}">
       <a class="${selectedModule ? "" : "is-active"}" href="#/telc/${level}/${areaKey}">الكل</a>
       ${area.modules.map((module) => `<a class="${selectedModule === module ? "is-active" : ""}" href="#/telc/${level}/${areaKey}/${module}">${MODULE_LABELS[module]}</a>`).join("")}
-    </nav>
-    ${modules.map((module) => exerciseSection(level, areaKey, module, data.modules[module] || [], state)).join("")}
+    </nav>` : ""}
+    ${modules.map((module) => exerciseSection(level, areaKey, module, data.modules[module] || [], state, area.modules.length > 1)).join("")}
   </div>`;
 }
 
-function exerciseSection(level, areaKey, module, items, state) {
-  return `<section class="telc-exercise-section"><div class="telc-section-heading"><div><span>Prüfungsteil</span><h2>${MODULE_LABELS[module]}</h2></div><strong>${items.length} مجموعة</strong></div>
+function exerciseSection(level, areaKey, module, items, state, showHeading) {
+  return `<section class="telc-exercise-section">${showHeading ? `<div class="telc-section-heading"><h2 lang="de" dir="ltr">${MODULE_LABELS[module]}</h2><strong>${items.length} مجموعة</strong></div>` : ""}
     <div class="telc-exercise-grid">${items.map((item, index) => {
     const key = exerciseKey(level, module, item);
     const result = state.results[key];
     const complete = Boolean(state.completed[key]);
     return `<a class="telc-exercise-card ${complete ? "is-complete" : ""}" href="#/telc/${level}/${areaKey}/${module}/${index}">
         <span class="telc-exercise-number">${String(index + 1).padStart(2, "0")}</span>
-        <div><h3>${escapeHtml(exerciseTitle(item))}</h3><p>${exerciseSubtitle(module, item)}</p></div>
+        <div><h3 dir="auto">${escapeHtml(exerciseTitle(item))}</h3><p>${exerciseSubtitle(module, item)}</p></div>
         <span class="telc-exercise-status">${result ? `${result.score}/${result.total}` : complete ? "مكتمل" : "ابدأ"}</span>
       </a>`;
   }).join("")}</div></section>`;
 }
 
-function renderExercise(level, areaKey, module, index, item, total, state) {
+function renderExercise(level, areaKey, module, index, item, total, state, selectedVariant = 0) {
   const key = exerciseKey(level, module, item);
-  const expected = expectedAnswers(module, item);
   const saved = state.answers[key] || {};
-  const result = state.results[key];
+  const session = state.simulations[level];
+  const inSimulation = isSimulationExercise({ module, exercise: index }, session);
+  const inExam = inSimulation && !session.completed.includes(key);
+  const expected = scorableAnswers(module, item, inSimulation);
+  const resolutions = item.answerIntegrityResolutions || {};
+  const accepted = Object.fromEntries(Object.entries(resolutions).flatMap(([position, repair]) =>
+    !inSimulation && repair.accepted.length > 1 ? [[position, repair.accepted]] : []));
+  const flaggedNumbers = Object.values(item.answerIntegrityFlags || {}).map(({ number }) => number);
+  const studyOnlyNumbers = Object.values(resolutions).filter(({ accepted }) => accepted.length > 1).map(({ number }) => number);
+  const result = inExam ? null : state.results[key];
   const complete = Boolean(state.completed[key]);
-  const body = renderExerciseBody(module, item, key, saved, result, state.drafts[key] || "");
+  const feedback = result && (flaggedNumbers.length || Object.keys(resolutions).length)
+    ? { ...result, expected, accepted }
+    : result;
+  const body = renderExerciseBody(module, item, key, saved, feedback, state.drafts[key] || "");
   const previous = index > 0 ? `#/telc/${level}/${areaKey}/${module}/${index - 1}` : null;
-  const next = index + 1 < total ? `#/telc/${level}/${areaKey}/${module}/${index + 1}` : `#/telc/${level}/${areaKey}/${module}`;
+  const list = areaKey === "tuerkei" ? `#/telc/${level}/hoeren` : `#/telc/${level}/${areaKey}/${module}`;
+  const next = index + 1 < total ? `#/telc/${level}/${areaKey}/${module}/${index + 1}` : list;
 
   const vocabularyControls = areaKey === "lesen" ? renderVocabularyControls() : "";
-  return `<div class="telc-shell telc-exam-shell" data-exercise-key="${escapeAttribute(key)}" data-expected="${escapeAttribute(JSON.stringify(expected))}" ${areaKey === "lesen" ? "data-vocabulary-enabled" : ""}>
-    <header class="telc-exam-head"><div><span class="telc-kicker">${MODULE_LABELS[module]} · ${index + 1}/${total}</span><h1>${escapeHtml(exerciseTitle(item))}</h1></div><span data-saved-indicator>يُحفظ تلقائيًا</span></header>
+  const variants = level === "B2" && module === "lesenTeil2" && item.variants?.length > 1 ? `<nav class="telc-module-tabs" aria-label="Varianten">${item.variants.map((variant, i) => `<a ${i === selectedVariant ? 'aria-current="page" class="is-active"' : ""} href="#/telc/${level}/${areaKey}/${module}/${index}${i ? `/${i}` : ""}">${escapeHtml(variant.variantName || `Variante ${i + 1}`)}</a>`).join("")}</nav>` : "";
+  return `<div class="telc-exam-shell" data-exercise-key="${escapeAttribute(key)}" ${level === "B2" ? 'data-b2-keywords' : ""} ${/^(sprachbausteine|schreiben|sprechen)/.test(module) ? 'data-hide-keywords' : ""} data-expected="${escapeAttribute(JSON.stringify(expected))}" data-accepted-answers="${escapeAttribute(JSON.stringify(accepted))}" ${areaKey === "lesen" ? "data-vocabulary-enabled" : ""}>
+    <div class="telc-frame telc-exam-content">
+    <header class="telc-exam-head"><div><span class="telc-kicker" lang="de">${MODULE_LABELS[module]} · ${index + 1}/${total}</span><h1 id="telc-exam-title">${escapeHtml(exerciseTitle(item))}</h1></div><span dir="rtl" data-saved-indicator aria-live="polite"></span></header>
     ${result ? `<div class="telc-result ${result.percent >= 60 ? "is-pass" : "is-review"}"><strong>${result.score}/${result.total}</strong><span>${result.percent >= 60 ? "أحسنت — نتيجة ناجحة" : "راجع الإجابات وحاول مجددًا"}</span><em>${result.percent}%</em></div>` : ""}
+    ${variants}
+    ${flaggedNumbers.length ? `<p class="telc-grading-note" data-answer-integrity role="status" lang="de" dir="ltr">Aufgabe ${flaggedNumbers.join(", ")} wird nicht gewertet.</p>` : ""}
+    ${studyOnlyNumbers.length ? `<p class="telc-grading-note" data-study-only-answers lang="de" dir="ltr">Aufgabe ${studyOnlyNumbers.join(", ")}: mehrere gültige Antworten im Training · ohne Wertung in der Simulation</p>` : ""}
     ${body}
+    ${level === "B2" && expected && result && !inExam && /^(lesen|sprachbausteine)/.test(module) ? renderAnswerReview(module, item, expected, saved) : ""}
+    </div>
     ${vocabularyControls}
-    <footer class="telc-exam-actions">
-      <div><a class="telc-secondary-link" href="#/telc/${level}/${areaKey}/${module}">العودة للقائمة</a>${previous ? `<a class="telc-secondary-link" href="${previous}">السابق</a>` : ""}<a class="telc-secondary-link" href="${next}">التالي</a></div>
+    <footer class="telc-frame telc-exam-actions">
+      <div><a class="telc-secondary-link" href="${list}">العودة للقائمة</a>${previous ? `<a class="telc-secondary-link" href="${previous}">السابق</a>` : ""}<a class="telc-secondary-link" href="${next}">التالي</a></div>
       <div><button class="telc-quiet-button" type="button" data-telc-reset="${escapeAttribute(key)}">إعادة الضبط</button><button class="telc-submit-button" type="button" data-telc-${expected ? "submit" : "complete"}="${escapeAttribute(key)}">${expected ? "تصحيح الإجابات" : complete ? "تم الإنجاز ✓" : "حفظ كمنجز"}</button></div>
     </footer>
   </div>`;
+}
+
+function answerEvidence(module, item, index, value) {
+  const letter = String(value ?? "").toLowerCase();
+  const choice = typeof value === "number" || /^\d+$/.test(letter) ? Number(value) : letter.charCodeAt(0) - 97;
+  if (module === "lesenTeil1") {
+    return { label: item.headings[choice], text: item.texte[index], number: index + 1 };
+  }
+  if (module === "lesenTeil2") {
+    const question = (item.questions || item.variants?.[0]?.fragen || [])[index];
+    return { label: (question?.opts || question?.options || [])[choice], text: item.text, prompt: question?.text, number: question?.nr ?? index + 6 };
+  }
+  if (module === "lesenTeil3") {
+    const situation = item.situations[index];
+    const ads = item.anzeigen || item.infotexts || {};
+    const ad = Object.entries(ads).find(([key]) => key.toLowerCase() === letter)?.[1];
+    return { label: letter === "x" ? "Keine passende Anzeige / No matching advertisement" : `Anzeige ${letter.toUpperCase()}`,
+      text: letter === "x" ? situation?.text : ad, prompt: situation?.text, number: situation?.id ?? index + 11 };
+  }
+  const gap = gapItems(item)[index];
+  const label = gap?.opts?.[choice] ?? item.woerter?.[letter];
+  const pattern = new RegExp(`\\[${Number(gap?.id)}(b?)\\]`, "g");
+  const blocks = String(item.briefText ?? "").split(/\n{2,}/).filter((block) => [...block.matchAll(pattern)].length);
+  return { label, number: gap?.id ?? index + 1,
+    text: blocks.map((block) => block.replace(pattern, (_, suffix) => splitPairedOption(label ?? "", Boolean(suffix)))).join(" "),
+    masked: blocks.map((block) => block.replace(pattern, "_____")).join(" "),
+    grammar: true };
+}
+
+function clueExcerpt(text, cue) {
+  const sections = stripFormatting(text).match(/[^.!?]+[.!?]?/g) || [];
+  const words = (value) => [...new Set((stripFormatting(value).toLowerCase().match(/[\p{L}]{5,}/gu) || []))];
+  const terms = words(cue);
+  const ranked = sections.map((sentence, index) => ({ sentence: sentence.trim(), index,
+    score: words(sentence).filter((word) => terms.some((term) => word === term)).length }));
+  const best = ranked.reduce((winner, entry) => entry.score > (winner?.score ?? 0) ? entry : winner, null);
+  return (best?.sentence || ranked[0]?.sentence || "").slice(0, 440);
+}
+
+const STUDY_GRAMMAR_RULES = {
+  obwohl: ["„Obwohl“ leitet einen einräumenden Nebensatz ein. Das finite Verb steht am Ende.", "Obwohl introduces a concessive subordinate clause with the finite verb at the end."],
+  weil: ["„Weil“ nennt einen Grund und leitet einen Nebensatz ein.", "Weil gives a reason and introduces a subordinate clause."],
+  während: ["„Während“ kann Gleichzeitigkeit oder einen Gegensatz ausdrücken; vor einer Nominalgruppe kann es auch eine Präposition sein.", "Während can express simultaneity or contrast. Before a noun phrase it can also be a preposition."],
+  deshalb: ["„Deshalb“ bezeichnet eine Folge. Steht es am Satzanfang, folgt im Hauptsatz das finite Verb.", "Deshalb marks a consequence. When it begins a main clause, the finite verb follows it."],
+  sondern: ["„Sondern“ korrigiert oder ergänzt eine vorangehende Verneinung, etwa bei „nicht nur …, sondern auch …“.", "Sondern corrects or adds to a preceding negative, as in nicht nur …, sondern auch … ."],
+  "so dass": ["„So dass“ leitet einen Nebensatz ein, der eine Folge beschreibt.", "So dass introduces a subordinate clause that states a consequence."],
+  "um … zu": ["„Um … zu“ kennzeichnet einen Zweck und wird mit einem Infinitiv verwendet.", "Um … zu expresses purpose and is used with an infinitive."],
+  damit: ["„Damit“ nennt einen Zweck oder ein Ziel.", "Damit introduces a purpose or goal."],
+  trotzdem: ["„Trotzdem“ markiert einen Gegensatz zu einer Erwartung.", "Trotzdem marks a contrast with an expectation."],
+  wenn: ["„Wenn“ kann eine Bedingung oder einen wiederholten Zeitpunkt einleiten.", "Wenn can introduce a condition or a recurring time."],
+  als: ["„Als“ kann einen einmaligen Zeitpunkt in der Vergangenheit einleiten oder einen Vergleich ausdrücken.", "Als can introduce a single past time or express a comparison."],
+};
+
+function distractorContrast(module, item, position, selected, correct) {
+  const same = value => String(value).toLowerCase() === String(selected).toLowerCase();
+  if (module === "lesenTeil1") {
+    const destination = item.answers.findIndex(same);
+    if (destination >= 0 && destination !== position) {
+      return ["Diese Überschrift gehört laut Lösung zu Text " + (destination + 1) + ". Vergleiche dessen Thema mit diesem Text.",
+        "The answer key assigns this heading to passage " + (destination + 1) + ". Compare that passage’s topic with this one."];
+    }
+  }
+  if (module === "lesenTeil3" && !same("x")) {
+    const destination = item.situations.findIndex((entry,index) => index !== position && same(entry.answer));
+    if (destination >= 0) {
+      const number = item.situations[destination].id ?? destination + 11;
+      return ["Diese Anzeige gehört laut Lösung zu Situation " + number + ". Vergleiche die Anforderungen der beiden Situationen.",
+        "The answer key assigns this advertisement to situation " + number + ". Compare the two situations’ requirements."];
+    }
+  }
+  if (module.startsWith("sprachbausteine")) {
+    const ruleFor = value => STUDY_GRAMMAR_RULES[stripFormatting(answerEvidence(module,item,position,value).label).toLowerCase()];
+    const wrongRule = ruleFor(selected);
+    const rightRule = ruleFor(correct);
+    if (wrongRule && rightRule && wrongRule !== rightRule) {
+      return ["Deine Wahl: " + wrongRule[0] + " Im gegebenen Satz: " + rightRule[0],
+        "Your choice: " + wrongRule[1] + " In the given sentence: " + rightRule[1]];
+    }
+  }
+  return null;
+}
+
+function renderAnswerReview(module, item, expected, saved) {
+  const rows = Object.entries(expected).map(([position, answer]) => {
+    const index = Number(position);
+    const detail = answerEvidence(module, item, index, answer);
+    const choice = saved[position];
+    const repair = item.answerIntegrityResolutions?.[position];
+    const accepted = repair?.accepted || [answer];
+    const wrong = choice != null && !matchesAnswer(choice, accepted);
+    const picked = wrong ? answerEvidence(module, item, index, choice) : null;
+    const specific = wrong ? distractorContrast(module,item,index,choice,answer) : null;
+    const excerpt = detail.grammar ? stripFormatting(detail.text) : clueExcerpt(detail.text, `${detail.label ?? ""} ${detail.prompt ?? ""}`);
+    const rule = detail.grammar && STUDY_GRAMMAR_RULES[stripFormatting(detail.label).toLowerCase()];
+    const reason = rule || (detail.grammar ?
+      ["Der eingesetzte Ausdruck zeigt die Kombination, die für diese Lücke im Lösungsschlüssel steht.", "The completed context shows the expression the answer key assigns to this gap."] :
+      ["Prüfe die richtige Auswahl am Ausschnitt. Der Ausschnitt ist ein Lesehinweis und kann weiteren Kontext benötigen.", "Check the keyed choice against the excerpt. It is a reading clue and may need additional context."]);
+    const answerLabel = typeof answer === "number" ? String.fromCharCode(65 + answer) : String(answer).toUpperCase();
+    if (repair) {
+      const labels = accepted.map((value) => stripFormatting(answerEvidence(module, item, index, value).label));
+      const keyLabel = repair.sourceAnswerKind === "legacy" ? "Bisher / Previous" : "Quellenschlüssel / Source key";
+      return `<article data-answer-review-item data-answer-repair="${escapeAttribute(repair.kind)}"><h3>Aufgabe ${escapeHtml(detail.number)}</h3>
+        <p><strong>Gültig / Accepted:</strong> ${escapeHtml(labels.join(" · "))}</p>
+        <p><strong>${keyLabel}:</strong> ${escapeHtml(repair.sourceAnswer)}</p>
+        ${wrong ? `<p><strong>Deine Auswahl / Your choice:</strong> ${escapeHtml(stripFormatting(picked?.label || choice))}</p>` : ""}
+        <p lang="de">${escapeHtml(repair.explanation.de)}</p><p lang="en">${escapeHtml(repair.explanation.en)}</p>
+        <blockquote lang="de" dir="ltr">${escapeHtml(repair.evidence.join(" … "))}</blockquote></article>`;
+    }
+    const revealed = `<p><strong>Richtig / Correct:</strong> ${escapeHtml(answerLabel)}${detail.label ? ` · ${escapeHtml(stripFormatting(detail.label))}` : ""}</p><p lang="de">${reason[0]}</p><p lang="en">${reason[1]}</p>`;
+    const contrast = picked ? `<p><strong>Deine Auswahl / Your choice:</strong> ${escapeHtml(stripFormatting(picked.label || choice))}</p>
+      <p lang="de">${escapeHtml(specific?.[0] || (detail.grammar ? "Vergleiche die beiden eingesetzten Ausdrücke im selben Satz." : "Vergleiche die Aussage deiner Auswahl mit dem Textausschnitt."))}</p>
+      <p lang="en">${escapeHtml(specific?.[1] || (detail.grammar ? "Compare how the two expressions read in the same sentence." : "Compare the claim made by your choice with the quoted context."))}</p>
+      ${detail.grammar && picked.text ? `<blockquote>${escapeHtml(stripFormatting(picked.text))}</blockquote>` : ""}` : "";
+    return `<article data-answer-review-item><h3>Aufgabe ${escapeHtml(detail.number)}</h3>
+      ${revealed}${excerpt ? `<blockquote lang="de" dir="ltr">${escapeHtml(excerpt)}</blockquote>` : ""}${contrast}</article>`;
+  });
+  return `<section class="telc-answer-review" lang="de" dir="ltr" aria-label="Lösungen und Erklärungen" data-answer-review>
+    <h2>Lösungen · Answer review</h2>${rows.join("")}</section>`;
 }
 
 function renderVocabularyControls() {
@@ -1114,7 +1418,7 @@ function renderExerciseBody(module, item, key, saved, result, draft) {
   if (module === "lesenTeil3") return renderSituationMatch(item, key, saved, result);
   if (module === "sprachbausteineTeil1") return renderGapOptions(item, saved, result);
   if (module === "sprachbausteineTeil2") return renderWordBank(item, saved, result);
-  if (module.startsWith("hoeren")) return renderListening(item, saved, result);
+  if (module.startsWith("hoeren")) return renderListening(item, saved, result, key.startsWith("B2:") ? module : null);
   if (module === "schreiben") return renderWriting(item, key, draft);
   return renderSpeaking(item, key, draft);
 }
@@ -1124,7 +1428,7 @@ function renderHeadingMatch(item, key, saved, result) {
   const headingLabels = Object.fromEntries(letters.map((letter, index) => [letter, item.headings[index]]));
   return `<div class="telc-workspace"><main class="telc-content-stack">${item.texte.map((text, index) => {
     const question = String(index);
-    return `<article class="telc-text-card ${feedbackClass(result, saved[question], item.answers[index])}"><div class="telc-text-card__answer"><span>Text ${index + 1}</span>${selectControl(question, letters, saved[question], "اختر العنوان", headingLabels)}</div>${renderVocabularyPassage(text, `${key}:text:${index}`)}</article>`;
+    return `<article class="telc-text-card ${feedbackClass(questionFeedback(result, question), saved[question], result?.accepted?.[question] || item.answers[index])}"><div class="telc-text-card__answer"><span>Text ${index + 1}</span>${selectControl(question, letters, saved[question], "اختر العنوان", headingLabels)}</div>${renderVocabularyPassage(text, `${key}:text:${index}`)}</article>`;
   }).join("")}</main><aside class="telc-reference-panel"><h2>Überschriften</h2>${item.headings.map((heading, index) => `<div class="telc-heading-option"><strong>${letters[index].toUpperCase()}</strong><span>${inlineRichText(heading)}</span></div>`).join("")}</aside></div>`;
 }
 
@@ -1134,14 +1438,17 @@ function renderReadingChoice(item, key, saved, result) {
   return `<div class="telc-workspace"><article class="telc-reading-paper">${renderVocabularyPassage(item.text, `${key}:text`)}</article><aside class="telc-question-panel"><h2>Aufgaben</h2>${questions.map((question, index) => {
     const options = question.opts || question.options || [];
     const expected = question.answer ?? question.correct;
-    return radioQuestion(String(index), question.text, options, saved[String(index)], expected, result, typeof expected === "number" ? "index" : "letter");
+    return radioQuestion(String(index), question.text, options, saved[String(index)], expected, questionFeedback(result, index), typeof expected === "number" ? "index" : "letter");
   }).join("")}</aside></div>`;
 }
 
 function renderSituationMatch(item, key, saved, result) {
   const materials = item.anzeigen || item.infotexts || {};
   const keys = Object.keys(materials);
-  return `<div class="telc-workspace"><main class="telc-content-stack">${item.situations.map((situation, index) => `<article class="telc-situation-card ${feedbackClass(result, saved[String(index)], situation.answer)}"><span>${situation.id ?? index + 1}</span><div>${renderVocabularyPassage(situation.text, `${key}:situation:${situation.id ?? index}`)}</div>${selectControl(String(index), keys, saved[String(index)], "اختر الإعلان")}</article>`).join("")}</main><aside class="telc-reference-panel telc-reference-panel--wide"><h2>Anzeigen</h2>${keys.map((letter) => `<details><summary><strong>${letter}</strong> Anzeige ${letter}</summary>${renderVocabularyPassage(materials[letter], `${key}:ad:${letter}`)}</details>`).join("")}</aside></div>`;
+  if (key.startsWith("B2:") && !keys.some((letter) => letter.toLowerCase() === "x")) {
+    keys.push(keys[0] === keys[0]?.toUpperCase() ? "X" : "x");
+  }
+  return `<div class="telc-workspace"><main class="telc-content-stack">${item.situations.map((situation, index) => `<article class="telc-situation-card ${feedbackClass(result, saved[String(index)], situation.answer)}"><span>${situation.id ?? index + 1}</span><div>${renderVocabularyPassage(situation.text, `${key}:situation:${situation.id ?? index}`)}</div>${selectControl(String(index), keys, saved[String(index)], "اختر الإعلان")}</article>`).join("")}</main><aside class="telc-reference-panel telc-reference-panel--wide"><h2>Anzeigen</h2>${Object.keys(materials).filter((letter) => letter.toLowerCase() !== "x").map((letter) => `<details><summary><strong>${letter}</strong> Anzeige ${letter}</summary>${renderVocabularyPassage(materials[letter], `${key}:ad:${letter}`)}</details>`).join("")}</aside></div>`;
 }
 
 function renderGapOptions(item, saved, result) {
@@ -1154,27 +1461,47 @@ function renderWordBank(item, saved, result) {
   return `<div class="telc-workspace telc-gap-workspace"><article class="telc-reading-paper telc-gap-paper"><div class="telc-gap-paper__intro"><span>Sprachbausteine</span><strong>اختر الكلمة مباشرة داخل النص</strong></div>${formatGapText(item, saved, result, words)}</article><aside class="telc-reference-panel"><h2>Wortbank</h2><div class="telc-word-bank">${keys.map((letter) => `<span><strong>${letter.toUpperCase()}</strong>${escapeHtml(words[letter])}</span>`).join("")}</div></aside></div>`;
 }
 
-function renderListening(item, saved, result) {
+function renderListening(item, saved, result, b2Module) {
   const items = item.items || (item.aussagen || []).map((text, index) => ({ id: index + 1, text }));
   const hasAnswers = items.every((entry) => typeof entry.answer === "boolean");
-  return `<div class="telc-workspace"><main class="telc-content-stack"><section class="telc-listening-intro"><span>Hörtraining</span><h2>${escapeHtml(item.title || item.name)}</h2><p>${hasAnswers ? "اقرأ العبارات ثم اختر صحيح أو خطأ. يمكنك فتح نص الاستماع عند الحاجة." : "هذه المجموعة مخصصة للتدريب الذاتي. استمع إلى المادة المرتبطة بالكود ثم علّم العبارات التي راجعتها."}</p>${item.code ? `<strong>Audio-Code: ${escapeHtml(item.code)}</strong>` : ""}</section>${item.hoertext ? `<details class="telc-transcript"><summary>إظهار نص الاستماع · Hörtext</summary>${formatRichText(item.hoertext)}</details>` : ""}</main><aside class="telc-question-panel"><h2>Aussagen</h2>${items.map((entry, index) => hasAnswers ? radioQuestion(String(index), entry.text, ["Richtig", "Falsch"], saved[String(index)], entry.answer, result, "boolean") : `<label class="telc-self-check"><input type="checkbox" data-telc-answer="${index}" value="reviewed" ${saved[String(index)] ? "checked" : ""}><span class="telc-checkmark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span><span class="telc-self-check__text">${escapeHtml(entry.text)}</span></label>`).join("")}</aside></div>`;
+  const audio = b2Module ? listeningAvailability(item, b2Module) : null;
+  const audioUrl = item.audioReferences?.find((url) => typeof url === "string" && url.startsWith("https://telccfree.com/"));
+  const player = audioUrl ? `<audio class="telc-listening-player" data-telc-audio controls preload="${item.sourceFidelityRecordingUnverified ? "none" : "metadata"}" aria-label="Hörtext" src="${escapeAttribute(audioUrl)}"></audio><p role="status" lang="de" dir="ltr" data-telc-audio-status></p>` : "";
+  const availability = audio === "unverified"
+    ? '<p class="telc-listening-note" lang="de" dir="ltr">Audio nur zum Üben verfügbar.</p>'
+    : !audioUrl ? '<p class="telc-listening-note" lang="de" dir="ltr">Kein Audio verfügbar.</p>' : "";
+  return `<div class="telc-workspace"><main class="telc-content-stack"><section class="telc-listening-intro" ${audio ? `data-listening-availability="${audio}"` : ""}><h2 lang="de" dir="ltr">Hörtraining</h2><p>${hasAnswers ? "استمع ثم اختر صحيح أو خطأ." : "استمع وعلّم العبارات التي راجعتها."}</p>${player}${availability}${!audioUrl && item.code ? `<p lang="de" dir="ltr">Audio-Code: ${escapeHtml(item.code)}</p>` : ""}</section>${item.hoertext ? `<details class="telc-transcript"><summary>إظهار نص الاستماع · Hörtext</summary>${formatRichText(item.hoertext)}</details>` : ""}</main><aside class="telc-question-panel telc-listening-questions"><h2 lang="de" dir="ltr">Aussagen</h2>${items.map((entry, index) => hasAnswers ? renderListeningStatement(entry, index, saved, result) : `<label class="telc-self-check"><input type="checkbox" data-telc-answer="${index}" value="reviewed" ${saved[String(index)] ? "checked" : ""}><span class="telc-checkmark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span><span class="telc-self-check__text">${escapeHtml(entry.text)}</span></label>`).join("")}</aside></div>`;
+}
+
+function renderListeningStatement(entry, index, saved, result) {
+  const value = saved[String(index)];
+  const reviewed = value === "reviewed"
+    ? "<small data-listening-previously-reviewed>Bereits angesehen</small>"
+    : "";
+  return reviewed + radioQuestion(String(index), entry.text, ["Richtig", "Falsch"], value, entry.answer, result, "boolean");
 }
 
 function renderWriting(item, key, draft) {
-  return `<div class="telc-writing-layout"><section class="telc-prompt-card"><span>Situation</span><h2>${escapeHtml(item.title)}</h2><p>${escapeHtml(item.situation)}</p>${item.anzeige ? `<blockquote>${escapeHtml(item.anzeige)}</blockquote>` : ""}<h3>Behandeln Sie diese Punkte:</h3><ol>${item.punkte.map((point) => `<li>${escapeHtml(point)}</li>`).join("")}</ol></section><section class="telc-editor-card"><label for="telc-draft">Ihre Antwort</label>${characterToolbar("telc-draft")}<textarea id="telc-draft" data-telc-draft="${escapeAttribute(key)}" placeholder="Schreiben Sie hier Ihre Antwort …">${escapeHtml(draft)}</textarea><div><span data-draft-count>${draft.length} Zeichen</span><span>المسودة محفوظة تلقائيًا</span></div></section></div>`;
+  return `<div class="telc-writing-layout"><section class="telc-prompt-card"><h2>Situation</h2><p>${escapeHtml(item.situation)}</p>${item.anzeige ? `<blockquote>${escapeHtml(item.anzeige)}</blockquote>` : ""}<h3>Behandeln Sie diese Punkte:</h3><ol>${item.punkte.map((point) => `<li>${escapeHtml(point)}</li>`).join("")}</ol></section><section class="telc-editor-card"><label for="telc-draft">Ihre Antwort</label>${characterToolbar("telc-draft")}<textarea id="telc-draft" data-telc-draft="${escapeAttribute(key)}" placeholder="Schreiben Sie hier Ihre Antwort …">${escapeHtml(draft)}</textarea><div><span data-draft-count>${draft.length} Zeichen</span><span>المسودة محفوظة تلقائيًا</span></div></section></div>`;
 }
 
 function renderSpeaking(item, key, draft) {
   const planningPoints = item.teil3s || item.teil3_stichworte || [];
-  return `<div class="telc-speaking-layout"><section class="telc-prompt-card"><span>Thema</span><h2>${escapeHtml(item.titel || item.thema)}</h2>${item.mA ? `<div class="telc-opinion-grid"><article><strong>${escapeHtml(item.mA.name)}</strong>${formatRichText(item.mA.text)}</article><article><strong>${escapeHtml(item.mB?.name || "Position B")}</strong>${formatRichText(item.mB?.text || "")}</article></div>` : item.teil2 ? `<div class="telc-speaking-text">${formatRichText(item.teil2)}</div>` : ""}<h3>Gemeinsam planen</h3><p>${escapeHtml(item.teil3 || "")}</p>${planningPoints.length ? `<ul>${planningPoints.map((point) => `<li>${escapeHtml(point)}</li>`).join("")}</ul>` : ""}</section><section class="telc-editor-card"><label for="telc-notes">Notizen und Redemittel</label>${characterToolbar("telc-notes")}<textarea id="telc-notes" data-telc-draft="${escapeAttribute(key)}" placeholder="Notieren Sie Argumente, Beispiele und Redemittel …">${escapeHtml(draft)}</textarea><div><span data-draft-count>${draft.length} Zeichen</span><span>تُحفظ ملاحظاتك تلقائيًا</span></div></section></div>`;
+  return `<div class="telc-speaking-layout"><section class="telc-prompt-card"><h2>Thema</h2>${item.mA ? `<div class="telc-opinion-grid"><article><strong>${escapeHtml(item.mA.name)}</strong>${formatRichText(item.mA.text)}</article><article><strong>${escapeHtml(item.mB?.name || "Position B")}</strong>${formatRichText(item.mB?.text || "")}</article></div>` : item.teil2 ? `<div class="telc-speaking-text">${formatRichText(item.teil2)}</div>` : ""}${item.speakingPart === 2 ? "" : `<h3>Gemeinsam planen</h3><p>${escapeHtml(item.teil3 || "")}</p>`}${planningPoints.length ? `<ul>${planningPoints.map((point) => `<li>${escapeHtml(point)}</li>`).join("")}</ul>` : ""}</section><section class="telc-editor-card"><label for="telc-notes">Notizen und Redemittel</label>${characterToolbar("telc-notes")}<textarea id="telc-notes" data-telc-draft="${escapeAttribute(key)}" placeholder="Notieren Sie Argumente, Beispiele und Redemittel …">${escapeHtml(draft)}</textarea><div><span data-draft-count>${draft.length} Zeichen</span><span>تُحفظ ملاحظاتك تلقائيًا</span></div></section></div>`;
 }
 
 function characterToolbar(targetId) {
   return `<div class="telc-character-toolbar" role="group" aria-label="Deutsche Sonderzeichen">${["ä", "Ä", "ö", "Ö", "ü", "Ü", "ß"].map((character) => `<button type="button" data-telc-character="${character}" aria-label="${character} in das Textfeld einfügen" aria-controls="${targetId}">${character}</button>`).join("")}</div>`;
 }
 
+function gapItems(item) {
+  if (Array.isArray(item.items)) return item.items;
+  if (!item.woerter || !item.answers || Array.isArray(item.answers)) return [];
+  return Object.entries(item.answers).map(([id, answer]) => ({ id, answer }));
+}
+
 function formatGapText(item, saved, result, wordLabels = null) {
-  const gaps = new Map(item.items.map((gap, index) => [String(gap.id), { gap, index }]));
+  const gaps = new Map(gapItems(item).map((gap, index) => [String(gap.id), { gap, index }]));
   return String(item.briefText ?? "").split(/\n{2,}/).map((paragraph) => {
     let cursor = 0;
     let content = "";
@@ -1190,7 +1517,7 @@ function formatGapText(item, saved, result, wordLabels = null) {
         const labels = gap.opts
           ? Object.fromEntries(options.map((letter, optionIndex) => [letter, splitPairedOption(gap.opts[optionIndex], Boolean(match[2]))]))
           : wordLabels;
-        const feedback = feedbackClass(result, saved[String(index)], gap.answer);
+        const feedback = feedbackClass(questionFeedback(result, index), saved[String(index)], result?.accepted?.[index] || gap.answer);
         content += selectControl(String(index), options, saved[String(index)], `Lücke ${match[1]}${match[2]}`, labels, `telc-inline-select ${feedback}`);
       }
       cursor = match.index + match[0].length;
@@ -1201,15 +1528,15 @@ function formatGapText(item, saved, result, wordLabels = null) {
 }
 
 function splitPairedOption(option, useSecondPart) {
-  const parts = String(option).split(/\s*\.\.\.\s*/);
+  const parts = String(option).split(/\s*(?:\.\.\.|---)\s*/);
   return parts.length > 1 ? parts[useSecondPart ? 1 : 0] : option;
 }
 
 function radioQuestion(questionKey, prompt, options, saved, expected, result, mode) {
-  return `<fieldset class="telc-radio-question"><legend>${escapeHtml(prompt)}</legend>${options.map((option, index) => {
+  return `<fieldset class="telc-radio-question"><legend>${inlineRichText(prompt)}</legend>${options.map((option, index) => {
     const value = mode === "boolean" ? String(index === 0) : mode === "index" ? String(index) : String.fromCharCode(97 + index);
     const stateClass = result ? String(value) === String(expected) ? "is-correct" : String(saved) === value ? "is-wrong" : "" : "";
-    return `<label class="${stateClass}"><input type="radio" name="q-${questionKey}" data-telc-answer="${questionKey}" value="${value}" ${String(saved) === value ? "checked" : ""}><span>${escapeHtml(option)}</span></label>`;
+    return `<label class="${stateClass}"><input type="radio" name="q-${questionKey}" data-telc-answer="${questionKey}" value="${value}" ${String(saved) === value ? "checked" : ""}><span>${inlineRichText(option)}</span></label>`;
   }).join("")}</fieldset>`;
 }
 
@@ -1238,6 +1565,23 @@ function stripFormatting(value) {
   return String(value ?? "").replace(/\*\*/g, "").replace(/\s+/g, " ").trim();
 }
 
+function isVerifiedB2Listening(item, module) {
+  const evidence = item.listeningVerification;
+  const count = module.endsWith("2") ? 10 : 5;
+  return Boolean(evidence?.sourceIdentity === "verified" &&
+    evidence.sourceUrl === item.sourceUrl && typeof item.sourceUrl === "string" &&
+    evidence.recordingAlignment === "verified" && evidence.playback === "verified" &&
+    typeof evidence.recordingUrl === "string" && /^https:\/\/telccfree\.com\//i.test(evidence.recordingUrl) &&
+    item.audioReferences?.[0] === evidence.recordingUrl &&
+    ["chromium", "firefox", "webkit"].every((engine) =>
+      ["continuous_or_seek_probe", "prior_positional_probe"].includes(evidence.browserEvidence?.[engine])) &&
+    Array.isArray(item.items) && item.items.length === count &&
+    new Set(item.items.map((statement) => statement.id)).size === count &&
+    item.items.every((statement) => statement.id != null && typeof statement.text === "string" &&
+      statement.text.trim() && typeof statement.answer === "boolean") &&
+    evidence.answers === "verified");
+}
+
 function expectedAnswers(module, item) {
   if (module === "lesenTeil1") return Object.fromEntries(item.answers.map((answer, index) => [String(index), answer]));
   if (module === "lesenTeil2") {
@@ -1245,13 +1589,18 @@ function expectedAnswers(module, item) {
     return Object.fromEntries(questions.map((question, index) => [String(index), question.answer ?? question.correct]));
   }
   if (module === "lesenTeil3") return Object.fromEntries(item.situations.map((entry, index) => [String(index), entry.answer]));
-  if (module.startsWith("sprachbausteine")) return Object.fromEntries(item.items.map((entry, index) => [String(index), entry.answer]));
+  if (module.startsWith("sprachbausteine")) {
+    const visibleGaps = new Set(Array.from(String(item.briefText ?? "").matchAll(/\[(\d+)b?\]/g), (match) => match[1]));
+    const entries = gapItems(item).flatMap((entry, index) => visibleGaps.has(String(entry.id)) ? [[String(index), entry.answer]] : []);
+    return entries.length ? Object.fromEntries(entries) : null;
+  }
   if (module.startsWith("hoeren") && item.items?.every((entry) => typeof entry.answer === "boolean")) return Object.fromEntries(item.items.map((entry, index) => [String(index), String(entry.answer)]));
   return null;
 }
 
 function levelStats(level, data, state) {
-  const keys = Object.entries(data.modules).flatMap(([module, items]) => items.map((item) => exerciseKey(level, module, item)));
+  const keys = Object.entries(data.modules).filter(([module]) => PUBLIC_MODULES.has(module))
+    .flatMap(([module, items]) => items.map((item) => exerciseKey(level, module, item)));
   const completed = keys.filter((key) => state.completed[key]).length;
   return { total: keys.length, completed, percent: keys.length ? Math.round((completed / keys.length) * 100) : 0 };
 }
@@ -1274,9 +1623,33 @@ function exerciseSubtitle(module, item) {
   return MODULE_LABELS[module];
 }
 
+function matchesAnswer(value, expected) {
+  const choices = Array.isArray(expected) ? expected : [expected];
+  return value != null && choices.some((choice) => String(value) === String(choice));
+}
+
+function scorableAnswers(module, item, inSimulation) {
+  const expected = expectedAnswers(module, item);
+  if (!expected) return null;
+  const entries = Object.entries(expected).filter(([position]) =>
+    !item.answerIntegrityFlags?.[position] &&
+    !(inSimulation && item.answerIntegrityResolutions?.[position]?.accepted.length > 1));
+  return entries.length ? Object.fromEntries(entries) : null;
+}
+
+function hasSimulationQuestions(module, item) {
+  if (!item.answerIntegrityFlags && !item.answerIntegrityResolutions) return true;
+  return scorableAnswers(module, item, true) !== null;
+}
+
+function questionFeedback(result, position) {
+  if (!result || !Object.hasOwn(result, "expected") || Object.hasOwn(result.expected || {}, position)) return result;
+  return null;
+}
+
 function feedbackClass(result, answer, expected) {
   if (!result || answer == null) return "";
-  return String(answer) === String(expected) ? "is-correct" : "is-wrong";
+  return matchesAnswer(answer, expected) ? "is-correct" : "is-wrong";
 }
 
 function areaForModule(module) {
@@ -1305,7 +1678,7 @@ function loadingMarkup() {
 }
 
 function inlineRichText(value) {
-  return escapeHtml(value ?? "").replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  return escapeHtml(value ?? "").replace(/\*\*(.+?)\*\*/g, '<strong class="telc-source-highlight">$1</strong>');
 }
 
 function formatRichText(value) {

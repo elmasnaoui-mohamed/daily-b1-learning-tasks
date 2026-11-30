@@ -307,6 +307,7 @@ function parseRoute(hash) {
       area: parts[2] || null,
       module: parts[3] || null,
       exercise: parts[4] || null,
+      variant: parts[5] || null,
     };
   }
   if (parts[0] !== "level" || !COURSE_LEVELS[parts[1]]) return null;
