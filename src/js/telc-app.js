@@ -67,7 +67,7 @@ const PUBLIC_AREAS = Object.entries(AREA_META).filter(([area]) => area !== "tuer
 const PUBLIC_MODULES = new Set(PUBLIC_AREAS.flatMap(([, area]) => area.modules));
 
 const dataCache = new Map();
-let keywordEvidenceRequest;
+const keywordEvidenceRequests = new Map();
 
 export function createTelcApp({ root, headerRoot, entryLink, showToast = () => { } }) {
   const state = readState();
@@ -107,11 +107,12 @@ export function createTelcApp({ root, headerRoot, entryLink, showToast = () => {
       return;
     }
 
-    const hasKeywordControls = route.level === "B2" && ["lesen", "hoeren", "tuerkei"].includes(route.area);
+    const hasKeywordControls = route.area === "lesen" ||
+      (route.level === "B2" && ["hoeren", "tuerkei"].includes(route.area));
     const [data, keywordEvidence] = await Promise.all([
       loadLevel(route.level),
       hasKeywordControls && route.exercise != null
-        && !isSimulationExercise(route, state.simulations.B2) ? loadKeywordEvidence() : null,
+        && !isSimulationExercise(route, state.simulations[route.level]) ? loadKeywordEvidence(route.level) : null,
     ]);
     if (token !== renderToken) return;
     if (route.level === "B2") {
@@ -189,7 +190,7 @@ export function createTelcApp({ root, headerRoot, entryLink, showToast = () => {
         element.dir = "ltr";
       });
       shell.querySelector("[data-telc-draft]")?.setAttribute("dir", "ltr");
-      if (hasKeywordControls && !isSimulationExercise(route, state.simulations.B2)) {
+      if (hasKeywordControls && !isSimulationExercise(route, state.simulations[route.level])) {
         installTelcKeywords(shell, route.module, exercise,
           keywordEvidence?.source?.[route.module]?.[item.key ?? item.id] || {}, selected, gapItems,
           keywordEvidence?.contextual?.[route.module]?.[item.key ?? item.id] || {});
@@ -527,6 +528,9 @@ export function createTelcApp({ root, headerRoot, entryLink, showToast = () => {
     else state.answers[key][answer.dataset.telcAnswer] = answer.value;
     delete state.results[key];
     saveState(state);
+    if (answer.matches("[data-telc-no-advertisement]")) {
+      syncAdvertisementMatches(exercise, state.answers[key]);
+    }
     updateSavedIndicator();
   }
 
@@ -737,6 +741,25 @@ export function createTelcApp({ root, headerRoot, entryLink, showToast = () => {
     });
   }
 
+  function syncAdvertisementMatches(exercise, answers) {
+    exercise.querySelectorAll(".telc-advertisement-match").forEach((select) => {
+      const selected = Object.keys(answers).find((index) => answers[index] === select.dataset.question);
+      const trigger = select.querySelector("[data-telc-select-trigger]");
+      const label = trigger.querySelector("[data-telc-select-label]");
+      label.textContent = trigger.getAttribute("aria-label");
+      trigger.classList.toggle("has-value", selected != null);
+      select.querySelectorAll("[data-telc-select-option]").forEach((option) => {
+        const active = option.dataset.value === selected;
+        option.classList.toggle("is-selected", active);
+        option.setAttribute("aria-selected", String(active));
+        if (active) label.textContent = option.dataset.display;
+      });
+    });
+    exercise.querySelectorAll("[data-telc-no-advertisement]").forEach((checkbox) => {
+      checkbox.checked = answers[checkbox.dataset.telcAnswer] === checkbox.value;
+    });
+  }
+
   function chooseCustomSelectOption(option) {
     const select = option.closest("[data-telc-custom-select]");
     const exercise = root.querySelector("[data-exercise-key]");
@@ -745,12 +768,21 @@ export function createTelcApp({ root, headerRoot, entryLink, showToast = () => {
     const question = select.dataset.question;
     const value = option.dataset.value;
     state.answers[key] ||= {};
-    state.answers[key][question] = value;
+    if (select.matches(".telc-advertisement-match")) {
+      const answers = state.answers[key];
+      Object.keys(answers).forEach((index) => {
+        if (answers[index] === question) delete answers[index];
+      });
+      if (value !== "–") answers[value] = question;
+      syncAdvertisementMatches(exercise, answers);
+    } else {
+      state.answers[key][question] = value;
+    }
     delete state.results[key];
     saveState(state);
 
     const trigger = select.querySelector("[data-telc-select-trigger]");
-    [...root.querySelectorAll("[data-telc-custom-select]")].filter((item) => item.dataset.question === question).forEach((matchingSelect) => {
+    [...root.querySelectorAll("[data-telc-custom-select]:not(.telc-advertisement-match)")].filter((item) => item.dataset.question === question).forEach((matchingSelect) => {
       const selectedOption = [...matchingSelect.querySelectorAll("[data-telc-select-option]")].find((item) => item.dataset.value === value);
       matchingSelect.querySelectorAll("[data-telc-select-option]").forEach((item) => {
         const selected = item.dataset.value === value;
@@ -834,10 +866,7 @@ export function createTelcApp({ root, headerRoot, entryLink, showToast = () => {
   async function startSimulation(level) {
     const data = await loadLevel(level);
     const plan = Object.entries(data.modules).flatMap(([module, items]) => {
-      if (!PUBLIC_MODULES.has(module)) return [];
-      const eligible = items.flatMap((item, index) => level !== "B2" ||
-        (!item.sourceEditionAliasOf && hasSimulationQuestions(module, item) &&
-          (!module.startsWith("hoeren") || isVerifiedB2Listening(item, module))) ? [index] : []);
+      const eligible = simulationIndices(level, module, items);
       if (!eligible.length) return [];
       const index = eligible[Math.floor(Math.random() * eligible.length)];
       const item = items[index];
@@ -997,18 +1026,21 @@ async function loadLevel(level) {
   return dataCache.get(level);
 }
 
-function loadKeywordEvidence() {
-  keywordEvidenceRequest ??= Promise.all(
-    ["b2-keyword-evidence.json", "b2-contextual-hints.json"].map((file) =>
-      fetch(`./src/data/telc/${file}`)
-        .then((response) => response.ok ? response.json() : null)
-        .catch(() => null)),
-  ).then(([source, contextual]) => ({ source, contextual }));
-  return keywordEvidenceRequest;
+function loadKeywordEvidence(level) {
+  if (!keywordEvidenceRequests.has(level)) {
+    const prefix = level.toLowerCase();
+    const read = (name) => fetch(`./src/data/telc/${prefix}-${name}.json`)
+      .then((response) => response.ok ? response.json() : null)
+      .catch(() => null);
+    keywordEvidenceRequests.set(level, Promise.all([
+      read("keyword-evidence"), read("contextual-hints"),
+    ]).then(([source, contextual]) => ({ source, contextual })));
+  }
+  return keywordEvidenceRequests.get(level);
 }
 
-function listeningAvailability(item, module) {
-  if (isVerifiedB2Listening(item, module)) return "verified";
+function listeningAvailability(item, module, level) {
+  if (isVerifiedListening(item, module, level)) return "verified";
   return item.audioReferences?.some((url) => typeof url === "string" && url.startsWith("https://telccfree.com/"))
     ? "unverified" : "unavailable";
 }
@@ -1131,9 +1163,20 @@ function renderDashboard(level, data, state) {
   </div>`;
 }
 
+function simulationIndices(level, module, items) {
+  if (!PUBLIC_MODULES.has(module)) return [];
+  return items.flatMap((item, index) =>
+    !item.sourceEditionAliasOf && hasSimulationQuestions(module, item) &&
+    (!module.startsWith("hoeren") || isVerifiedListening(item, module, level)) ? [index] : []);
+}
+
+function simulationModuleCount(level, data) {
+  return Object.entries(data.modules).filter(([module, items]) => simulationIndices(level, module, items).length).length;
+}
+
 function renderSimulationCard(level, data, state) {
   const session = state.simulations[level];
-  const moduleCount = session?.plan.length ?? Object.keys(data.modules).filter((module) => PUBLIC_MODULES.has(module)).length;
+  const moduleCount = session?.plan.length ?? simulationModuleCount(level, data);
   const completed = session?.completed?.length || 0;
   return `<section class="telc-simulation-card" data-simulation-level="${level}">
     <div class="telc-simulation-card__copy"><span class="telc-kicker">Prüfungssimulation · محاكاة الامتحان</span><h2>اختبر استعدادك في جلسة كاملة</h2><p>تمرين واحد من كل جزء، مؤقت مستمر، وإجابات محفوظة حتى عند مغادرة الصفحة.</p></div>
@@ -1147,7 +1190,7 @@ function renderSimulation(level, data, state) {
   if (!session) {
     return `<div class="telc-shell telc-simulation" data-simulation-level="${level}">
       <header class="telc-simulation-hero"><span class="telc-kicker">TELC ${level} · Prüfungssimulation</span><h1>محاكاة امتحان كاملة</h1><p>سنختار تمرينًا من كل جزء من أجزاء الامتحان. يعمل المؤقت باستمرار، وتبقى إجاباتك محفوظة محليًا إذا غادرت وعدت لاحقًا.</p></header>
-      <section class="telc-simulation-overview"><div><strong>${Object.keys(data.modules).filter((module) => PUBLIC_MODULES.has(module)).length}</strong><span>أجزاء امتحانية</span></div><div><strong>${level === "B1" ? "150" : "180"}</strong><span>دقيقة</span></div><div><strong>∞</strong><span>إعادة بلا حدود</span></div></section>
+      <section class="telc-simulation-overview"><div><strong>${simulationModuleCount(level, data)}</strong><span>أجزاء امتحانية</span></div><div><strong>${level === "B1" ? "150" : "180"}</strong><span>دقيقة</span></div><div><strong>∞</strong><span>إعادة بلا حدود</span></div></section>
       <button class="telc-primary-link telc-simulation-start" type="button" data-simulation-start="${level}">ابدأ المحاكاة الآن</button>
     </div>`;
   }
@@ -1249,7 +1292,7 @@ function renderExercise(level, areaKey, module, index, item, total, state, selec
 
   const vocabularyControls = areaKey === "lesen" ? renderVocabularyControls() : "";
   const variants = level === "B2" && module === "lesenTeil2" && item.variants?.length > 1 ? `<nav class="telc-module-tabs" aria-label="Varianten">${item.variants.map((variant, i) => `<a ${i === selectedVariant ? 'aria-current="page" class="is-active"' : ""} href="#/telc/${level}/${areaKey}/${module}/${index}${i ? `/${i}` : ""}">${escapeHtml(variant.variantName || `Variante ${i + 1}`)}</a>`).join("")}</nav>` : "";
-  return `<div class="telc-exam-shell" data-exercise-key="${escapeAttribute(key)}" ${level === "B2" ? 'data-b2-keywords' : ""} ${/^(sprachbausteine|schreiben|sprechen)/.test(module) ? 'data-hide-keywords' : ""} data-expected="${escapeAttribute(JSON.stringify(expected))}" data-accepted-answers="${escapeAttribute(JSON.stringify(accepted))}" ${areaKey === "lesen" ? "data-vocabulary-enabled" : ""}>
+  return `<div class="telc-exam-shell" data-exercise-key="${escapeAttribute(key)}" ${level === "B2" || areaKey === "lesen" ? 'data-b2-keywords' : ""} ${/^(sprachbausteine|schreiben|sprechen)/.test(module) ? 'data-hide-keywords' : ""} data-expected="${escapeAttribute(JSON.stringify(expected))}" data-accepted-answers="${escapeAttribute(JSON.stringify(accepted))}" ${areaKey === "lesen" ? "data-vocabulary-enabled" : ""}>
     <div class="telc-frame telc-exam-content">
     <header class="telc-exam-head"><div><span class="telc-kicker" lang="de">${MODULE_LABELS[module]} · ${index + 1}/${total}</span><h1 id="telc-exam-title">${escapeHtml(exerciseTitle(item))}</h1></div><span dir="rtl" data-saved-indicator aria-live="polite"></span></header>
     ${result ? `<div class="telc-result ${result.percent >= 60 ? "is-pass" : "is-review"}"><strong>${result.score}/${result.total}</strong><span>${result.percent >= 60 ? "أحسنت — نتيجة ناجحة" : "راجع الإجابات وحاول مجددًا"}</span><em>${result.percent}%</em></div>` : ""}
@@ -1257,7 +1300,7 @@ function renderExercise(level, areaKey, module, index, item, total, state, selec
     ${flaggedNumbers.length ? `<p class="telc-grading-note" data-answer-integrity role="status" lang="de" dir="ltr">Aufgabe ${flaggedNumbers.join(", ")} wird nicht gewertet.</p>` : ""}
     ${studyOnlyNumbers.length ? `<p class="telc-grading-note" data-study-only-answers lang="de" dir="ltr">Aufgabe ${studyOnlyNumbers.join(", ")}: mehrere gültige Antworten im Training · ohne Wertung in der Simulation</p>` : ""}
     ${body}
-    ${level === "B2" && expected && result && !inExam && /^(lesen|sprachbausteine)/.test(module) ? renderAnswerReview(module, item, expected, saved) : ""}
+    ${(level === "B2" || Object.keys(resolutions).length) && expected && result && !inExam && /^(lesen|sprachbausteine)/.test(module) ? renderAnswerReview(module, item, expected, saved) : ""}
     </div>
     ${vocabularyControls}
     <footer class="telc-frame telc-exam-actions">
@@ -1417,8 +1460,8 @@ function renderExerciseBody(module, item, key, saved, result, draft) {
   if (module === "lesenTeil2") return renderReadingChoice(item, key, saved, result);
   if (module === "lesenTeil3") return renderSituationMatch(item, key, saved, result);
   if (module === "sprachbausteineTeil1") return renderGapOptions(item, saved, result);
-  if (module === "sprachbausteineTeil2") return renderWordBank(item, saved, result);
-  if (module.startsWith("hoeren")) return renderListening(item, saved, result, key.startsWith("B2:") ? module : null);
+  if (module === "sprachbausteineTeil2") return item.woerter ? renderWordBank(item, saved, result) : renderGapOptions(item, saved, result);
+  if (module.startsWith("hoeren")) return renderListening(item, saved, result, module, key.split(":")[0]);
   if (module === "schreiben") return renderWriting(item, key, draft);
   return renderSpeaking(item, key, draft);
 }
@@ -1445,10 +1488,32 @@ function renderReadingChoice(item, key, saved, result) {
 function renderSituationMatch(item, key, saved, result) {
   const materials = item.anzeigen || item.infotexts || {};
   const keys = Object.keys(materials);
-  if (key.startsWith("B2:") && !keys.some((letter) => letter.toLowerCase() === "x")) {
-    keys.push(keys[0] === keys[0]?.toUpperCase() ? "X" : "x");
+  const noMatch = item.situations.find(({ answer }) => /^x$/i.test(answer))?.answer;
+  if ((noMatch || key.startsWith("B2:")) && !keys.some((letter) => /^x$/i.test(letter))) {
+    keys.push(noMatch || (keys[0] === keys[0]?.toUpperCase() ? "X" : "x"));
   }
-  return `<div class="telc-workspace"><main class="telc-content-stack">${item.situations.map((situation, index) => `<article class="telc-situation-card ${feedbackClass(result, saved[String(index)], situation.answer)}"><span>${situation.id ?? index + 1}</span><div>${renderVocabularyPassage(situation.text, `${key}:situation:${situation.id ?? index}`)}</div>${selectControl(String(index), keys, saved[String(index)], "اختر الإعلان")}</article>`).join("")}</main><aside class="telc-reference-panel telc-reference-panel--wide"><h2>Anzeigen</h2>${Object.keys(materials).filter((letter) => letter.toLowerCase() !== "x").map((letter) => `<details><summary><strong>${letter}</strong> Anzeige ${letter}</summary>${renderVocabularyPassage(materials[letter], `${key}:ad:${letter}`)}</details>`).join("")}</aside></div>`;
+  const showTextsFirst = key.startsWith("B2:");
+  const situationLabels = Object.fromEntries(item.situations.map((situation, index) => [index, String(situation.id ?? index + 1)]));
+  const situationChoices = Object.keys(situationLabels);
+  const noAd = keys.find((letter) => /^x$/i.test(letter));
+  const situations = item.situations.map((situation, index) => {
+    const answerControl = showTextsFirst
+      ? `<label class="telc-situation-no-match"><input type="checkbox" data-telc-no-advertisement data-telc-answer="${index}" value="${escapeAttribute(noAd)}" ${saved[index] === noAd ? "checked" : ""}> X · Keine Anzeige</label>`
+      : selectControl(String(index), keys, saved[index], "اختر الإعلان");
+    return `<article class="telc-situation-card ${feedbackClass(key.startsWith("B1:") ? questionFeedback(result, index) : result, saved[index], situation.answer)}"><span>${situationLabels[index]}</span><div>${renderVocabularyPassage(situation.text, `${key}:situation:${situation.id ?? index}`)}</div>${answerControl}</article>`;
+  }).join("");
+  const advertisements = `<aside class="telc-reference-panel telc-reference-panel--wide"><h2>Anzeigen</h2>${Object.keys(materials).filter((letter) => letter.toLowerCase() !== "x").map((letter) => {
+    const label = `<strong>${letter}</strong> Anzeige ${letter}`;
+    const text = renderVocabularyPassage(materials[letter], `${key}:ad:${letter}`);
+    return showTextsFirst
+      ? `<article class="telc-advertisement"><header class="telc-advertisement__header"><h3>Anzeige ${escapeHtml(letter.toUpperCase())}</h3>${selectControl(letter, ["–", ...situationChoices], situationChoices.find((index) => saved[index] === letter), "اختر الحالة", situationLabels, "telc-advertisement-match")}</header>${text}</article>`
+      : `<details><summary>${label}</summary>${text}</details>`;
+  }).join("")}</aside>`;
+
+  if (showTextsFirst) {
+    return `<div class="telc-workspace telc-situation-workspace">${advertisements}<section class="telc-content-stack" aria-label="Situationen">${situations}</section></div>`;
+  }
+  return `<div class="telc-workspace"><main class="telc-content-stack">${situations}</main>${advertisements}</div>`;
 }
 
 function renderGapOptions(item, saved, result) {
@@ -1461,10 +1526,10 @@ function renderWordBank(item, saved, result) {
   return `<div class="telc-workspace telc-gap-workspace"><article class="telc-reading-paper telc-gap-paper"><div class="telc-gap-paper__intro"><span>Sprachbausteine</span><strong>اختر الكلمة مباشرة داخل النص</strong></div>${formatGapText(item, saved, result, words)}</article><aside class="telc-reference-panel"><h2>Wortbank</h2><div class="telc-word-bank">${keys.map((letter) => `<span><strong>${letter.toUpperCase()}</strong>${escapeHtml(words[letter])}</span>`).join("")}</div></aside></div>`;
 }
 
-function renderListening(item, saved, result, b2Module) {
+function renderListening(item, saved, result, module, level) {
   const items = item.items || (item.aussagen || []).map((text, index) => ({ id: index + 1, text }));
   const hasAnswers = items.every((entry) => typeof entry.answer === "boolean");
-  const audio = b2Module ? listeningAvailability(item, b2Module) : null;
+  const audio = listeningAvailability(item, module, level);
   const audioUrl = item.audioReferences?.find((url) => typeof url === "string" && url.startsWith("https://telccfree.com/"));
   const player = audioUrl ? `<audio class="telc-listening-player" data-telc-audio controls preload="${item.sourceFidelityRecordingUnverified ? "none" : "metadata"}" aria-label="Hörtext" src="${escapeAttribute(audioUrl)}"></audio><p role="status" lang="de" dir="ltr" data-telc-audio-status></p>` : "";
   const availability = audio === "unverified"
@@ -1482,12 +1547,12 @@ function renderListeningStatement(entry, index, saved, result) {
 }
 
 function renderWriting(item, key, draft) {
-  return `<div class="telc-writing-layout"><section class="telc-prompt-card"><h2>Situation</h2><p>${escapeHtml(item.situation)}</p>${item.anzeige ? `<blockquote>${escapeHtml(item.anzeige)}</blockquote>` : ""}<h3>Behandeln Sie diese Punkte:</h3><ol>${item.punkte.map((point) => `<li>${escapeHtml(point)}</li>`).join("")}</ol></section><section class="telc-editor-card"><label for="telc-draft">Ihre Antwort</label>${characterToolbar("telc-draft")}<textarea id="telc-draft" data-telc-draft="${escapeAttribute(key)}" placeholder="Schreiben Sie hier Ihre Antwort …">${escapeHtml(draft)}</textarea><div><span data-draft-count>${draft.length} Zeichen</span><span>المسودة محفوظة تلقائيًا</span></div></section></div>`;
+  return `<div class="telc-writing-layout"><section class="telc-prompt-card"><h2>Situation</h2>${key.startsWith("B1:") && item.sourceUrl ? formatRichText(item.situation) : `<p>${escapeHtml(item.situation)}</p>`}${item.anzeige ? `<blockquote>${escapeHtml(item.anzeige)}</blockquote>` : ""}<h3>${key.startsWith("B1:") && item.sourceInstructions ? escapeHtml(item.sourceInstructions) : "Behandeln Sie diese Punkte:"}</h3><ol>${item.punkte.map((point) => `<li>${escapeHtml(point)}</li>`).join("")}</ol></section><section class="telc-editor-card"><label for="telc-draft">Ihre Antwort</label>${characterToolbar("telc-draft")}<textarea id="telc-draft" data-telc-draft="${escapeAttribute(key)}" placeholder="Schreiben Sie hier Ihre Antwort …">${escapeHtml(draft)}</textarea><div><span data-draft-count>${draft.length} Zeichen</span><span>المسودة محفوظة تلقائيًا</span></div></section></div>`;
 }
 
 function renderSpeaking(item, key, draft) {
   const planningPoints = item.teil3s || item.teil3_stichworte || [];
-  return `<div class="telc-speaking-layout"><section class="telc-prompt-card"><h2>Thema</h2>${item.mA ? `<div class="telc-opinion-grid"><article><strong>${escapeHtml(item.mA.name)}</strong>${formatRichText(item.mA.text)}</article><article><strong>${escapeHtml(item.mB?.name || "Position B")}</strong>${formatRichText(item.mB?.text || "")}</article></div>` : item.teil2 ? `<div class="telc-speaking-text">${formatRichText(item.teil2)}</div>` : ""}${item.speakingPart === 2 ? "" : `<h3>Gemeinsam planen</h3><p>${escapeHtml(item.teil3 || "")}</p>`}${planningPoints.length ? `<ul>${planningPoints.map((point) => `<li>${escapeHtml(point)}</li>`).join("")}</ul>` : ""}</section><section class="telc-editor-card"><label for="telc-notes">Notizen und Redemittel</label>${characterToolbar("telc-notes")}<textarea id="telc-notes" data-telc-draft="${escapeAttribute(key)}" placeholder="Notieren Sie Argumente, Beispiele und Redemittel …">${escapeHtml(draft)}</textarea><div><span data-draft-count>${draft.length} Zeichen</span><span>تُحفظ ملاحظاتك تلقائيًا</span></div></section></div>`;
+  return `<div class="telc-speaking-layout"><section class="telc-prompt-card"><h2>Thema</h2>${item.mA ? `<div class="telc-opinion-grid"><article><strong>${escapeHtml(item.mA.name)}</strong>${formatRichText(item.mA.text)}</article><article><strong>${escapeHtml(item.mB?.name || "Position B")}</strong>${formatRichText(item.mB?.text || "")}</article></div>` : item.teil2 ? `<div class="telc-speaking-text">${formatRichText(item.teil2)}</div>` : ""}${item.speakingPart === 2 ? "" : `<h3>Gemeinsam planen</h3>${key.startsWith("B1:") && item.sourceUrl ? formatRichText(item.teil3 || "") : `<p>${escapeHtml(item.teil3 || "")}</p>`}`}${planningPoints.length ? `<ul>${planningPoints.map((point) => `<li>${escapeHtml(point)}</li>`).join("")}</ul>` : ""}</section><section class="telc-editor-card"><label for="telc-notes">Notizen und Redemittel</label>${characterToolbar("telc-notes")}<textarea id="telc-notes" data-telc-draft="${escapeAttribute(key)}" placeholder="Notieren Sie Argumente, Beispiele und Redemittel …">${escapeHtml(draft)}</textarea><div><span data-draft-count>${draft.length} Zeichen</span><span>تُحفظ ملاحظاتك تلقائيًا</span></div></section></div>`;
 }
 
 function characterToolbar(targetId) {
@@ -1542,15 +1607,17 @@ function radioQuestion(questionKey, prompt, options, saved, expected, result, mo
 
 function selectControl(question, options, saved, placeholder, labels = null, className = "") {
   const selected = options.find((value) => String(saved) === String(value));
-  const displayLabel = selected == null ? placeholder : optionDisplayLabel(selected, labels);
+  const isAdvertisement = className === "telc-advertisement-match";
+  const displayFor = (value) => isAdvertisement ? labels[value] ?? value : optionDisplayLabel(value, labels);
+  const displayLabel = selected == null ? placeholder : displayFor(selected);
   const listboxId = `telc-select-${question}-${Math.random().toString(36).slice(2, 8)}`;
   return `<span class="telc-custom-select ${className}" data-telc-custom-select data-question="${escapeAttribute(question)}">
     <button class="telc-custom-select__trigger ${selected == null ? "" : "has-value"}" type="button" data-telc-select-trigger aria-haspopup="listbox" aria-expanded="false" aria-controls="${listboxId}" aria-label="${escapeAttribute(placeholder)}"><span data-telc-select-label>${escapeHtml(displayLabel)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
     <span class="telc-custom-select__menu" id="${listboxId}" role="listbox" data-telc-select-menu hidden>${options.map((value) => {
     const isSelected = String(saved) === String(value);
     const title = labels ? stripFormatting(labels[value]) : "";
-    const display = optionDisplayLabel(value, labels);
-    return `<button class="telc-custom-select__option ${isSelected ? "is-selected" : ""}" type="button" role="option" aria-selected="${isSelected}" data-telc-select-option data-value="${escapeAttribute(value)}" data-display="${escapeAttribute(display)}" title="${escapeAttribute(display)}"><strong>${escapeHtml(String(value).toUpperCase())}</strong>${title ? `<span>${escapeHtml(title)}</span>` : ""}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></button>`;
+    const display = displayFor(value);
+    return `<button class="telc-custom-select__option ${isSelected ? "is-selected" : ""}" type="button" role="option" aria-selected="${isSelected}" data-telc-select-option data-value="${escapeAttribute(value)}" data-display="${escapeAttribute(display)}" title="${escapeAttribute(display)}"><strong>${escapeHtml(isAdvertisement ? display : String(value).toUpperCase())}</strong>${title && !isAdvertisement ? `<span>${escapeHtml(title)}</span>` : ""}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></button>`;
   }).join("")}</span>
   </span>`;
 }
@@ -1565,7 +1632,7 @@ function stripFormatting(value) {
   return String(value ?? "").replace(/\*\*/g, "").replace(/\s+/g, " ").trim();
 }
 
-function isVerifiedB2Listening(item, module) {
+function isVerifiedListening(item, module, level) {
   const evidence = item.listeningVerification;
   const count = module.endsWith("2") ? 10 : 5;
   return Boolean(evidence?.sourceIdentity === "verified" &&
@@ -1573,8 +1640,9 @@ function isVerifiedB2Listening(item, module) {
     evidence.recordingAlignment === "verified" && evidence.playback === "verified" &&
     typeof evidence.recordingUrl === "string" && /^https:\/\/telccfree\.com\//i.test(evidence.recordingUrl) &&
     item.audioReferences?.[0] === evidence.recordingUrl &&
-    ["chromium", "firefox", "webkit"].every((engine) =>
-      ["continuous_or_seek_probe", "prior_positional_probe"].includes(evidence.browserEvidence?.[engine])) &&
+    (level === "B1" ? ["chromium"] : ["chromium", "firefox", "webkit"]).every((engine) =>
+      (["continuous_or_seek_probe", "prior_positional_probe"].includes(evidence.browserEvidence?.[engine]) ||
+        (level === "B1" && evidence.browserEvidence?.[engine] === "start_playback_verified"))) &&
     Array.isArray(item.items) && item.items.length === count &&
     new Set(item.items.map((statement) => statement.id)).size === count &&
     item.items.every((statement) => statement.id != null && typeof statement.text === "string" &&

@@ -1224,6 +1224,70 @@ body.is-telc-view>main {
   color: var(--color-text-secondary);
 }
 
+/* Stack each prompt and its dropdown in the narrower B2 column. */
+.telc-situation-workspace .telc-content-stack {
+  gap: 8px;
+}
+
+.telc-situation-workspace .telc-situation-card {
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px;
+  padding: 12px;
+}
+
+.telc-situation-workspace .telc-situation-card p {
+  margin: 0;
+}
+
+.telc-situation-no-match {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+}
+
+.telc-advertisement__header > :is(.telc-advertisement-match, .telc-keyword-answer) {
+  width: min(65%, 320px);
+}
+
+.telc-advertisement {
+  padding: 10px 0;
+  color: var(--color-text-secondary);
+  line-height: 1.65;
+}
+
+.telc-advertisement + .telc-advertisement {
+  border-top: 1px solid var(--color-border);
+}
+
+.telc-advertisement__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.telc-advertisement p {
+  margin: 0;
+}
+
+.telc-advertisement p + p {
+  margin-top: 0.55em;
+}
+
+.telc-advertisement__header h3 {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.telc-advertisement__header strong {
+  color: var(--color-accent-purple);
+}
+
 .telc-situation-card>span {
   display: grid;
   width: 34px;
@@ -2010,6 +2074,12 @@ body.is-telc-view>main {
 
 .telc-keyword-toggle:not(.telc-keyword-answer > *) {
   margin: 4px;
+}
+
+.telc-advertisement__header .telc-keyword-toggle:not(.telc-keyword-answer > *) {
+  width: 44px;
+  height: 44px;
+  margin: 0;
 }
 
 .telc-keyword-icon {

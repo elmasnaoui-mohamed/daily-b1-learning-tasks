@@ -196,7 +196,7 @@ function placeControl(anchor, button) {
       anchor.before(row);
       row.append(button, anchor);
     }
-  } else if (anchor.matches("summary, p, blockquote, li, h2")) {
+  } else if (anchor.matches("summary, p, blockquote, li, h2, h3")) {
     anchor.after(button);
   } else {
     anchor.prepend(button);
@@ -299,27 +299,36 @@ export function installTelcKeywords(shell, module, item, evidence, variant, gapI
     register(optionsPanel, "Schlüsselwörter in den Antwortoptionen", optionTargets);
   } else if (module === "lesenTeil3") {
     const ads = new Map();
+    const textSideOnly = Boolean(shell.querySelector(".telc-situation-workspace"));
     item.situations.forEach((situation, index) => {
       const name = `situations.${index}`;
       const prompt = fields.get(name);
       const letter = String(situation.answer).toLowerCase();
       const ad = fields.get(`ad.${letter}`);
-      const matched = supportingPhrases(textOf(ad), textOf(prompt));
-      const clue = matched.length ? supportingPhrases(textOf(prompt), matched.join(" ")) : [];
+      const candidate = shell.dataset.exerciseKey?.startsWith("B1:") ? curated[String(index)] : null;
+      const cue = candidate?.answer === letter ? candidate : null;
+      const contextAd = cue?.referenceLetter ? fields.get(`ad.${cue.referenceLetter}`) : ad;
+      const matched = cue?.ad?.map(literal) || supportingPhrases(textOf(ad), textOf(prompt));
+      const clue = cue?.prompt?.map(literal) || (matched.length ? supportingPhrases(textOf(prompt), matched.join(" ")) : []);
       const adIndex = [...fields.keys()].filter((field) => field.startsWith("ad.")).indexOf(`ad.${letter}`);
-      const adHints = [source(ad, `advertisements.${adIndex}.1`), derived(ad, matched)];
+      const adHints = [source(ad, `advertisements.${adIndex}.1`), derived(contextAd, matched)];
       if (ad) ads.set(ad, [...(ads.get(ad) || []), ...adHints]);
       const select = prompt?.closest(".telc-situation-card")?.querySelector("[data-telc-custom-select]");
-      register(select, `Schlüsselwörter für Situation ${situation.id ?? index + 11}`,
-        [source(prompt, name), derived(prompt, clue), ...adHints]);
+      if (!textSideOnly) {
+        register(select, `Schlüsselwörter für Situation ${situation.id ?? index + 11}`,
+          [source(prompt, name), derived(prompt, clue), ...adHints]);
+      }
     });
     fields.forEach((node, name) => {
       if (name.startsWith("ad.")) {
-        const summary = node.closest("details")?.querySelector("summary");
-        register(summary, `Schlüsselwörter für Anzeige ${name.slice(3).toUpperCase()}`, ads.get(node) || []);
+        const heading = node.closest(".telc-advertisement")?.querySelector("[data-telc-custom-select]")
+          || node.closest("details")?.querySelector("summary");
+        register(heading, `Schlüsselwörter für Anzeige ${name.slice(3).toUpperCase()}`, ads.get(node) || []);
       }
     });
-    register(optionsPanel, "Schlüsselwörter in den Anzeigen", [...ads.values()].flat());
+    if (!textSideOnly) {
+      register(optionsPanel, "Schlüsselwörter in den Anzeigen", [...ads.values()].flat());
+    }
   } else if (module.startsWith("sprachbausteine")) {
     const passage = fields.get("briefText");
     const gaps = gapItems(item);

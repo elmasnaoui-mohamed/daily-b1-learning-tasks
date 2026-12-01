@@ -1,0 +1,6786 @@
+{
+  "lesenTeil3": {
+    "b1_source_e49ae234ce9f44a143": {
+      "@live": {
+        "advertisements.0.1": [
+          {
+            "text": "Konditor",
+            "occurrence": 0
+          },
+          {
+            "text": "Hausgemachte Pralinen",
+            "occurrence": 0
+          },
+          {
+            "text": "Kuchen, Torten und Eis",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.1.1": [
+          {
+            "text": "Tourismusschulen",
+            "occurrence": 0
+          },
+          {
+            "text": "Höhere Lehranstalt",
+            "occurrence": 0
+          },
+          {
+            "text": "Hotelhandelsschule",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.2.1": [
+          {
+            "text": "Liederbühne",
+            "occurrence": 0
+          },
+          {
+            "text": "KLEINKUNST",
+            "occurrence": 0
+          },
+          {
+            "text": "Vegetarische Spezialitäten",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.3.1": [
+          {
+            "text": "Interkulturelle Arbeit",
+            "occurrence": 0
+          },
+          {
+            "text": "Fortbildung für Fachkräfte",
+            "occurrence": 0
+          },
+          {
+            "text": "Gesundheitsberufen",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.4.1": [
+          {
+            "text": "Schweizer und bayerische Küche",
+            "occurrence": 0
+          },
+          {
+            "text": "Fischspezialitäten",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.5.1": [
+          {
+            "text": "beruflichen Entscheidungen",
+            "occurrence": 0
+          },
+          {
+            "text": "AUSBILDUNG • STUDIUM",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.6.1": [
+          {
+            "text": "Abendkurs für Einsteiger",
+            "occurrence": 0
+          },
+          {
+            "text": "mit dem Computer noch gar nicht befasst",
+            "occurrence": 0
+          },
+          {
+            "text": "Betriebssysteme Windows und Linux",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.7.1": [
+          {
+            "text": "täglich bis 18 Uhr",
+            "occurrence": 0
+          },
+          {
+            "text": "Kaffee so viel du willst",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.8.1": [
+          {
+            "text": "Weinkolal",
+            "occurrence": 0
+          },
+          {
+            "text": "österreichischen, italienischen und französischen Qualitätsweinen",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.9.1": [
+          {
+            "text": "Internationales Studium",
+            "occurrence": 0
+          },
+          {
+            "text": "Fremdsprachen",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.10.1": [
+          {
+            "text": "USA-Aufenthalt",
+            "occurrence": 0
+          },
+          {
+            "text": "Schuljahr an einer High School",
+            "occurrence": 0
+          },
+          {
+            "text": "Sprachreisen",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.11.1": [
+          {
+            "text": "TANZEN + ESSEN",
+            "occurrence": 0
+          },
+          {
+            "text": "Live-Musik",
+            "occurrence": 0
+          },
+          {
+            "text": "Fleischspezialitäten",
+            "occurrence": 0
+          }
+        ],
+        "situations.0": [
+          {
+            "text": "viele Stunden im Cafe",
+            "occurrence": 0
+          },
+          {
+            "text": "nicht viel Geld ausgeben",
+            "occurrence": 0
+          }
+        ],
+        "situations.1": [
+          {
+            "text": "Beruf gewechselt",
+            "occurrence": 0
+          },
+          {
+            "text": "Grundkenntnisse",
+            "occurrence": 0
+          },
+          {
+            "text": "Arbeit am Compurter",
+            "occurrence": 0
+          }
+        ],
+        "situations.2": [
+          {
+            "text": "Krankenhaus",
+            "occurrence": 0
+          },
+          {
+            "text": "Patienten aus aller Welt",
+            "occurrence": 0
+          },
+          {
+            "text": "besser qualitiziert",
+            "occurrence": 0
+          }
+        ],
+        "situations.3": [
+          {
+            "text": "Tanzkurs für Anfänger",
+            "occurrence": 0
+          },
+          {
+            "text": "nur abends Zeit",
+            "occurrence": 0
+          }
+        ],
+        "situations.4": [
+          {
+            "text": "Fremdsprachen",
+            "occurrence": 0
+          },
+          {
+            "text": "im Ausland studierem",
+            "occurrence": 0
+          }
+        ],
+        "situations.5": [
+          {
+            "text": "gemütlichen Nachmittag",
+            "occurrence": 0
+          },
+          {
+            "text": "süße Sachen",
+            "occurrence": 0
+          }
+        ],
+        "situations.6": [
+          {
+            "text": "Weinkenner",
+            "occurrence": 0
+          },
+          {
+            "text": "europäische Weine probieren",
+            "occurrence": 0
+          }
+        ],
+        "situations.7": [
+          {
+            "text": "anderen Ländern",
+            "occurrence": 0
+          },
+          {
+            "text": "fremden Kulteren",
+            "occurrence": 0
+          },
+          {
+            "text": "Traditionen",
+            "occurrence": 0
+          }
+        ],
+        "situations.8": [
+          {
+            "text": "Abitur gemacht",
+            "occurrence": 0
+          },
+          {
+            "text": "Informationen und Beratung",
+            "occurrence": 0
+          }
+        ],
+        "situations.9": [
+          {
+            "text": "Unterhaltungsprogramm",
+            "occurrence": 0
+          },
+          {
+            "text": "weder Fleisch noch Fisch",
+            "occurrence": 0
+          }
+        ]
+      }
+    },
+    "b1_source_498f461564faeea8ef": {
+      "@live": {
+        "advertisements.0.1": [
+          {
+            "text": "Kurztrips der Deutschen Bahn",
+            "occurrence": 0
+          },
+          {
+            "text": "Städtereise",
+            "occurrence": 0
+          },
+          {
+            "text": "schönsten Ecken Deutschlands",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.1.1": [
+          {
+            "text": "Fernsehfilm",
+            "occurrence": 0
+          },
+          {
+            "text": "Kleindarsteller und Statisten",
+            "occurrence": 0
+          },
+          {
+            "text": "Gage: 40 Euro/Tag",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.2.1": [
+          {
+            "text": "Messejobs",
+            "occurrence": 0
+          },
+          {
+            "text": "auf den Messen in Leipzig arbeiten",
+            "occurrence": 0
+          },
+          {
+            "text": "PromoterInnen",
+            "occurrence": 0
+          },
+          {
+            "text": "messejobs",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.3.1": [
+          {
+            "text": "Warum sind Autos auch Designobjekte",
+            "occurrence": 0
+          },
+          {
+            "text": "Mobilität und Technik",
+            "occurrence": 0
+          },
+          {
+            "text": "verkehrsmuseum",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.4.1": [
+          {
+            "text": "Urlaub mobil",
+            "occurrence": 0
+          },
+          {
+            "text": "Autoreise durch die malerischen Landschaften",
+            "occurrence": 0
+          },
+          {
+            "text": "individueller ADAC-Planer",
+            "occurrence": 0
+          },
+          {
+            "text": "Urlaub",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.5.1": [
+          {
+            "text": "Filmclub",
+            "occurrence": 0
+          },
+          {
+            "text": "Regie",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.6.1": [
+          {
+            "text": "berufliche Integration",
+            "occurrence": 0
+          },
+          {
+            "text": "Ausbildungen zum Gärtner",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.7.1": [
+          {
+            "text": "Rentner",
+            "occurrence": 0
+          },
+          {
+            "text": "sucht Freizeitpartnerin",
+            "occurrence": 0
+          },
+          {
+            "text": "Kino",
+            "occurrence": 0
+          },
+          {
+            "text": "Reisen",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.8.1": [
+          {
+            "text": "Feng Shui für den Garten",
+            "occurrence": 0
+          },
+          {
+            "text": "Wege im Garten",
+            "occurrence": 0
+          },
+          {
+            "text": "beste Platz für die Gartenbank",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.9.1": [
+          {
+            "text": "Studentinnen/SchülerInnen gesucht",
+            "occurrence": 0
+          },
+          {
+            "text": "Taschengeld",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.10.1": [
+          {
+            "text": "sucht sportlich eleganten Partner",
+            "occurrence": 0
+          },
+          {
+            "text": "Konzerte besuchen",
+            "occurrence": 0
+          },
+          {
+            "text": "ferne Länder genießen",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.11.1": [
+          {
+            "text": "Samstagswerkstatt",
+            "occurrence": 0
+          },
+          {
+            "text": "Aufbau des Autos",
+            "occurrence": 0
+          },
+          {
+            "text": "Störungen und Möglichkeiten zur Behebung",
+            "occurrence": 0
+          },
+          {
+            "text": "Wartungsarbeiten und Pflege",
+            "occurrence": 0
+          }
+        ],
+        "situations.0": [
+          {
+            "text": "Mitte dreißig",
+            "occurrence": 0
+          },
+          {
+            "text": "sucht einen Partner",
+            "occurrence": 0
+          },
+          {
+            "text": "ins Kino gehen",
+            "occurrence": 0
+          }
+        ],
+        "situations.1": [
+          {
+            "text": "Garten verändern",
+            "occurrence": 0
+          },
+          {
+            "text": "Beratung/Tipps",
+            "occurrence": 0
+          }
+        ],
+        "situations.2": [
+          {
+            "text": "Abitur gemacht",
+            "occurrence": 0
+          },
+          {
+            "text": "im Sommer",
+            "occurrence": 0
+          },
+          {
+            "text": "für zwei Monate einen Job",
+            "occurrence": 0
+          }
+        ],
+        "situations.3": [
+          {
+            "text": "Nebenjob",
+            "occurrence": 0
+          },
+          {
+            "text": "Gartenarbeiten übernehmen",
+            "occurrence": 0
+          }
+        ],
+        "situations.4": [
+          {
+            "text": "45-jähriger Onkel",
+            "occurrence": 0
+          },
+          {
+            "text": "sucht eine Partnerin",
+            "occurrence": 0
+          },
+          {
+            "text": "zusammen verreisen",
+            "occurrence": 0
+          }
+        ],
+        "situations.5": [
+          {
+            "text": "bei einem Film mitspielen",
+            "occurrence": 0
+          },
+          {
+            "text": "Geld verdienen",
+            "occurrence": 0
+          }
+        ],
+        "situations.6": [
+          {
+            "text": "Geschichte des Autos",
+            "occurrence": 0
+          },
+          {
+            "text": "Am Sonntag",
+            "occurrence": 0
+          },
+          {
+            "text": "etwas Interessantes",
+            "occurrence": 0
+          }
+        ],
+        "situations.7": [
+          {
+            "text": "suchen eine Stelle",
+            "occurrence": 0
+          },
+          {
+            "text": "Tipps für ihre Bewerbungen",
+            "occurrence": 0
+          }
+        ],
+        "situations.8": [
+          {
+            "text": "Urlaub",
+            "occurrence": 0
+          },
+          {
+            "text": "mit dem Auto eine Reise",
+            "occurrence": 0
+          },
+          {
+            "text": "durch Deutschland",
+            "occurrence": 0
+          }
+        ],
+        "situations.9": [
+          {
+            "text": "lernen",
+            "occurrence": 0
+          },
+          {
+            "text": "kleinere Reparaturen",
+            "occurrence": 0
+          },
+          {
+            "text": "an ihrem Wagen selbst machen",
+            "occurrence": 0
+          }
+        ]
+      }
+    },
+    "b1_source_ddb9b800fd1e925722": {
+      "@live": {
+        "advertisements.0.1": [
+          {
+            "text": "MUSEUM",
+            "occurrence": 0
+          },
+          {
+            "text": "Öffnungszeiten",
+            "occurrence": 0
+          },
+          {
+            "text": "November bis März",
+            "occurrence": 0
+          },
+          {
+            "text": "Di.–So. 14.00–16.00 Uhr",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.1.1": [
+          {
+            "text": "Allgäuer und Bayerische Küche",
+            "occurrence": 0
+          },
+          {
+            "text": "Treffpunkt",
+            "occurrence": 0
+          },
+          {
+            "text": "gemütlicher Atmosphäre",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.2.1": [
+          {
+            "text": "SENNEREI",
+            "occurrence": 0
+          },
+          {
+            "text": "BAYERN",
+            "occurrence": 0
+          },
+          {
+            "text": "Allgäuer Emmentaler",
+            "occurrence": 0
+          },
+          {
+            "text": "Bergkäse",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.3.1": [
+          {
+            "text": "Bildungsurlaub für Erwachsene",
+            "occurrence": 0
+          },
+          {
+            "text": "England",
+            "occurrence": 0
+          },
+          {
+            "text": "SPRACHCAFFE",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.4.1": [
+          {
+            "text": "Jahreskonzert",
+            "occurrence": 0
+          },
+          {
+            "text": "Mozart",
+            "occurrence": 0
+          },
+          {
+            "text": "Klavierkonzert",
+            "occurrence": 0
+          },
+          {
+            "text": "Pianist",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.5.1": [
+          {
+            "text": "Heimatmuseum",
+            "occurrence": 0
+          },
+          {
+            "text": "Instrumentensammlung",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.6.1": [
+          {
+            "text": "Spezialitätenkäserei",
+            "occurrence": 0
+          },
+          {
+            "text": "Schweiz",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.7.1": [
+          {
+            "text": "High-School-Programme",
+            "occurrence": 0
+          },
+          {
+            "text": "12- bis 18-Jährige",
+            "occurrence": 0
+          },
+          {
+            "text": "sprachreisen",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.8.1": [
+          {
+            "text": "Party",
+            "occurrence": 0
+          },
+          {
+            "text": "Schnitzel-Woche",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.9.1": [
+          {
+            "text": "Deutsch für Ausländer",
+            "occurrence": 0
+          },
+          {
+            "text": "Sie bestimmen die Unterrichtszeit",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.10.1": [
+          {
+            "text": "Fischspezialitäten",
+            "occurrence": 0
+          },
+          {
+            "text": "Restaurant",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.11.1": [
+          {
+            "text": "fein essen",
+            "occurrence": 0
+          },
+          {
+            "text": "Hotel-Restaurant",
+            "occurrence": 0
+          },
+          {
+            "text": "Pension",
+            "occurrence": 0
+          }
+        ],
+        "situations.0": [
+          {
+            "text": "Klaviermusik",
+            "occurrence": 0
+          },
+          {
+            "text": "Wochenende",
+            "occurrence": 0
+          },
+          {
+            "text": "Veranstaltung besuchen",
+            "occurrence": 0
+          }
+        ],
+        "situations.1": [
+          {
+            "text": "Sonntagnachmittag",
+            "occurrence": 0
+          },
+          {
+            "text": "ins Museum gehen",
+            "occurrence": 0
+          }
+        ],
+        "situations.2": [
+          {
+            "text": "Süddeutschland",
+            "occurrence": 0
+          },
+          {
+            "text": "Urlaub",
+            "occurrence": 0
+          },
+          {
+            "text": "bayerische Spezialität",
+            "occurrence": 0
+          }
+        ],
+        "situations.3": [
+          {
+            "text": "Bekannten",
+            "occurrence": 0
+          },
+          {
+            "text": "Fischessen",
+            "occurrence": 0
+          },
+          {
+            "text": "verabreden",
+            "occurrence": 0
+          }
+        ],
+        "situations.4": [
+          {
+            "text": "Bayern",
+            "occurrence": 0
+          },
+          {
+            "text": "Käsespezialitäten",
+            "occurrence": 0
+          },
+          {
+            "text": "einkaufen",
+            "occurrence": 0
+          }
+        ],
+        "situations.5": [
+          {
+            "text": "abends",
+            "occurrence": 0
+          },
+          {
+            "text": "nach der Arbeit",
+            "occurrence": 0
+          },
+          {
+            "text": "Deutschkurs",
+            "occurrence": 0
+          }
+        ],
+        "situations.6": [
+          {
+            "text": "Vater",
+            "occurrence": 0
+          },
+          {
+            "text": "im Ausland",
+            "occurrence": 0
+          },
+          {
+            "text": "Englisch lernen",
+            "occurrence": 0
+          }
+        ],
+        "situations.7": [
+          {
+            "text": "Online-Sprachkurs",
+            "occurrence": 0
+          }
+        ],
+        "situations.8": [
+          {
+            "text": "10-jährige Tochter",
+            "occurrence": 0
+          },
+          {
+            "text": "in den Ferien",
+            "occurrence": 0
+          },
+          {
+            "text": "Fremdsprache lernt",
+            "occurrence": 0
+          }
+        ],
+        "situations.9": [
+          {
+            "text": "Geburtstag",
+            "occurrence": 0
+          },
+          {
+            "text": "Restaurant feiern",
+            "occurrence": 0
+          },
+          {
+            "text": "übernachten",
+            "occurrence": 0
+          }
+        ]
+      }
+    },
+    "b1_source_721247ed24e2148ae0": {
+      "@live": {
+        "advertisements.0.1": [
+          {
+            "text": "TV-Tipps",
+            "occurrence": 0
+          },
+          {
+            "text": "Unterhaltungsshow",
+            "occurrence": 0
+          },
+          {
+            "text": "Liebesfilm",
+            "occurrence": 0
+          },
+          {
+            "text": "Krimikomödie",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.1.1": [
+          {
+            "text": "ÖSTERREICH",
+            "occurrence": 0
+          },
+          {
+            "text": "Land und Leute",
+            "occurrence": 0
+          },
+          {
+            "text": "Kulinarische Landschaften",
+            "occurrence": 0
+          },
+          {
+            "text": "Österreich",
+            "occurrence": 0
+          },
+          {
+            "text": "Rezepte",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.2.1": [
+          {
+            "text": "Kunsthistorischen Museums Wien",
+            "occurrence": 0
+          },
+          {
+            "text": "Führung",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.3.1": [
+          {
+            "text": "Hauszustellung",
+            "occurrence": 0
+          },
+          {
+            "text": "Sonn- und Feiertagen",
+            "occurrence": 0
+          },
+          {
+            "text": "Pizza-Flitzer",
+            "occurrence": 0
+          },
+          {
+            "text": "Getränk gratis",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.4.1": [
+          {
+            "text": "St. Moritz",
+            "occurrence": 0
+          },
+          {
+            "text": "Schweiz",
+            "occurrence": 0
+          },
+          {
+            "text": "Hotel Sonne",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.5.1": [
+          {
+            "text": "Winterurlaub",
+            "occurrence": 0
+          },
+          {
+            "text": "Vier-Sterne-Familienhotel",
+            "occurrence": 0
+          },
+          {
+            "text": "Skipass",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.6.1": [
+          {
+            "text": "Verliebte",
+            "occurrence": 0
+          },
+          {
+            "text": "Romantik-Führer",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.7.1": [
+          {
+            "text": "THEATERINFO",
+            "occurrence": 0
+          },
+          {
+            "text": "Premiere",
+            "occurrence": 0
+          },
+          {
+            "text": "verschieben",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.8.1": [
+          {
+            "text": "KUNSTHALLE KREMS",
+            "occurrence": 0
+          },
+          {
+            "text": "Bildergeschichten",
+            "occurrence": 0
+          },
+          {
+            "text": "Spezielles Kinderprogramm",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.9.1": [
+          {
+            "text": "italienische Spezialitäten",
+            "occurrence": 0
+          },
+          {
+            "text": "Fischspezialitäten",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.10.1": [
+          {
+            "text": "Weg vom Großstadtstress",
+            "occurrence": 0
+          },
+          {
+            "text": "Urlaub in Deutschland",
+            "occurrence": 0
+          },
+          {
+            "text": "Bio-Bauernhof",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.11.1": [
+          {
+            "text": "So. 19:30",
+            "occurrence": 0
+          }
+        ],
+        "situations.0": [
+          {
+            "text": "sechs Freunden",
+            "occurrence": 0
+          },
+          {
+            "text": "Urlaub auf dem Land",
+            "occurrence": 0
+          },
+          {
+            "text": "nicht in einem Hotel",
+            "occurrence": 0
+          }
+        ],
+        "situations.1": [
+          {
+            "text": "Sonntagvormittag",
+            "occurrence": 0
+          },
+          {
+            "text": "mit Ihren Kindern",
+            "occurrence": 0
+          },
+          {
+            "text": "Museum gehen",
+            "occurrence": 0
+          },
+          {
+            "text": "Ausstellung",
+            "occurrence": 0
+          }
+        ],
+        "situations.2": [
+          {
+            "text": "heiraten",
+            "occurrence": 0
+          },
+          {
+            "text": "Buch mit Tipps",
+            "occurrence": 0
+          },
+          {
+            "text": "romantische Hochzeitsreise",
+            "occurrence": 0
+          }
+        ],
+        "situations.3": [
+          {
+            "text": "italienischen Freunde",
+            "occurrence": 0
+          },
+          {
+            "text": "am Sonntag",
+            "occurrence": 0
+          },
+          {
+            "text": "Restaurant",
+            "occurrence": 0
+          },
+          {
+            "text": "österreichische Küche",
+            "occurrence": 0
+          }
+        ],
+        "situations.4": [
+          {
+            "text": "Geschäftspartner",
+            "occurrence": 0
+          },
+          {
+            "text": "Sonntagnachmittag",
+            "occurrence": 0
+          },
+          {
+            "text": "Wiener Museum",
+            "occurrence": 0
+          },
+          {
+            "text": "Führung",
+            "occurrence": 0
+          }
+        ],
+        "situations.5": [
+          {
+            "text": "in den Jemen reisen",
+            "occurrence": 0
+          },
+          {
+            "text": "günstiges Angebot",
+            "occurrence": 0
+          }
+        ],
+        "situations.6": [
+          {
+            "text": "Familie mit einem Kind",
+            "occurrence": 0
+          },
+          {
+            "text": "Skiurlaub machen",
+            "occurrence": 0
+          },
+          {
+            "text": "Hotel entscheiden",
+            "occurrence": 0
+          }
+        ],
+        "situations.7": [
+          {
+            "text": "am Sonntag",
+            "occurrence": 0
+          },
+          {
+            "text": "Freunde",
+            "occurrence": 0
+          },
+          {
+            "text": "Theater einladen",
+            "occurrence": 0
+          }
+        ],
+        "situations.8": [
+          {
+            "text": "in der Schweiz Urlaub machen",
+            "occurrence": 0
+          },
+          {
+            "text": "passende Unterkunft",
+            "occurrence": 0
+          }
+        ],
+        "situations.9": [
+          {
+            "text": "Tochter",
+            "occurrence": 0
+          },
+          {
+            "text": "Geburtstag",
+            "occurrence": 0
+          },
+          {
+            "text": "nächsten Samstag",
+            "occurrence": 0
+          },
+          {
+            "text": "italienischen Restaurant",
+            "occurrence": 0
+          }
+        ]
+      }
+    },
+    "b1_source_b1c43d02b02936fb82": {
+      "@live": {
+        "advertisements.0.1": [
+          {
+            "text": "Spanisch lernen",
+            "occurrence": 0
+          },
+          {
+            "text": "Kurs plus Unterkunft",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.1.1": [
+          {
+            "text": "Spanischkurse",
+            "occurrence": 0
+          },
+          {
+            "text": "Kurse für Schüler",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.2.1": [
+          {
+            "text": "mit Ihrer Klasse",
+            "occurrence": 0
+          },
+          {
+            "text": "Kanu fahren",
+            "occurrence": 0
+          },
+          {
+            "text": "komplette Tour",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.3.1": [
+          {
+            "text": "Autoreparatur",
+            "occurrence": 0
+          },
+          {
+            "text": "schnell und günstig",
+            "occurrence": 0
+          },
+          {
+            "text": "Bremsen",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.4.1": [
+          {
+            "text": "Schrott-Autos",
+            "occurrence": 0
+          },
+          {
+            "text": "Unfall-Autos",
+            "occurrence": 0
+          },
+          {
+            "text": "ANKAUF",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.5.1": [
+          {
+            "text": "Fernsehtechnik",
+            "occurrence": 0
+          },
+          {
+            "text": "TV",
+            "occurrence": 0
+          },
+          {
+            "text": "Reparaturen",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.6.1": [
+          {
+            "text": "Geschenkideen",
+            "occurrence": 0
+          },
+          {
+            "text": "Kinderladen",
+            "occurrence": 0
+          },
+          {
+            "text": "Geschenk",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.7.1": [
+          {
+            "text": "Haushaltsgeräte",
+            "occurrence": 0
+          },
+          {
+            "text": "Einbauküchen",
+            "occurrence": 0
+          },
+          {
+            "text": "Geschenke",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.8.1": [
+          {
+            "text": "Orthopädie",
+            "occurrence": 0
+          },
+          {
+            "text": "Sportmedizin",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.9.1": [
+          {
+            "text": "pflegen",
+            "occurrence": 0
+          },
+          {
+            "text": "Pflege zu Hause",
+            "occurrence": 0
+          },
+          {
+            "text": "Ambulanter Dienst",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.10.1": [
+          {
+            "text": "PIZZA",
+            "occurrence": 0
+          },
+          {
+            "text": "HEIM­SERVICE",
+            "occurrence": 0
+          },
+          {
+            "text": "Chicken-Chips-Menü",
+            "occurrence": 0
+          },
+          {
+            "text": "Pizza",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.11.1": [
+          {
+            "text": "warmes Essen ins Haus",
+            "occurrence": 0
+          },
+          {
+            "text": "Diabetiker, Diät",
+            "occurrence": 0
+          },
+          {
+            "text": "nach ärztlicher Verordnung",
+            "occurrence": 0
+          }
+        ],
+        "situations.0": [
+          {
+            "text": "Sprachkurs in Spanien",
+            "occurrence": 0
+          },
+          {
+            "text": "Kinder mitnehmen",
+            "occurrence": 0
+          }
+        ],
+        "situations.1": [
+          {
+            "text": "Auto ist kaputt",
+            "occurrence": 0
+          },
+          {
+            "text": "repariert",
+            "occurrence": 0
+          }
+        ],
+        "situations.2": [
+          {
+            "text": "Videoprogramm",
+            "occurrence": 0
+          },
+          {
+            "text": "Deutsch lernen",
+            "occurrence": 0
+          }
+        ],
+        "situations.3": [
+          {
+            "text": "Kursleiterin",
+            "occurrence": 0
+          },
+          {
+            "text": "Kursabschlussreise",
+            "occurrence": 0
+          }
+        ],
+        "situations.4": [
+          {
+            "text": "Fernseher ist kaputt",
+            "occurrence": 0
+          },
+          {
+            "text": "reparieren lassen",
+            "occurrence": 0
+          }
+        ],
+        "situations.5": [
+          {
+            "text": "neue Wohnung",
+            "occurrence": 0
+          },
+          {
+            "text": "für die Küche schenken",
+            "occurrence": 0
+          }
+        ],
+        "situations.6": [
+          {
+            "text": "Geschenk",
+            "occurrence": 0
+          },
+          {
+            "text": "6- jähriges Kind",
+            "occurrence": 0
+          }
+        ],
+        "situations.7": [
+          {
+            "text": "Kind ist krank",
+            "occurrence": 0
+          },
+          {
+            "text": "Kinderarzt",
+            "occurrence": 0
+          }
+        ],
+        "situations.8": [
+          {
+            "text": "Tante ist operiert",
+            "occurrence": 0
+          },
+          {
+            "text": "spezielles Essen",
+            "occurrence": 0
+          }
+        ],
+        "situations.9": [
+          {
+            "text": "Tennis",
+            "occurrence": 0
+          },
+          {
+            "text": "Fuß verletzt",
+            "occurrence": 0
+          },
+          {
+            "text": "Arzt",
+            "occurrence": 0
+          }
+        ]
+      }
+    },
+    "b1_source_7f3bd328a4d342f9a3": {
+      "@live": {
+        "advertisements.0.1": [
+          {
+            "text": "Webdesign",
+            "occurrence": 0
+          },
+          {
+            "text": "Mediengestalter",
+            "occurrence": 0
+          },
+          {
+            "text": "Webentwickler",
+            "occurrence": 0
+          },
+          {
+            "text": "Werbeagentur",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.1.1": [
+          {
+            "text": "Designermöbel",
+            "occurrence": 0
+          },
+          {
+            "text": "Einzelstücke",
+            "occurrence": 0
+          },
+          {
+            "text": "Unikate",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.2.1": [
+          {
+            "text": "FIT fürs INTERNET",
+            "occurrence": 0
+          },
+          {
+            "text": "Frauen",
+            "occurrence": 0
+          },
+          {
+            "text": "Internet-Kurs",
+            "occurrence": 0
+          },
+          {
+            "text": "Neueinsteigerinnen",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.3.1": [
+          {
+            "text": "Landhaustil",
+            "occurrence": 0
+          },
+          {
+            "text": "Ferien",
+            "occurrence": 0
+          },
+          {
+            "text": "hohen Norden Deutschlands",
+            "occurrence": 0
+          },
+          {
+            "text": "Wohnung und der schöne Garten",
+            "occurrence": 0
+          },
+          {
+            "text": "ferien",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.4.1": [
+          {
+            "text": "Potenziale von Frauen",
+            "occurrence": 0
+          },
+          {
+            "text": "Ausbildungsmodelle",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.5.1": [
+          {
+            "text": "Bürokraft oder Verkäuferin",
+            "occurrence": 0
+          },
+          {
+            "text": "vormittags zwischen 8 und 14 Uhr",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.6.1": [
+          {
+            "text": "Nachmieter",
+            "occurrence": 0
+          },
+          {
+            "text": "2-Zimmer-Wohnung",
+            "occurrence": 0
+          },
+          {
+            "text": "Uninähe",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.7.1": [
+          {
+            "text": "Berufsbekleidung",
+            "occurrence": 0
+          },
+          {
+            "text": "GASTRO",
+            "occurrence": 0
+          },
+          {
+            "text": "MED",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.8.1": [
+          {
+            "text": "internationale Bekanntheit",
+            "occurrence": 0
+          },
+          {
+            "text": "Webdesign",
+            "occurrence": 0
+          },
+          {
+            "text": "WEBDESIGN",
+            "occurrence": 0
+          },
+          {
+            "text": "webdesign",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.9.1": [
+          {
+            "text": "Kleinmöbel",
+            "occurrence": 0
+          },
+          {
+            "text": "tollen Preisen",
+            "occurrence": 0
+          },
+          {
+            "text": "Möbelmärkte",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.10.1": [
+          {
+            "text": "KLEIDER MACHEN LEUTE",
+            "occurrence": 0
+          },
+          {
+            "text": "neuesten Trends",
+            "occurrence": 0
+          },
+          {
+            "text": "Modeboutique",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.11.1": [
+          {
+            "text": "Kopierservice und Internet",
+            "occurrence": 0
+          },
+          {
+            "text": "geöffnet bis Mitternacht",
+            "occurrence": 0
+          },
+          {
+            "text": "Fotokopien",
+            "occurrence": 0
+          }
+        ],
+        "situations.0": [
+          {
+            "text": "Computer",
+            "occurrence": 0
+          },
+          {
+            "text": "kaputt",
+            "occurrence": 0
+          },
+          {
+            "text": "reparieren lassen",
+            "occurrence": 0
+          }
+        ],
+        "situations.1": [
+          {
+            "text": "Schule abgeschlossen",
+            "occurrence": 0
+          },
+          {
+            "text": "Ausbildung sie machen soll",
+            "occurrence": 0
+          }
+        ],
+        "situations.2": [
+          {
+            "text": "lernen",
+            "occurrence": 0
+          },
+          {
+            "text": "Internet nutzt",
+            "occurrence": 0
+          }
+        ],
+        "situations.3": [
+          {
+            "text": "Firma",
+            "occurrence": 0
+          },
+          {
+            "text": "weltweit präsentieren",
+            "occurrence": 0
+          }
+        ],
+        "situations.4": [
+          {
+            "text": "Arbeitshose",
+            "occurrence": 0
+          },
+          {
+            "text": "Krankenschwester",
+            "occurrence": 0
+          }
+        ],
+        "situations.5": [
+          {
+            "text": "kleines Geschäft",
+            "occurrence": 0
+          },
+          {
+            "text": "Hilfe",
+            "occurrence": 0
+          },
+          {
+            "text": "paar Stunden pro Tag",
+            "occurrence": 0
+          }
+        ],
+        "situations.6": [
+          {
+            "text": "Familie",
+            "occurrence": 0
+          },
+          {
+            "text": "Norddeutschland Urlaub",
+            "occurrence": 0
+          },
+          {
+            "text": "passende Unterkunft",
+            "occurrence": 0
+          }
+        ],
+        "situations.7": [
+          {
+            "text": "neues Haus",
+            "occurrence": 0
+          },
+          {
+            "text": "besonderes Möbelstück",
+            "occurrence": 0
+          }
+        ],
+        "situations.8": [
+          {
+            "text": "billige Sitzmöbel",
+            "occurrence": 0
+          },
+          {
+            "text": "Partyraum",
+            "occurrence": 0
+          }
+        ],
+        "situations.9": [
+          {
+            "text": "Familie",
+            "occurrence": 0
+          },
+          {
+            "text": "aufs Land ziehen",
+            "occurrence": 0
+          },
+          {
+            "text": "Wohnung",
+            "occurrence": 0
+          }
+        ]
+      }
+    },
+    "b1_source_d7b577fd1f91ddf4c0": {
+      "@live": {
+        "advertisements.0.1": [
+          {
+            "text": "Münchner Konzerthaus",
+            "occurrence": 0
+          },
+          {
+            "text": "Chor-Symphonie",
+            "occurrence": 0
+          },
+          {
+            "text": "Jeden Samstagabend",
+            "occurrence": 0
+          },
+          {
+            "text": "Juni bis August",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.1.1": [
+          {
+            "text": "SCHWEIZER KINDERZEITSCHRIFTEN",
+            "occurrence": 0
+          },
+          {
+            "text": "Kinder- und Jugendmagazin",
+            "occurrence": 0
+          },
+          {
+            "text": "Geschenkideen",
+            "occurrence": 0
+          },
+          {
+            "text": "Geschenk",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.2.1": [
+          {
+            "text": "KOREA PAVILLON",
+            "occurrence": 0
+          },
+          {
+            "text": "koreanischer Küche",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.3.1": [
+          {
+            "text": "Aarau Schweiz",
+            "occurrence": 0
+          },
+          {
+            "text": "Saalbau",
+            "occurrence": 0
+          },
+          {
+            "text": "Quartett spielt Werke",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.4.1": [
+          {
+            "text": "CANTINO",
+            "occurrence": 0
+          },
+          {
+            "text": "Tapas-Brunch",
+            "occurrence": 0
+          },
+          {
+            "text": "Innenraum",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.5.1": [
+          {
+            "text": "GALAKONZERT",
+            "occurrence": 0
+          },
+          {
+            "text": "Symphonische Blasorchester",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.6.1": [
+          {
+            "text": "Gastland NORWEGEN",
+            "occurrence": 0
+          },
+          {
+            "text": "Lachs Kreationen",
+            "occurrence": 0
+          },
+          {
+            "text": "Flughafenrestaurant",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.7.1": [
+          {
+            "text": "Alpenklänge",
+            "occurrence": 0
+          },
+          {
+            "text": "Schweizer Volksmusik",
+            "occurrence": 0
+          },
+          {
+            "text": "HOFKONZERTE",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.8.1": [
+          {
+            "text": "Rezepte zum Nachkochen",
+            "occurrence": 0
+          },
+          {
+            "text": "im Buchhandel erhältlich",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.9.1": [
+          {
+            "text": "Konzert für Orchester",
+            "occurrence": 0
+          },
+          {
+            "text": "Trompeten",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.10.1": [
+          {
+            "text": "SCHWEIZER HEIMATWERK",
+            "occurrence": 0
+          },
+          {
+            "text": "Geschenke",
+            "occurrence": 0
+          },
+          {
+            "text": "Traditionelles Kunsthandwerk",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.11.1": [
+          {
+            "text": "KÜCHE",
+            "occurrence": 0
+          },
+          {
+            "text": "Am Wochenende griechische Speise",
+            "occurrence": 0
+          }
+        ],
+        "situations.0": [
+          {
+            "text": "Sommerurlaubs in der Schweiz",
+            "occurrence": 0
+          },
+          {
+            "text": "Konzert besuchen",
+            "occurrence": 0
+          },
+          {
+            "text": "traditionelle Musik",
+            "occurrence": 0
+          }
+        ],
+        "situations.1": [
+          {
+            "text": "Norwegen",
+            "occurrence": 0
+          },
+          {
+            "text": "passendes Buch",
+            "occurrence": 0
+          }
+        ],
+        "situations.2": [
+          {
+            "text": "Restaurant",
+            "occurrence": 0
+          },
+          {
+            "text": "Live-Musik",
+            "occurrence": 0
+          }
+        ],
+        "situations.3": [
+          {
+            "text": "Geschenk",
+            "occurrence": 0
+          },
+          {
+            "text": "12-jährige Tochter",
+            "occurrence": 0
+          },
+          {
+            "text": "Schweizer Freunde",
+            "occurrence": 0
+          }
+        ],
+        "situations.4": [
+          {
+            "text": "Geschenk",
+            "occurrence": 0
+          },
+          {
+            "text": "kochen gern",
+            "occurrence": 0
+          },
+          {
+            "text": "neue Rezepte",
+            "occurrence": 0
+          }
+        ],
+        "situations.5": [
+          {
+            "text": "Samstagabend",
+            "occurrence": 0
+          },
+          {
+            "text": "griechisch essen",
+            "occurrence": 0
+          }
+        ],
+        "situations.6": [
+          {
+            "text": "Restaurant",
+            "occurrence": 0
+          },
+          {
+            "text": "draußen sitzen",
+            "occurrence": 0
+          }
+        ],
+        "situations.7": [
+          {
+            "text": "Juni in München",
+            "occurrence": 0
+          },
+          {
+            "text": "Konzert mit Gesang",
+            "occurrence": 0
+          }
+        ],
+        "situations.8": [
+          {
+            "text": "in der Schweiz",
+            "occurrence": 0
+          },
+          {
+            "text": "Souvenir",
+            "occurrence": 0
+          }
+        ],
+        "situations.9": [
+          {
+            "text": "am Flughafen",
+            "occurrence": 0
+          },
+          {
+            "text": "etwas essen",
+            "occurrence": 0
+          }
+        ]
+      }
+    },
+    "b1_source_0f811abd3ef72c0d15": {
+      "@live": {
+        "advertisements.0.1": [
+          {
+            "text": "Thai-Gourmet",
+            "occurrence": 0
+          },
+          {
+            "text": "Partyservice",
+            "occurrence": 0
+          },
+          {
+            "text": "kochen auch bei Ihnen",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.1.1": [
+          {
+            "text": "Blumen",
+            "occurrence": 0
+          },
+          {
+            "text": "Lieferservice",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.2.1": [
+          {
+            "text": "Blumenzauber",
+            "occurrence": 0
+          },
+          {
+            "text": "Samstagswerkstatt",
+            "occurrence": 0
+          },
+          {
+            "text": "Blumenschmuck herzustellen",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.3.1": [
+          {
+            "text": "Möbel und Accessoires",
+            "occurrence": 0
+          },
+          {
+            "text": "Porzellan, Lampen, Geschirr",
+            "occurrence": 0
+          },
+          {
+            "text": "MÖBELZENTRUM",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.4.1": [
+          {
+            "text": "Pfannengerichte",
+            "occurrence": 0
+          },
+          {
+            "text": "kochen wir Gerichte",
+            "occurrence": 0
+          },
+          {
+            "text": "Thai-Gemüsepfanne",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.5.1": [
+          {
+            "text": "Mobile Freizeit",
+            "occurrence": 0
+          },
+          {
+            "text": "Reisemobile",
+            "occurrence": 0
+          },
+          {
+            "text": "Kleinwohnwagen",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.6.1": [
+          {
+            "text": "Thai Restaurant",
+            "occurrence": 0
+          },
+          {
+            "text": "Original Thailändische Küche",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.7.1": [
+          {
+            "text": "Mehr Bad für weniger Geld",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.8.1": [
+          {
+            "text": "Lernstudio",
+            "occurrence": 0
+          },
+          {
+            "text": "NACHHILFE",
+            "occurrence": 0
+          },
+          {
+            "text": "HAUSAUFGABENBETREUUNG",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.9.1": [
+          {
+            "text": "Bundesgartenschau",
+            "occurrence": 0
+          },
+          {
+            "text": "Blumen",
+            "occurrence": 0
+          },
+          {
+            "text": "Ausstellungs-Highlights",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.10.1": [
+          {
+            "text": "Transporter-/Minibus-Verleih",
+            "occurrence": 0
+          },
+          {
+            "text": "Umzug",
+            "occurrence": 0
+          },
+          {
+            "text": "starke Männer plus Lkw",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.11.1": [
+          {
+            "text": "Kindervortrag",
+            "occurrence": 0
+          },
+          {
+            "text": "mathematikum",
+            "occurrence": 0
+          }
+        ],
+        "situations.0": [
+          {
+            "text": "thailändisches Essen",
+            "occurrence": 0
+          },
+          {
+            "text": "lernen",
+            "occurrence": 0
+          },
+          {
+            "text": "selbst zu kochen",
+            "occurrence": 0
+          }
+        ],
+        "situations.1": [
+          {
+            "text": "umziehen",
+            "occurrence": 0
+          },
+          {
+            "text": "brauchen jemand",
+            "occurrence": 0
+          },
+          {
+            "text": "hilft",
+            "occurrence": 0
+          }
+        ],
+        "situations.2": [
+          {
+            "text": "Mathematik",
+            "occurrence": 0
+          },
+          {
+            "text": "schlechte Noten",
+            "occurrence": 0
+          },
+          {
+            "text": "braucht Nachhilfe",
+            "occurrence": 0
+          }
+        ],
+        "situations.3": [
+          {
+            "text": "Geburtstag",
+            "occurrence": 0
+          },
+          {
+            "text": "Blumenstrauß",
+            "occurrence": 0
+          },
+          {
+            "text": "schicken lassen",
+            "occurrence": 0
+          }
+        ],
+        "situations.4": [
+          {
+            "text": "Am Samstag",
+            "occurrence": 0
+          },
+          {
+            "text": "Tante",
+            "occurrence": 0
+          },
+          {
+            "text": "Blumenausstellung besuchen",
+            "occurrence": 0
+          }
+        ],
+        "situations.5": [
+          {
+            "text": "heiratet",
+            "occurrence": 0
+          },
+          {
+            "text": "für die Küche schenken",
+            "occurrence": 0
+          }
+        ],
+        "situations.6": [
+          {
+            "text": "Hochzeit",
+            "occurrence": 0
+          },
+          {
+            "text": "Luxuswagen mieten",
+            "occurrence": 0
+          }
+        ],
+        "situations.7": [
+          {
+            "text": "Montag",
+            "occurrence": 0
+          },
+          {
+            "text": "thailändisch essen gehen",
+            "occurrence": 0
+          }
+        ],
+        "situations.8": [
+          {
+            "text": "Geburtstagfeier",
+            "occurrence": 0
+          },
+          {
+            "text": "jemanden",
+            "occurrence": 0
+          },
+          {
+            "text": "zu Hause kocht",
+            "occurrence": 0
+          }
+        ],
+        "situations.9": [
+          {
+            "text": "über Wohnwagen informieren",
+            "occurrence": 0
+          }
+        ]
+      }
+    },
+    "b1_source_90877fe7f61a5bc252": {
+      "@live": {
+        "advertisements.0.1": [
+          {
+            "text": "Thai-Gourmet",
+            "occurrence": 0
+          },
+          {
+            "text": "Partyservice",
+            "occurrence": 0
+          },
+          {
+            "text": "kochen bei Ihnen",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.1.1": [
+          {
+            "text": "Blumen",
+            "occurrence": 0
+          },
+          {
+            "text": "floristik",
+            "occurrence": 0
+          },
+          {
+            "text": "Lieferservice",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.2.1": [
+          {
+            "text": "Blumenzauber",
+            "occurrence": 0
+          },
+          {
+            "text": "Samstagswerkstatt",
+            "occurrence": 0
+          },
+          {
+            "text": "Geschenkidee kreativ gestalten",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.3.1": [
+          {
+            "text": "Möbel und Accessoires",
+            "occurrence": 0
+          },
+          {
+            "text": "Porzellan, Lampen, Geschirr",
+            "occurrence": 0
+          },
+          {
+            "text": "MOBELZENTRUM",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.4.1": [
+          {
+            "text": "Pflanzenrezepte",
+            "occurrence": 0
+          },
+          {
+            "text": "fernöstlichem Gemüse",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.5.1": [
+          {
+            "text": "Reisemobile",
+            "occurrence": 0
+          },
+          {
+            "text": "Kleinwohnwagen",
+            "occurrence": 0
+          },
+          {
+            "text": "Ausstellungsraum",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.6.1": [
+          {
+            "text": "Thai Restaurant",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.8.1": [
+          {
+            "text": "Lernstudio",
+            "occurrence": 0
+          },
+          {
+            "text": "Nachhilfe",
+            "occurrence": 0
+          },
+          {
+            "text": "Mathe- und Englischnachhilfe",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.9.1": [
+          {
+            "text": "Bundesgartenschau",
+            "occurrence": 0
+          },
+          {
+            "text": "Blumen",
+            "occurrence": 0
+          },
+          {
+            "text": "Orchideen-Haus",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.10.1": [
+          {
+            "text": "Umzug",
+            "occurrence": 0
+          },
+          {
+            "text": "starke Männer plus Lkw",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.11.1": [
+          {
+            "text": "Kindervortrag",
+            "occurrence": 0
+          },
+          {
+            "text": "mathematikum",
+            "occurrence": 0
+          }
+        ],
+        "situations.0": [
+          {
+            "text": "heiratet",
+            "occurrence": 0
+          },
+          {
+            "text": "für die Küche schenken",
+            "occurrence": 0
+          }
+        ],
+        "situations.1": [
+          {
+            "text": "Hochzeit",
+            "occurrence": 0
+          },
+          {
+            "text": "Luxuswagen mieten",
+            "occurrence": 0
+          }
+        ],
+        "situations.2": [
+          {
+            "text": "Montag",
+            "occurrence": 0
+          },
+          {
+            "text": "thailändisch essen gehen",
+            "occurrence": 0
+          }
+        ],
+        "situations.3": [
+          {
+            "text": "Geburtstagfeier",
+            "occurrence": 0
+          },
+          {
+            "text": "jemanden",
+            "occurrence": 0
+          },
+          {
+            "text": "zu Hause kocht",
+            "occurrence": 0
+          }
+        ],
+        "situations.4": [
+          {
+            "text": "über Wohnwagen informieren",
+            "occurrence": 0
+          }
+        ],
+        "situations.5": [
+          {
+            "text": "thailändisches Essen",
+            "occurrence": 0
+          },
+          {
+            "text": "lernen",
+            "occurrence": 0
+          },
+          {
+            "text": "selbst zu kochen",
+            "occurrence": 0
+          }
+        ],
+        "situations.6": [
+          {
+            "text": "umziehen",
+            "occurrence": 0
+          },
+          {
+            "text": "brauchen jemand",
+            "occurrence": 0
+          },
+          {
+            "text": "hilft",
+            "occurrence": 0
+          }
+        ],
+        "situations.7": [
+          {
+            "text": "Mathematik",
+            "occurrence": 0
+          },
+          {
+            "text": "schlechte Noten",
+            "occurrence": 0
+          },
+          {
+            "text": "braucht Nachhilfe",
+            "occurrence": 0
+          }
+        ],
+        "situations.8": [
+          {
+            "text": "Geburtstag",
+            "occurrence": 0
+          },
+          {
+            "text": "Blumenstrauß",
+            "occurrence": 0
+          },
+          {
+            "text": "schicken lassen",
+            "occurrence": 0
+          }
+        ],
+        "situations.9": [
+          {
+            "text": "Am Samstag",
+            "occurrence": 0
+          },
+          {
+            "text": "Tante",
+            "occurrence": 0
+          },
+          {
+            "text": "Blumenausstellung besuchen",
+            "occurrence": 0
+          }
+        ]
+      }
+    },
+    "b1_source_3ca243870c5ca25595": {
+      "@live": {
+        "advertisements.0.1": [
+          {
+            "text": "Mode für die ganze Familie",
+            "occurrence": 0
+          },
+          {
+            "text": "günstige Herbst- und Wintermode",
+            "occurrence": 0
+          },
+          {
+            "text": "Familie",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.1.1": [
+          {
+            "text": "Kinderski-LehrerInnen",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.2.1": [
+          {
+            "text": "Modemagazin",
+            "occurrence": 0
+          },
+          {
+            "text": "Zeitschrift",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.3.1": [
+          {
+            "text": "Schi-Ort",
+            "occurrence": 0
+          },
+          {
+            "text": "Kindern bis 6 Jahren",
+            "occurrence": 0
+          },
+          {
+            "text": "kostenlosen Kinderskikurs",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.4.1": [
+          {
+            "text": "Tiergarten",
+            "occurrence": 0
+          },
+          {
+            "text": "Sonntag",
+            "occurrence": 0
+          },
+          {
+            "text": "Gratis Eintritt",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.5.1": [
+          {
+            "text": "Kino",
+            "occurrence": 0
+          },
+          {
+            "text": "Familienfilm",
+            "occurrence": 0
+          },
+          {
+            "text": "Katze, dem Pferd und Hund",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.6.1": [
+          {
+            "text": "Spaß & Urlaub",
+            "occurrence": 0
+          },
+          {
+            "text": "Schifahren",
+            "occurrence": 0
+          },
+          {
+            "text": "Freizeitspaß",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.7.1": [
+          {
+            "text": "Spenden Sie",
+            "occurrence": 0
+          },
+          {
+            "text": "Schutz der Tiere",
+            "occurrence": 0
+          },
+          {
+            "text": "Helfen Sie",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.8.1": [
+          {
+            "text": "Letzte Vorstellung am Sonntag",
+            "occurrence": 0
+          },
+          {
+            "text": "Streichelzoo",
+            "occurrence": 0
+          },
+          {
+            "text": "Zirkus",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.9.1": [
+          {
+            "text": "FILME DER WOCHE",
+            "occurrence": 0
+          },
+          {
+            "text": "Kartenreservierung",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.10.1": [
+          {
+            "text": "modebewusste",
+            "occurrence": 0
+          },
+          {
+            "text": "Verkäuferin",
+            "occurrence": 0
+          },
+          {
+            "text": "Boutique",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.11.1": [
+          {
+            "text": "Abverkauf",
+            "occurrence": 0
+          },
+          {
+            "text": "Ermäßigung",
+            "occurrence": 0
+          },
+          {
+            "text": "Schianzüge",
+            "occurrence": 0
+          }
+        ],
+        "situations.0": [
+          {
+            "text": "5-Jährigen Sohn",
+            "occurrence": 0
+          },
+          {
+            "text": "Schikurs",
+            "occurrence": 0
+          }
+        ],
+        "situations.1": [
+          {
+            "text": "am Wochenende",
+            "occurrence": 0
+          },
+          {
+            "text": "in den Zoo gehen",
+            "occurrence": 0
+          }
+        ],
+        "situations.2": [
+          {
+            "text": "Zeitschrift",
+            "occurrence": 0
+          },
+          {
+            "text": "sich für Mode interessiert",
+            "occurrence": 0
+          }
+        ],
+        "situations.3": [
+          {
+            "text": "Job",
+            "occurrence": 0
+          },
+          {
+            "text": "in einem Modegeschäft",
+            "occurrence": 0
+          }
+        ],
+        "situations.4": [
+          {
+            "text": "Montagabend",
+            "occurrence": 0
+          },
+          {
+            "text": "Zirkus einladen",
+            "occurrence": 0
+          }
+        ],
+        "situations.5": [
+          {
+            "text": "10-jährige Tochter",
+            "occurrence": 0
+          },
+          {
+            "text": "Tierfilm ansehen",
+            "occurrence": 0
+          }
+        ],
+        "situations.6": [
+          {
+            "text": "Familie",
+            "occurrence": 0
+          },
+          {
+            "text": "billige Winterkleidung kaufen",
+            "occurrence": 0
+          }
+        ],
+        "situations.7": [
+          {
+            "text": "Schikurs machen",
+            "occurrence": 0
+          },
+          {
+            "text": "Schier leihen",
+            "occurrence": 0
+          }
+        ],
+        "situations.8": [
+          {
+            "text": "Österreich Urlaub",
+            "occurrence": 0
+          },
+          {
+            "text": "Film im englischen Original",
+            "occurrence": 0
+          }
+        ],
+        "situations.9": [
+          {
+            "text": "Tiere",
+            "occurrence": 0
+          },
+          {
+            "text": "möchten ihnen helfen",
+            "occurrence": 0
+          }
+        ]
+      }
+    },
+    "b1_source_0fa46b4d752c2e30f0": {
+      "@live": {
+        "advertisements.0.1": [
+          {
+            "text": "Traumbäder",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.1.1": [
+          {
+            "text": "NACHHILFE",
+            "occurrence": 0
+          },
+          {
+            "text": "HAUSAUFGABENBETREUUNG",
+            "occurrence": 0
+          },
+          {
+            "text": "Grundschule bis zum Abitur",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.2.1": [
+          {
+            "text": "Thai Restaurant",
+            "occurrence": 0
+          },
+          {
+            "text": "thailändische Küche",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.3.1": [
+          {
+            "text": "Thai-Gourmet",
+            "occurrence": 0
+          },
+          {
+            "text": "Partyservice",
+            "occurrence": 0
+          },
+          {
+            "text": "Wir kochen auch bei Ihnen",
+            "occurrence": 0
+          },
+          {
+            "text": "partyservice",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.4.1": [
+          {
+            "text": "Bundesgartenschau",
+            "occurrence": 0
+          },
+          {
+            "text": "Blumen",
+            "occurrence": 0
+          },
+          {
+            "text": "Orchideen-Haus",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.5.1": [
+          {
+            "text": "Exotische Pfannengerichte",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.6.1": [
+          {
+            "text": "spielerischer Weise",
+            "occurrence": 0
+          },
+          {
+            "text": "mathematikum",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.7.1": [
+          {
+            "text": "Blumenzauber",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.8.1": [
+          {
+            "text": "Lieferservice",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.9.1": [
+          {
+            "text": "Reisemobile",
+            "occurrence": 0
+          },
+          {
+            "text": "Ausstellungsgelände",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.10.1": [
+          {
+            "text": "Transporte",
+            "occurrence": 0
+          },
+          {
+            "text": "Umzug",
+            "occurrence": 0
+          },
+          {
+            "text": "starke Männer",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.11.1": [
+          {
+            "text": "Möbel",
+            "occurrence": 0
+          },
+          {
+            "text": "Accessoires",
+            "occurrence": 0
+          },
+          {
+            "text": "Geschirr",
+            "occurrence": 0
+          },
+          {
+            "text": "MÖBEL",
+            "occurrence": 0
+          }
+        ],
+        "situations.0": [
+          {
+            "text": "thailändisches Essen",
+            "occurrence": 0
+          },
+          {
+            "text": "lernen",
+            "occurrence": 0
+          },
+          {
+            "text": "selbst zu kochen",
+            "occurrence": 0
+          }
+        ],
+        "situations.1": [
+          {
+            "text": "umziehen",
+            "occurrence": 0
+          },
+          {
+            "text": "brauchen jemand",
+            "occurrence": 0
+          },
+          {
+            "text": "hilft",
+            "occurrence": 0
+          }
+        ],
+        "situations.2": [
+          {
+            "text": "Mathematik",
+            "occurrence": 0
+          },
+          {
+            "text": "schlechte Noten",
+            "occurrence": 0
+          },
+          {
+            "text": "braucht Nachhilfe",
+            "occurrence": 0
+          }
+        ],
+        "situations.3": [
+          {
+            "text": "Geburtstag",
+            "occurrence": 0
+          },
+          {
+            "text": "Blumenstrauß",
+            "occurrence": 0
+          },
+          {
+            "text": "schicken lassen",
+            "occurrence": 0
+          }
+        ],
+        "situations.4": [
+          {
+            "text": "Am Samstag",
+            "occurrence": 0
+          },
+          {
+            "text": "Tante",
+            "occurrence": 0
+          },
+          {
+            "text": "Blumenausstellung besuchen",
+            "occurrence": 0
+          }
+        ],
+        "situations.5": [
+          {
+            "text": "heiratet",
+            "occurrence": 0
+          },
+          {
+            "text": "für die Küche schenken",
+            "occurrence": 0
+          }
+        ],
+        "situations.6": [
+          {
+            "text": "Hochzeit",
+            "occurrence": 0
+          },
+          {
+            "text": "Luxuswagen mieten",
+            "occurrence": 0
+          }
+        ],
+        "situations.7": [
+          {
+            "text": "Montag",
+            "occurrence": 0
+          },
+          {
+            "text": "thailändisch essen gehen",
+            "occurrence": 0
+          }
+        ],
+        "situations.8": [
+          {
+            "text": "Geburtstagfeier",
+            "occurrence": 0
+          },
+          {
+            "text": "jemanden",
+            "occurrence": 0
+          },
+          {
+            "text": "zu Hause kocht",
+            "occurrence": 0
+          }
+        ],
+        "situations.9": [
+          {
+            "text": "über Wohnwagen informieren",
+            "occurrence": 0
+          }
+        ]
+      }
+    },
+    "b1_source_8f82f77c300cdb44e3": {
+      "@live": {
+        "advertisements.1.1": [
+          {
+            "text": "Designermöbel",
+            "occurrence": 0
+          },
+          {
+            "text": "Einzelstücke",
+            "occurrence": 0
+          },
+          {
+            "text": "Klassikern",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.2.1": [
+          {
+            "text": "Internet-Kurse",
+            "occurrence": 0
+          },
+          {
+            "text": "Computer-Neulinge",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.3.1": [
+          {
+            "text": "Ferien",
+            "occurrence": 0
+          },
+          {
+            "text": "Wohnhaus",
+            "occurrence": 0
+          },
+          {
+            "text": "hohen Norden Deutschlands",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.4.1": [
+          {
+            "text": "Ausbildungsmodelle",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.5.1": [
+          {
+            "text": "Minijob",
+            "occurrence": 0
+          },
+          {
+            "text": "Verkauf",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.7.1": [
+          {
+            "text": "Berufskleidung",
+            "occurrence": 0
+          },
+          {
+            "text": "MED-Walter",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.8.1": [
+          {
+            "text": "Webseite für Ihr Unternehmen",
+            "occurrence": 0
+          },
+          {
+            "text": "internationale Bekanntheit",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.9.1": [
+          {
+            "text": "Kleinmöbel",
+            "occurrence": 0
+          },
+          {
+            "text": "niedrigen Preisen",
+            "occurrence": 0
+          }
+        ],
+        "situations.0": [
+          {
+            "text": "Computer",
+            "occurrence": 0
+          },
+          {
+            "text": "kaputt",
+            "occurrence": 0
+          },
+          {
+            "text": "reparieren lassen",
+            "occurrence": 0
+          }
+        ],
+        "situations.1": [
+          {
+            "text": "Schule abgeschlossen",
+            "occurrence": 0
+          },
+          {
+            "text": "welche Ausbildung",
+            "occurrence": 0
+          }
+        ],
+        "situations.2": [
+          {
+            "text": "lernen",
+            "occurrence": 0
+          },
+          {
+            "text": "wie man das Internet nutzt",
+            "occurrence": 0
+          }
+        ],
+        "situations.3": [
+          {
+            "text": "Firma",
+            "occurrence": 0
+          },
+          {
+            "text": "weltweit präsentieren",
+            "occurrence": 0
+          }
+        ],
+        "situations.4": [
+          {
+            "text": "Arbeitshose",
+            "occurrence": 0
+          },
+          {
+            "text": "Job als Krankenschwester",
+            "occurrence": 0
+          }
+        ],
+        "situations.5": [
+          {
+            "text": "kleines Geschäft",
+            "occurrence": 0
+          },
+          {
+            "text": "Hilfe für ein paar Stunden",
+            "occurrence": 0
+          }
+        ],
+        "situations.6": [
+          {
+            "text": "Norddeutschland",
+            "occurrence": 0
+          },
+          {
+            "text": "Urlaub machen",
+            "occurrence": 0
+          },
+          {
+            "text": "passende Unterkunft",
+            "occurrence": 0
+          }
+        ],
+        "situations.7": [
+          {
+            "text": "neues Haus",
+            "occurrence": 0
+          },
+          {
+            "text": "ganz besonderes Möbelstück",
+            "occurrence": 0
+          }
+        ],
+        "situations.8": [
+          {
+            "text": "billige Sitzmöbel für einen Partyraum.",
+            "occurrence": 0
+          }
+        ]
+      }
+    },
+    "b1_source_7bb2f599a442a55ef5": {
+      "@live": {
+        "advertisements.0.1": [
+          {
+            "text": "Interviewer",
+            "occurrence": 0
+          },
+          {
+            "text": "Flexible Einsatzzeiten",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.1.1": [
+          {
+            "text": "zu vermieten",
+            "occurrence": 0
+          },
+          {
+            "text": "Büro-/Atelierraum",
+            "occurrence": 0
+          },
+          {
+            "text": "100 m²",
+            "occurrence": 0
+          },
+          {
+            "text": "Räume",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.2.1": [
+          {
+            "text": "Stellen",
+            "occurrence": 0
+          },
+          {
+            "text": "Krankenpfleger",
+            "occurrence": 0
+          },
+          {
+            "text": "Krankenschwester",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.3.1": [
+          {
+            "text": "Zu verkaufen",
+            "occurrence": 0
+          },
+          {
+            "text": "ruhiger und sonniger",
+            "occurrence": 0
+          },
+          {
+            "text": "Einfamilienhaus",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.4.1": [
+          {
+            "text": "vermieten",
+            "occurrence": 0
+          },
+          {
+            "text": "1-Zimmer-Wohnung",
+            "occurrence": 0
+          },
+          {
+            "text": "mit Balkon",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.5.1": [
+          {
+            "text": "Stelle suchen",
+            "occurrence": 0
+          },
+          {
+            "text": "Sekretärin",
+            "occurrence": 0
+          },
+          {
+            "text": "kaufm. Angestellte",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.6.1": [
+          {
+            "text": "DAMENMODE",
+            "occurrence": 0
+          },
+          {
+            "text": "Damenmode",
+            "occurrence": 0
+          },
+          {
+            "text": "kreative",
+            "occurrence": 0
+          },
+          {
+            "text": "Dekorateurin",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.7.1": [
+          {
+            "text": "Sprachen Weltweit",
+            "occurrence": 0
+          },
+          {
+            "text": "Sprachkurse",
+            "occurrence": 0
+          },
+          {
+            "text": "Au Pair",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.8.1": [
+          {
+            "text": "vermieten",
+            "occurrence": 0
+          },
+          {
+            "text": "6½-Zimmer-Wohnung",
+            "occurrence": 0
+          },
+          {
+            "text": "2 Balkone",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.9.1": [
+          {
+            "text": "Kur- Ferienaufenthalt",
+            "occurrence": 0
+          },
+          {
+            "text": "Angebot für Senioren",
+            "occurrence": 0
+          },
+          {
+            "text": "Ärztliche Betreuung",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.10.1": [
+          {
+            "text": "London",
+            "occurrence": 0
+          },
+          {
+            "text": "Plus Reisen",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.11.1": [
+          {
+            "text": "Australien",
+            "occurrence": 0
+          },
+          {
+            "text": "Erlebnisreisen",
+            "occurrence": 0
+          },
+          {
+            "text": "Abenteuer",
+            "occurrence": 0
+          }
+        ],
+        "situations.0": [
+          {
+            "text": "Au-Pair-Stelle",
+            "occurrence": 0
+          },
+          {
+            "text": "Deutschland",
+            "occurrence": 0
+          }
+        ],
+        "situations.1": [
+          {
+            "text": "Pflegekraft",
+            "occurrence": 0
+          },
+          {
+            "text": "medizinischen Bereich",
+            "occurrence": 0
+          },
+          {
+            "text": "neue Stelle",
+            "occurrence": 0
+          }
+        ],
+        "situations.2": [
+          {
+            "text": "Stelle",
+            "occurrence": 0
+          },
+          {
+            "text": "Mode",
+            "occurrence": 0
+          },
+          {
+            "text": "kreativ sein",
+            "occurrence": 0
+          }
+        ],
+        "situations.3": [
+          {
+            "text": "abenteuerliche Ferienreise",
+            "occurrence": 0
+          },
+          {
+            "text": "Angebot",
+            "occurrence": 0
+          }
+        ],
+        "situations.4": [
+          {
+            "text": "Arztfamilie mit 5 Kindern",
+            "occurrence": 0
+          },
+          {
+            "text": "ruhiger Lage",
+            "occurrence": 0
+          }
+        ],
+        "situations.5": [
+          {
+            "text": "Sommer",
+            "occurrence": 0
+          },
+          {
+            "text": "Kulturreise",
+            "occurrence": 0
+          },
+          {
+            "text": "Kanada",
+            "occurrence": 0
+          }
+        ],
+        "situations.6": [
+          {
+            "text": "Kontakt mit anderen Leuten",
+            "occurrence": 0
+          },
+          {
+            "text": "Arbeit für zwei Monate",
+            "occurrence": 0
+          },
+          {
+            "text": "ins Ausland",
+            "occurrence": 0
+          }
+        ],
+        "situations.7": [
+          {
+            "text": "kleine Wohnung",
+            "occurrence": 0
+          },
+          {
+            "text": "mit Balkon",
+            "occurrence": 0
+          }
+        ],
+        "situations.8": [
+          {
+            "text": "Sprachschule",
+            "occurrence": 0
+          },
+          {
+            "text": "eröffnen",
+            "occurrence": 0
+          },
+          {
+            "text": "Räume",
+            "occurrence": 0
+          }
+        ],
+        "situations.9": [
+          {
+            "text": "Zürich",
+            "occurrence": 0
+          },
+          {
+            "text": "Wochenende",
+            "occurrence": 0
+          },
+          {
+            "text": "Flugreise",
+            "occurrence": 0
+          }
+        ]
+      }
+    },
+    "b1_source_4fff3cc94f95048f3a": {
+      "@live": {
+        "advertisements.0.1": [
+          {
+            "text": "MUSEUM DER STADT FÜSSEN",
+            "occurrence": 0
+          },
+          {
+            "text": "STAATSGALERIE",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.1.1": [
+          {
+            "text": "Allgäuer und Bayerische Küche",
+            "occurrence": 0
+          },
+          {
+            "text": "Sonntag-Ruhetag",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.2.1": [
+          {
+            "text": "SENNEREI",
+            "occurrence": 0
+          },
+          {
+            "text": "Allgäuer Emmentaler",
+            "occurrence": 0
+          },
+          {
+            "text": "Allgäuer Bergkäse",
+            "occurrence": 0
+          },
+          {
+            "text": "eigene Butterherstellung",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.3.1": [
+          {
+            "text": "Sprachen lernen",
+            "occurrence": 0
+          },
+          {
+            "text": "Bildungsurlaub für Erwachsene",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.4.1": [
+          {
+            "text": "Jahreskonzert Füssen",
+            "occurrence": 0
+          },
+          {
+            "text": "Klavierkonzert",
+            "occurrence": 0
+          },
+          {
+            "text": "Pianist",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.5.1": [
+          {
+            "text": "Heimatmuseum Füssen",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.6.1": [
+          {
+            "text": "Spezialitätenkäserei",
+            "occurrence": 0
+          },
+          {
+            "text": "Schweiz",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.7.1": [
+          {
+            "text": "High-School-Programme",
+            "occurrence": 0
+          },
+          {
+            "text": "für 12- bis 18-Jährige",
+            "occurrence": 0
+          },
+          {
+            "text": "sprachreisen",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.8.1": [
+          {
+            "text": "70er/80er Jahre Party",
+            "occurrence": 0
+          },
+          {
+            "text": "Schnitzel-Woche",
+            "occurrence": 0
+          },
+          {
+            "text": "Cafe • Bistro",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.9.1": [
+          {
+            "text": "Sie bestimmen die Unterrichtszeit",
+            "occurrence": 0
+          },
+          {
+            "text": "Einzel-/Privat",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.10.1": [
+          {
+            "text": "Fischspezialitäten",
+            "occurrence": 0
+          },
+          {
+            "text": "Restaurant",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.11.1": [
+          {
+            "text": "fein essen gehen",
+            "occurrence": 0
+          },
+          {
+            "text": "Hotel–Restaurant",
+            "occurrence": 0
+          },
+          {
+            "text": "Hotel • Café • Pension",
+            "occurrence": 0
+          }
+        ],
+        "situations.0": [
+          {
+            "text": "am Wochenende",
+            "occurrence": 0
+          },
+          {
+            "text": "Klavierkonzert gehen",
+            "occurrence": 0
+          }
+        ],
+        "situations.1": [
+          {
+            "text": "in Füssen",
+            "occurrence": 0
+          },
+          {
+            "text": "am Montag",
+            "occurrence": 0
+          },
+          {
+            "text": "Museum gehen",
+            "occurrence": 0
+          }
+        ],
+        "situations.2": [
+          {
+            "text": "Süddeutschland im Urlaub",
+            "occurrence": 0
+          },
+          {
+            "text": "bayerische Spezialität essen",
+            "occurrence": 0
+          }
+        ],
+        "situations.3": [
+          {
+            "text": "Bekannten",
+            "occurrence": 0
+          },
+          {
+            "text": "Fischessen verabredet",
+            "occurrence": 0
+          }
+        ],
+        "situations.4": [
+          {
+            "text": "in Bayern",
+            "occurrence": 0
+          },
+          {
+            "text": "Käsespezialitäten einkaufen",
+            "occurrence": 0
+          }
+        ],
+        "situations.6": [
+          {
+            "text": "16 jähriger Sohn",
+            "occurrence": 0
+          },
+          {
+            "text": "in den Ferien",
+            "occurrence": 0
+          },
+          {
+            "text": "Ausland Englisch lernen",
+            "occurrence": 0
+          }
+        ],
+        "situations.9": [
+          {
+            "text": "Geburtstag",
+            "occurrence": 0
+          },
+          {
+            "text": "Restaurant feiern",
+            "occurrence": 0
+          },
+          {
+            "text": "übernachten",
+            "occurrence": 0
+          }
+        ]
+      }
+    },
+    "b1_source_603e84b75dac230c18": {
+      "@live": {
+        "advertisements.0.1": [
+          {
+            "text": "TV-Countdown",
+            "occurrence": 0
+          },
+          {
+            "text": "neuen Regierung",
+            "occurrence": 0
+          },
+          {
+            "text": "Zukunft Deutschlands",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.1.1": [
+          {
+            "text": "Tatort aus Münster",
+            "occurrence": 0
+          },
+          {
+            "text": "Rolle",
+            "occurrence": 0
+          },
+          {
+            "text": "bekannt zu werden",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.2.1": [
+          {
+            "text": "PRIMA-Werbung",
+            "occurrence": 0
+          },
+          {
+            "text": "Team",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.3.1": [
+          {
+            "text": "Halbtagstätigkeit",
+            "occurrence": 0
+          },
+          {
+            "text": "Empfang",
+            "occurrence": 0
+          },
+          {
+            "text": "Büroarbeiten",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.4.1": [
+          {
+            "text": "freiberufliche Nebentätigkeit",
+            "occurrence": 0
+          },
+          {
+            "text": "telefonische Absprache",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.5.1": [
+          {
+            "text": "Wirtschafts- und Bildungspolitik",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.6.1": [
+          {
+            "text": "Radio Bremen",
+            "occurrence": 0
+          },
+          {
+            "text": "architektonische Projekte",
+            "occurrence": 0
+          },
+          {
+            "text": "Städtische Freiräume",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.7.1": [
+          {
+            "text": "Studenten",
+            "occurrence": 0
+          },
+          {
+            "text": "Nachhilfeunterricht",
+            "occurrence": 0
+          },
+          {
+            "text": "Englisch, Französisch",
+            "occurrence": 0
+          },
+          {
+            "text": "Babysitter",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.8.1": [
+          {
+            "text": "Samstag",
+            "occurrence": 0
+          },
+          {
+            "text": "Theater",
+            "occurrence": 0
+          },
+          {
+            "text": "Faschismus",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.9.1": [
+          {
+            "text": "TALK-SHOW",
+            "occurrence": 0
+          },
+          {
+            "text": "Treibhausgase",
+            "occurrence": 0
+          },
+          {
+            "text": "retten wir die Umwelt",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.10.1": [
+          {
+            "text": "Hotelbereiche",
+            "occurrence": 0
+          },
+          {
+            "text": "Rezeptionserfahrung",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.11.1": [
+          {
+            "text": "PRAKTIKANT/IN",
+            "occurrence": 0
+          },
+          {
+            "text": "Medien- und Veranstaltungstechnik",
+            "occurrence": 0
+          },
+          {
+            "text": "TAPE Media Film",
+            "occurrence": 0
+          }
+        ],
+        "situations.0": [
+          {
+            "text": "unbekannten Schauspielerin",
+            "occurrence": 0
+          },
+          {
+            "text": "Film sehen",
+            "occurrence": 0
+          }
+        ],
+        "situations.1": [
+          {
+            "text": "Hotel gearbeitet",
+            "occurrence": 0
+          },
+          {
+            "text": "neue interessante Stelle",
+            "occurrence": 0
+          }
+        ],
+        "situations.2": [
+          {
+            "text": "Umweltschutz",
+            "occurrence": 0
+          },
+          {
+            "text": "passende Sendung",
+            "occurrence": 0
+          }
+        ],
+        "situations.3": [
+          {
+            "text": "Institut für Film und Bild",
+            "occurrence": 0
+          },
+          {
+            "text": "Praktikumsplatz",
+            "occurrence": 0
+          }
+        ],
+        "situations.4": [
+          {
+            "text": "Fernsehen",
+            "occurrence": 0
+          },
+          {
+            "text": "politische Entwicklung",
+            "occurrence": 0
+          },
+          {
+            "text": "informieren",
+            "occurrence": 0
+          }
+        ],
+        "situations.5": [
+          {
+            "text": "Stadtentwicklung",
+            "occurrence": 0
+          },
+          {
+            "text": "Sendung im Rundfunk",
+            "occurrence": 0
+          }
+        ],
+        "situations.6": [
+          {
+            "text": "Deutschen Bahn",
+            "occurrence": 0
+          },
+          {
+            "text": "Ausbildung machen",
+            "occurrence": 0
+          }
+        ],
+        "situations.7": [
+          {
+            "text": "politisches Theater",
+            "occurrence": 0
+          },
+          {
+            "text": "am Wochenende",
+            "occurrence": 0
+          }
+        ],
+        "situations.8": [
+          {
+            "text": "mit anderen zusammen",
+            "occurrence": 0
+          },
+          {
+            "text": "Werbefirma",
+            "occurrence": 0
+          }
+        ],
+        "situations.9": [
+          {
+            "text": "Fremdsprachen",
+            "occurrence": 0
+          },
+          {
+            "text": "Job",
+            "occurrence": 0
+          },
+          {
+            "text": "mit Kindern arbeiten",
+            "occurrence": 0
+          }
+        ]
+      }
+    },
+    "b1_source_9976f0eb0d5c0d07b0": {
+      "@live": {
+        "advertisements.0.1": [
+          {
+            "text": "Richtig bewerben",
+            "occurrence": 0
+          },
+          {
+            "text": "11-Punkte-Programm",
+            "occurrence": 0
+          },
+          {
+            "text": "erfolgreichen Bewerbung",
+            "occurrence": 0
+          },
+          {
+            "text": "Vorstellungsgespräch",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.1.1": [
+          {
+            "text": "Rezeptionisten",
+            "occurrence": 0
+          },
+          {
+            "text": "festes Arbeitsverhältnis",
+            "occurrence": 0
+          },
+          {
+            "text": "Hotel Vier Jahreszeiten",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.2.1": [
+          {
+            "text": "Ratgeber Au-pair",
+            "occurrence": 0
+          },
+          {
+            "text": "Auswahl des richtigen Au-pair-Mädchens",
+            "occurrence": 0
+          },
+          {
+            "text": "passende Gehalt",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.3.1": [
+          {
+            "text": "Sportclub",
+            "occurrence": 0
+          },
+          {
+            "text": "Jugendtrainer",
+            "occurrence": 0
+          },
+          {
+            "text": "Vereinsnachwuchs",
+            "occurrence": 0
+          },
+          {
+            "text": "2 Nachmittage pro Woche",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.4.1": [
+          {
+            "text": "Sportvereins",
+            "occurrence": 0
+          },
+          {
+            "text": "Informationsbroschüre",
+            "occurrence": 0
+          },
+          {
+            "text": "kostenlos im Rathaus",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.5.1": [
+          {
+            "text": "Lehrerin sucht Partner",
+            "occurrence": 0
+          },
+          {
+            "text": "Lesen und Wandern",
+            "occurrence": 0
+          },
+          {
+            "text": "Enddreißiger",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.6.1": [
+          {
+            "text": "Automechaniker",
+            "occurrence": 0
+          },
+          {
+            "text": "abgeschlossene Berufsausbildung",
+            "occurrence": 0
+          },
+          {
+            "text": "Autohaus",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.7.1": [
+          {
+            "text": "Kindergarten",
+            "occurrence": 0
+          },
+          {
+            "text": "Mitarbeiterin",
+            "occurrence": 0
+          },
+          {
+            "text": "kinderlieb",
+            "occurrence": 0
+          },
+          {
+            "text": "geduldig",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.8.1": [
+          {
+            "text": "junge Models",
+            "occurrence": 0
+          },
+          {
+            "text": "Juli und August",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.9.1": [
+          {
+            "text": "Rentner",
+            "occurrence": 0
+          },
+          {
+            "text": "Beethovenfan",
+            "occurrence": 0
+          },
+          {
+            "text": "kultur- und musikbegeisterte Begleiterin über 50",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.10.1": [
+          {
+            "text": "Ärger mit der Autowerkstatt",
+            "occurrence": 0
+          },
+          {
+            "text": "Machen Sie es doch selbst",
+            "occurrence": 0
+          },
+          {
+            "text": "Reparaturarbeiten",
+            "occurrence": 0
+          },
+          {
+            "text": "eigenen Auto",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.11.1": [
+          {
+            "text": "russisches Au-pair-Mädchen",
+            "occurrence": 0
+          },
+          {
+            "text": "Betreuung der Kinder",
+            "occurrence": 0
+          },
+          {
+            "text": "mindestens 21 Jahre alt",
+            "occurrence": 0
+          }
+        ],
+        "situations.0": [
+          {
+            "text": "Sportlehrer",
+            "occurrence": 0
+          },
+          {
+            "text": "Nebenbeschäftigung",
+            "occurrence": 0
+          },
+          {
+            "text": "in einem Verein",
+            "occurrence": 0
+          }
+        ],
+        "situations.1": [
+          {
+            "text": "sucht eine Partnerin",
+            "occurrence": 0
+          },
+          {
+            "text": "reiselustig",
+            "occurrence": 0
+          },
+          {
+            "text": "geht spazieren",
+            "occurrence": 0
+          }
+        ],
+        "situations.2": [
+          {
+            "text": "hübsch",
+            "occurrence": 0
+          },
+          {
+            "text": "Studentin",
+            "occurrence": 0
+          },
+          {
+            "text": "Semesterferien im Sommer",
+            "occurrence": 0
+          },
+          {
+            "text": "Job",
+            "occurrence": 0
+          }
+        ],
+        "situations.3": [
+          {
+            "text": "kommende Wochenende",
+            "occurrence": 0
+          },
+          {
+            "text": "Konzertkarte",
+            "occurrence": 0
+          }
+        ],
+        "situations.4": [
+          {
+            "text": "Hotel in Spanien gearbeitet",
+            "occurrence": 0
+          },
+          {
+            "text": "ähnliche Arbeit in Deutschland",
+            "occurrence": 0
+          }
+        ],
+        "situations.5": [
+          {
+            "text": "55-jährige",
+            "occurrence": 0
+          },
+          {
+            "text": "reisen und klassische Konzerte besuchen",
+            "occurrence": 0
+          }
+        ],
+        "situations.6": [
+          {
+            "text": "kleinere Reparaturen",
+            "occurrence": 0
+          },
+          {
+            "text": "Auto selbst machen",
+            "occurrence": 0
+          }
+        ],
+        "situations.7": [
+          {
+            "text": "russischen",
+            "occurrence": 0
+          },
+          {
+            "text": "Au-pair-Stelle in Deutschland",
+            "occurrence": 0
+          },
+          {
+            "text": "18 Jahre alt",
+            "occurrence": 0
+          }
+        ],
+        "situations.8": [
+          {
+            "text": "21-jährige",
+            "occurrence": 0
+          },
+          {
+            "text": "Stelle als Kindergärtnerin",
+            "occurrence": 0
+          }
+        ],
+        "situations.9": [
+          {
+            "text": "Ratschläge",
+            "occurrence": 0
+          },
+          {
+            "text": "erfolgreich eine neue Arbeit finden",
+            "occurrence": 0
+          }
+        ]
+      }
+    },
+    "b1_source_15d76de260bfe581b1": {
+      "@live": {
+        "advertisements.0.1": [
+          {
+            "text": "Musikereignis",
+            "occurrence": 0
+          },
+          {
+            "text": "City Halle Winterthur",
+            "occurrence": 0
+          },
+          {
+            "text": "Billett-Telefon-Vorverkauf",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.1.1": [
+          {
+            "text": "Crash-Kurse für Sänger",
+            "occurrence": 0
+          },
+          {
+            "text": "Sprachaufenthalte weltweit",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.2.1": [
+          {
+            "text": "Kammermusikkonzerte",
+            "occurrence": 0
+          },
+          {
+            "text": "Klavier",
+            "occurrence": 0
+          },
+          {
+            "text": "Eintritt frei",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.3.1": [
+          {
+            "text": "Therme Vals",
+            "occurrence": 0
+          },
+          {
+            "text": "gleiten über verschneite Hänge",
+            "occurrence": 0
+          },
+          {
+            "text": "Urgefühl des Badens",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.4.1": [
+          {
+            "text": "Singles reisen gemeinsam",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.5.1": [
+          {
+            "text": "Preiswerte Flüge weltweit",
+            "occurrence": 0
+          },
+          {
+            "text": "TAKE OFF REISEN",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.6.1": [
+          {
+            "text": "Wanderetage in bester Alpenluft",
+            "occurrence": 0
+          },
+          {
+            "text": "Panoramalage",
+            "occurrence": 0
+          },
+          {
+            "text": "Freibad",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.7.1": [
+          {
+            "text": "BAROCKLIEDER",
+            "occurrence": 0
+          },
+          {
+            "text": "Countertenor",
+            "occurrence": 0
+          },
+          {
+            "text": "Konservatorium Zürich",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.8.1": [
+          {
+            "text": "Sprachreisen-Reisebüro",
+            "occurrence": 0
+          },
+          {
+            "text": "Sportmöglichkeiten",
+            "occurrence": 0
+          },
+          {
+            "text": "Euro-Schüler-Sprachreisen",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.9.1": [
+          {
+            "text": "Singen im Chor",
+            "occurrence": 0
+          },
+          {
+            "text": "Kammerchor",
+            "occurrence": 0
+          },
+          {
+            "text": "a-capella Werken",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.10.1": [
+          {
+            "text": "ALLGÄU",
+            "occurrence": 0
+          },
+          {
+            "text": "Sauna, Solarium & Schwimmbad",
+            "occurrence": 0
+          },
+          {
+            "text": "Hotel Bergblick",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.11.1": [
+          {
+            "text": "Superlearning",
+            "occurrence": 0
+          },
+          {
+            "text": "berufsbegleitende Lernmethode",
+            "occurrence": 0
+          },
+          {
+            "text": "3 mal höheres Tempo",
+            "occurrence": 0
+          }
+        ],
+        "situations.0": [
+          {
+            "text": "in der Schweiz",
+            "occurrence": 0
+          },
+          {
+            "text": "beim Baden erholen",
+            "occurrence": 0
+          }
+        ],
+        "situations.1": [
+          {
+            "text": "klassische Musik",
+            "occurrence": 0
+          },
+          {
+            "text": "Barocklieder",
+            "occurrence": 0
+          },
+          {
+            "text": "Konzert gehen",
+            "occurrence": 0
+          }
+        ],
+        "situations.2": [
+          {
+            "text": "Sohn",
+            "occurrence": 0
+          },
+          {
+            "text": "Fremdsprachenkenntnisse verbessern",
+            "occurrence": 0
+          },
+          {
+            "text": "Sport treiben",
+            "occurrence": 0
+          }
+        ],
+        "situations.3": [
+          {
+            "text": "nicht gerne allein",
+            "occurrence": 0
+          },
+          {
+            "text": "suchen deshalb Reisepartner",
+            "occurrence": 0
+          }
+        ],
+        "situations.4": [
+          {
+            "text": "am Donnerstag Abend",
+            "occurrence": 0
+          },
+          {
+            "text": "Musikveranstaltung besuchen",
+            "occurrence": 0
+          }
+        ],
+        "situations.5": [
+          {
+            "text": "Familie",
+            "occurrence": 0
+          },
+          {
+            "text": "Urlaub am Meer",
+            "occurrence": 0
+          }
+        ],
+        "situations.6": [
+          {
+            "text": "in Zürich",
+            "occurrence": 0
+          },
+          {
+            "text": "möglichst schnell Englisch lernen",
+            "occurrence": 0
+          }
+        ],
+        "situations.7": [
+          {
+            "text": "Besuch von Ihrer Freundin",
+            "occurrence": 0
+          },
+          {
+            "text": "tanzen gehen",
+            "occurrence": 0
+          }
+        ],
+        "situations.8": [
+          {
+            "text": "Freunde im Ausland besuchen",
+            "occurrence": 0
+          },
+          {
+            "text": "Reisebüro",
+            "occurrence": 0
+          }
+        ],
+        "situations.9": [
+          {
+            "text": "sportlich",
+            "occurrence": 0
+          },
+          {
+            "text": "im Sommer",
+            "occurrence": 0
+          },
+          {
+            "text": "in den Bergen wandern gehen",
+            "occurrence": 0
+          }
+        ]
+      }
+    },
+    "b1_source_84a2d3c13668a408ad": {
+      "@live": {
+        "advertisements.0.1": [
+          {
+            "text": "Ausstellung",
+            "occurrence": 0
+          },
+          {
+            "text": "Märchen Mythen",
+            "occurrence": 0
+          },
+          {
+            "text": "Künstlerinnen",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.1.1": [
+          {
+            "text": "Familienhotel",
+            "occurrence": 0
+          },
+          {
+            "text": "Fitness-raum",
+            "occurrence": 0
+          },
+          {
+            "text": "Tennishalle",
+            "occurrence": 0
+          },
+          {
+            "text": "Schwimmbad",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.2.1": [
+          {
+            "text": "BUCHHANDLUNG",
+            "occurrence": 0
+          },
+          {
+            "text": "Krimiautorin",
+            "occurrence": 0
+          },
+          {
+            "text": "liest",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.3.1": [
+          {
+            "text": "Ausstellung",
+            "occurrence": 0
+          },
+          {
+            "text": "Geschichte der Schokolade",
+            "occurrence": 0
+          },
+          {
+            "text": "Werbefilme",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.4.1": [
+          {
+            "text": "Tierpark",
+            "occurrence": 0
+          },
+          {
+            "text": "Freiluftzoo",
+            "occurrence": 0
+          },
+          {
+            "text": "Abenteuerspielplatz",
+            "occurrence": 0
+          },
+          {
+            "text": "tierpark",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.5.1": [
+          {
+            "text": "Historische Lokomotiven",
+            "occurrence": 0
+          },
+          {
+            "text": "Bahnmuseum",
+            "occurrence": 0
+          },
+          {
+            "text": "Führungen für Kinder",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.6.1": [
+          {
+            "text": "Wandern im Wallis",
+            "occurrence": 0
+          },
+          {
+            "text": "Klettertouren",
+            "occurrence": 0
+          },
+          {
+            "text": "Bergführern",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.7.1": [
+          {
+            "text": "DAS ASCHENPUTTEL",
+            "occurrence": 0
+          },
+          {
+            "text": "Cinderella",
+            "occurrence": 0
+          },
+          {
+            "text": "Theaterhalle",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.8.1": [
+          {
+            "text": "Flussfahrten",
+            "occurrence": 0
+          },
+          {
+            "text": "Mai bis Sept.",
+            "occurrence": 0
+          },
+          {
+            "text": "Schiffe",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.9.1": [
+          {
+            "text": "TIERWELT",
+            "occurrence": 0
+          },
+          {
+            "text": "Vögel",
+            "occurrence": 0
+          },
+          {
+            "text": "fische",
+            "occurrence": 0
+          },
+          {
+            "text": "Futter und Zubehör",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.10.1": [
+          {
+            "text": "TANZ IMPULSE",
+            "occurrence": 0
+          },
+          {
+            "text": "Schule für zeitgenössischen Tanz",
+            "occurrence": 0
+          },
+          {
+            "text": "klassisches Ballett",
+            "occurrence": 0
+          },
+          {
+            "text": "tanz impulse",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.11.1": [
+          {
+            "text": "Naturfreunde-Hotel",
+            "occurrence": 0
+          },
+          {
+            "text": "Wanderwege in den Bergen",
+            "occurrence": 0
+          },
+          {
+            "text": "Eigener Bahnanschluss",
+            "occurrence": 0
+          },
+          {
+            "text": "NATURFREUNDE-HOTEL",
+            "occurrence": 0
+          }
+        ],
+        "situations.0": [
+          {
+            "text": "Krimis",
+            "occurrence": 0
+          },
+          {
+            "text": "Krimiautorin",
+            "occurrence": 0
+          },
+          {
+            "text": "Vorlesen",
+            "occurrence": 0
+          }
+        ],
+        "situations.1": [
+          {
+            "text": "am Wochenende",
+            "occurrence": 0
+          },
+          {
+            "text": "Boot mieten",
+            "occurrence": 0
+          }
+        ],
+        "situations.2": [
+          {
+            "text": "Hotel in den Bergen",
+            "occurrence": 0
+          },
+          {
+            "text": "mit dem Zug anreisen",
+            "occurrence": 0
+          }
+        ],
+        "situations.3": [
+          {
+            "text": "Märchenvorstellung",
+            "occurrence": 0
+          },
+          {
+            "text": "im Theater",
+            "occurrence": 0
+          }
+        ],
+        "situations.4": [
+          {
+            "text": "angenehmes Hotel",
+            "occurrence": 0
+          },
+          {
+            "text": "Sport treiben",
+            "occurrence": 0
+          }
+        ],
+        "situations.5": [
+          {
+            "text": "Ausflug mit Kindern",
+            "occurrence": 0
+          },
+          {
+            "text": "Tiere",
+            "occurrence": 0
+          }
+        ],
+        "situations.6": [
+          {
+            "text": "im Mai",
+            "occurrence": 0
+          },
+          {
+            "text": "Schiffsfahrt",
+            "occurrence": 0
+          }
+        ],
+        "situations.7": [
+          {
+            "text": "tanzen gehen",
+            "occurrence": 0
+          },
+          {
+            "text": "tolle Disco",
+            "occurrence": 0
+          }
+        ],
+        "situations.8": [
+          {
+            "text": "Eisenbahn",
+            "occurrence": 0
+          },
+          {
+            "text": "am Wochenende",
+            "occurrence": 0
+          },
+          {
+            "text": "etwas Interessantes",
+            "occurrence": 0
+          }
+        ],
+        "situations.9": [
+          {
+            "text": "in den Bergen wandern",
+            "occurrence": 0
+          },
+          {
+            "text": "erfahren Person",
+            "occurrence": 0
+          }
+        ]
+      }
+    },
+    "b1_source_0714f9c35bdebf47ca": {
+      "@live": {
+        "advertisements.0.1": [
+          {
+            "text": "Musikereignis",
+            "occurrence": 0
+          },
+          {
+            "text": "City Halle Winterthur",
+            "occurrence": 0
+          },
+          {
+            "text": "Billett-Telefon-Vorverkauf",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.1.1": [
+          {
+            "text": "Crash-Kurse für Sänger",
+            "occurrence": 0
+          },
+          {
+            "text": "Sprachaufenthalte weltweit",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.2.1": [
+          {
+            "text": "Kammermusikkonzerte",
+            "occurrence": 0
+          },
+          {
+            "text": "Klavier",
+            "occurrence": 0
+          },
+          {
+            "text": "Eintritt frei",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.3.1": [
+          {
+            "text": "Therme Vals",
+            "occurrence": 0
+          },
+          {
+            "text": "gleiten über verschneite Hänge",
+            "occurrence": 0
+          },
+          {
+            "text": "Urgefühl des Badens",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.4.1": [
+          {
+            "text": "Singles reisen gemeinsam",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.5.1": [
+          {
+            "text": "Preiswerte Flüge weltweit",
+            "occurrence": 0
+          },
+          {
+            "text": "TAKE OFF REISEN",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.6.1": [
+          {
+            "text": "Wanderetage in bester Alpenluft",
+            "occurrence": 0
+          },
+          {
+            "text": "Panoramalage",
+            "occurrence": 0
+          },
+          {
+            "text": "Freibad",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.7.1": [
+          {
+            "text": "BAROCKLIEDER",
+            "occurrence": 0
+          },
+          {
+            "text": "Countertenor",
+            "occurrence": 0
+          },
+          {
+            "text": "Konservatorium Zürich",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.8.1": [
+          {
+            "text": "Sprachreisen-Reisebüro",
+            "occurrence": 0
+          },
+          {
+            "text": "Sprachmöglichkeiten",
+            "occurrence": 0
+          },
+          {
+            "text": "Euro-Schüler-Sprachreisen",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.9.1": [
+          {
+            "text": "Singen im Chor",
+            "occurrence": 0
+          },
+          {
+            "text": "Kammerchor",
+            "occurrence": 0
+          },
+          {
+            "text": "a-capella Werken",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.10.1": [
+          {
+            "text": "ALLGÄU",
+            "occurrence": 0
+          },
+          {
+            "text": "Sauna, Solarium & Schwimmbad",
+            "occurrence": 0
+          },
+          {
+            "text": "Hotel Bergblick",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.11.1": [
+          {
+            "text": "Superlearning",
+            "occurrence": 0
+          },
+          {
+            "text": "berufsbegleitende Lernmethode",
+            "occurrence": 0
+          },
+          {
+            "text": "3 mal höheres Tempo",
+            "occurrence": 0
+          }
+        ],
+        "situations.0": [
+          {
+            "text": "in der Schweiz",
+            "occurrence": 0
+          },
+          {
+            "text": "beim Baden erholen",
+            "occurrence": 0
+          }
+        ],
+        "situations.1": [
+          {
+            "text": "klassische Musik",
+            "occurrence": 0
+          },
+          {
+            "text": "Barocklieder",
+            "occurrence": 0
+          },
+          {
+            "text": "Konzert gehen",
+            "occurrence": 0
+          }
+        ],
+        "situations.2": [
+          {
+            "text": "Sohn",
+            "occurrence": 0
+          },
+          {
+            "text": "Fremdsprachenkenntnisse verbessern",
+            "occurrence": 0
+          },
+          {
+            "text": "Sport treiben",
+            "occurrence": 0
+          }
+        ],
+        "situations.3": [
+          {
+            "text": "nicht gerne allein",
+            "occurrence": 0
+          },
+          {
+            "text": "suchen deshalb Reisepartner",
+            "occurrence": 0
+          }
+        ],
+        "situations.4": [
+          {
+            "text": "am Donnerstag Abend",
+            "occurrence": 0
+          },
+          {
+            "text": "Musikveranstaltung besuchen",
+            "occurrence": 0
+          }
+        ],
+        "situations.5": [
+          {
+            "text": "Familie",
+            "occurrence": 0
+          },
+          {
+            "text": "Urlaub am Meer",
+            "occurrence": 0
+          }
+        ],
+        "situations.6": [
+          {
+            "text": "in Zürich",
+            "occurrence": 0
+          },
+          {
+            "text": "möglichst schnell Englisch lernen",
+            "occurrence": 0
+          }
+        ],
+        "situations.7": [
+          {
+            "text": "Besuch von Ihrer Freundin",
+            "occurrence": 0
+          },
+          {
+            "text": "tanzen gehen",
+            "occurrence": 0
+          }
+        ],
+        "situations.8": [
+          {
+            "text": "Freunde im Ausland besuchen",
+            "occurrence": 0
+          },
+          {
+            "text": "Reisebüro",
+            "occurrence": 0
+          }
+        ],
+        "situations.9": [
+          {
+            "text": "sportlich",
+            "occurrence": 0
+          },
+          {
+            "text": "im Sommer",
+            "occurrence": 0
+          },
+          {
+            "text": "in den Bergen wandern gehen",
+            "occurrence": 0
+          }
+        ]
+      }
+    },
+    "b1_source_86c6a8cd8f90102306": {
+      "@live": {
+        "advertisements.1.1": [
+          {
+            "text": "Antik- u. Sammlermarkt",
+            "occurrence": 0
+          },
+          {
+            "text": "Antiquitäten",
+            "occurrence": 0
+          },
+          {
+            "text": "alter Möbel",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.2.1": [
+          {
+            "text": "Defekte Wasserleitungen",
+            "occurrence": 0
+          },
+          {
+            "text": "Wasserschaden",
+            "occurrence": 0
+          },
+          {
+            "text": "Waschmaschinenanschluß",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.3.1": [
+          {
+            "text": "Zeitung",
+            "occurrence": 0
+          },
+          {
+            "text": "Redaktionspraktikanten",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.4.1": [
+          {
+            "text": "neue Heizung",
+            "occurrence": 0
+          },
+          {
+            "text": "THERMOKOMFORT",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.5.1": [
+          {
+            "text": "Lagerverkauf",
+            "occurrence": 0
+          },
+          {
+            "text": "Schallplatten + CDs",
+            "occurrence": 0
+          },
+          {
+            "text": "Comics + Romane",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.6.1": [
+          {
+            "text": "Häuser trocken",
+            "occurrence": 0
+          },
+          {
+            "text": "Nasse Wände",
+            "occurrence": 0
+          },
+          {
+            "text": "feuchte Keller",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.7.1": [
+          {
+            "text": "SCHNEIDERN",
+            "occurrence": 0
+          },
+          {
+            "text": "schneiden, nähen und einsäumen",
+            "occurrence": 0
+          },
+          {
+            "text": "lernen",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.8.1": [
+          {
+            "text": "Pianos und Flügel",
+            "occurrence": 0
+          },
+          {
+            "text": "gebrauchte Klaviere",
+            "occurrence": 0
+          },
+          {
+            "text": "MUSIKHAUS",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.9.1": [
+          {
+            "text": "Telefonmarketing",
+            "occurrence": 0
+          },
+          {
+            "text": "Telefonservice",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.10.1": [
+          {
+            "text": "Saz-Spiel",
+            "occurrence": 0
+          },
+          {
+            "text": "asiatische Saiteninstrument",
+            "occurrence": 0
+          },
+          {
+            "text": "Volkslieder",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.11.1": [
+          {
+            "text": "Waschmaschinen",
+            "occurrence": 0
+          },
+          {
+            "text": "Ausstellung, Beratung, Verkauf",
+            "occurrence": 0
+          }
+        ],
+        "situations.0": [
+          {
+            "text": "neue Waschmaschine",
+            "occurrence": 0
+          }
+        ],
+        "situations.1": [
+          {
+            "text": "Praktikumsplatz",
+            "occurrence": 0
+          },
+          {
+            "text": "bei einer Zeitung",
+            "occurrence": 0
+          }
+        ],
+        "situations.2": [
+          {
+            "text": "neues Musikinstrument",
+            "occurrence": 0
+          },
+          {
+            "text": "spielen lernen",
+            "occurrence": 0
+          }
+        ],
+        "situations.3": [
+          {
+            "text": "Probleme mit dem Wasser",
+            "occurrence": 0
+          },
+          {
+            "text": "Bad und Küche",
+            "occurrence": 0
+          }
+        ],
+        "situations.4": [
+          {
+            "text": "Wohnung ist immer zu kalt",
+            "occurrence": 0
+          }
+        ],
+        "situations.5": [
+          {
+            "text": "Klavierlehrer",
+            "occurrence": 0
+          },
+          {
+            "text": "für Ihre Tochter",
+            "occurrence": 0
+          }
+        ],
+        "situations.6": [
+          {
+            "text": "lernen",
+            "occurrence": 0
+          },
+          {
+            "text": "Kleider selber zu machen",
+            "occurrence": 0
+          }
+        ],
+        "situations.7": [
+          {
+            "text": "Probleme",
+            "occurrence": 0
+          },
+          {
+            "text": "feuchten Wänden",
+            "occurrence": 0
+          }
+        ],
+        "situations.8": [
+          {
+            "text": "schönen, alten Schrank",
+            "occurrence": 0
+          },
+          {
+            "text": "kaufen",
+            "occurrence": 0
+          }
+        ]
+      }
+    },
+    "b1_source_ba6a2a3f070499c538": {
+      "@live": {
+        "advertisements.0.1": [
+          {
+            "text": "Großer Festsaal",
+            "occurrence": 0
+          },
+          {
+            "text": "Bei mitgebrachten Speisen",
+            "occurrence": 0
+          },
+          {
+            "text": "Saalmiete",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.1.1": [
+          {
+            "text": "Privatkindergarten",
+            "occurrence": 0
+          },
+          {
+            "text": "Pädagogisches Top-Team",
+            "occurrence": 0
+          },
+          {
+            "text": "Betreuung",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.2.1": [
+          {
+            "text": "KINO-CENTER",
+            "occurrence": 0
+          },
+          {
+            "text": "Mäusejagd",
+            "occurrence": 0
+          },
+          {
+            "text": "ab 6 Jahren",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.3.1": [
+          {
+            "text": "Partyservice",
+            "occurrence": 0
+          },
+          {
+            "text": "Geburtstag, Hochzeit",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.4.1": [
+          {
+            "text": "Sachbearbeiter(in)",
+            "occurrence": 0
+          },
+          {
+            "text": "Kundendienst",
+            "occurrence": 0
+          },
+          {
+            "text": "Computer-Kenntnissen",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.5.1": [
+          {
+            "text": "Studentin",
+            "occurrence": 0
+          },
+          {
+            "text": "Umgang mit Kindern",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.6.1": [
+          {
+            "text": "KINO UNTER STERNEN",
+            "occurrence": 0
+          },
+          {
+            "text": "OPEN AIR",
+            "occurrence": 0
+          },
+          {
+            "text": "Musical",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.7.1": [
+          {
+            "text": "1-Zimmer-Wohnung",
+            "occurrence": 0
+          },
+          {
+            "text": "Uni-Nähe",
+            "occurrence": 0
+          },
+          {
+            "text": "befristet für 1 Jahr",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.8.1": [
+          {
+            "text": "Studenteneigentum",
+            "occurrence": 0
+          },
+          {
+            "text": "1-Zi-Wohnung",
+            "occurrence": 0
+          },
+          {
+            "text": "KP 50.000 Euro",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.9.1": [
+          {
+            "text": "PC-Kenntnisse",
+            "occurrence": 0
+          },
+          {
+            "text": "berufsorientierte PC-Kurse",
+            "occurrence": 0
+          },
+          {
+            "text": "Abend- und Wochenendkurse",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.10.1": [
+          {
+            "text": "Sommermonate",
+            "occurrence": 0
+          },
+          {
+            "text": "Kartenverkauf und das Buffet",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.11.1": [
+          {
+            "text": "Familie sucht",
+            "occurrence": 0
+          },
+          {
+            "text": "Babysitterin bzw. Kindermädchen",
+            "occurrence": 0
+          },
+          {
+            "text": "Arbeitszeit nach Absprache",
+            "occurrence": 0
+          }
+        ],
+        "situations.0": [
+          {
+            "text": "in Wien Psychologie studieren",
+            "occurrence": 0
+          },
+          {
+            "text": "günstige Mietwohnung",
+            "occurrence": 0
+          }
+        ],
+        "situations.1": [
+          {
+            "text": "am Abend ins Kino",
+            "occurrence": 0
+          },
+          {
+            "text": "verlässliche Person",
+            "occurrence": 0
+          },
+          {
+            "text": "auf Ihr Kind aufpasst",
+            "occurrence": 0
+          }
+        ],
+        "situations.2": [
+          {
+            "text": "Sommerferien",
+            "occurrence": 0
+          },
+          {
+            "text": "Geld dazu verdienen",
+            "occurrence": 0
+          },
+          {
+            "text": "passenden Job",
+            "occurrence": 0
+          }
+        ],
+        "situations.3": [
+          {
+            "text": "Geburtstagfest organisieren",
+            "occurrence": 0
+          },
+          {
+            "text": "Raum",
+            "occurrence": 0
+          },
+          {
+            "text": "Essen und die Getränke",
+            "occurrence": 0
+          },
+          {
+            "text": "selbst kümmern",
+            "occurrence": 0
+          }
+        ],
+        "situations.4": [
+          {
+            "text": "nach Salzburg umziehen",
+            "occurrence": 0
+          },
+          {
+            "text": "Mietwohnung für Sie suchen",
+            "occurrence": 0
+          }
+        ],
+        "situations.5": [
+          {
+            "text": "23 – jährige Freundin",
+            "occurrence": 0
+          },
+          {
+            "text": "Computerkurs abgeschlossen",
+            "occurrence": 0
+          },
+          {
+            "text": "sucht einen Job",
+            "occurrence": 0
+          }
+        ],
+        "situations.6": [
+          {
+            "text": "12 – jährige Sohn",
+            "occurrence": 0
+          },
+          {
+            "text": "Geburtstag Buch über Sterne",
+            "occurrence": 0
+          }
+        ],
+        "situations.7": [
+          {
+            "text": "am Nachmittag ins Kino",
+            "occurrence": 0
+          },
+          {
+            "text": "passenden Film für Kinder",
+            "occurrence": 0
+          }
+        ],
+        "situations.8": [
+          {
+            "text": "ins Kino gehen",
+            "occurrence": 0
+          },
+          {
+            "text": "warmer Sommerabend",
+            "occurrence": 0
+          },
+          {
+            "text": "Vorstellung im Ferien",
+            "occurrence": 0
+          }
+        ],
+        "situations.9": [
+          {
+            "text": "Erzieherin",
+            "occurrence": 0
+          },
+          {
+            "text": "arbeitslos",
+            "occurrence": 0
+          },
+          {
+            "text": "Kindermädchen bei einer Familie",
+            "occurrence": 0
+          }
+        ]
+      }
+    },
+    "b1_source_8dbf03e3d2f448f207": {
+      "@live": {
+        "advertisements.0.1": [
+          {
+            "text": "Besuch kommt",
+            "occurrence": 0
+          },
+          {
+            "text": "Doppeltbett-Couch",
+            "occurrence": 0
+          },
+          {
+            "text": "ausklappbar",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.1.1": [
+          {
+            "text": "Wohntextilien",
+            "occurrence": 0
+          },
+          {
+            "text": "Bettwäsche",
+            "occurrence": 0
+          },
+          {
+            "text": "Kissen",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.2.1": [
+          {
+            "text": "Doppelstöckiges Kinderbett",
+            "occurrence": 0
+          },
+          {
+            "text": "halben Preis abzugeben",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.3.1": [
+          {
+            "text": "Tankstelle",
+            "occurrence": 0
+          },
+          {
+            "text": "Aushilfskräfte",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.4.1": [
+          {
+            "text": "Sonderpreis",
+            "occurrence": 0
+          },
+          {
+            "text": "1 Woche Vollpension",
+            "occurrence": 0
+          },
+          {
+            "text": "Wander- und Fahrradwege",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.5.1": [
+          {
+            "text": "Urlaub auf dem Bauernhof",
+            "occurrence": 0
+          },
+          {
+            "text": "Kinderermäßigung",
+            "occurrence": 0
+          },
+          {
+            "text": "Tägliche Aktivitäten",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.6.1": [
+          {
+            "text": "Ferienwhg",
+            "occurrence": 0
+          },
+          {
+            "text": "direktem Zugang zum Strand.",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.7.1": [
+          {
+            "text": "Jugendcamp",
+            "occurrence": 0
+          },
+          {
+            "text": "Ostseestrand",
+            "occurrence": 0
+          },
+          {
+            "text": "Sport- und Freizeitprogramm",
+            "occurrence": 0
+          },
+          {
+            "text": "jugendcamp",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.8.1": [
+          {
+            "text": "Kieferhochbett",
+            "occurrence": 0
+          },
+          {
+            "text": "Rutsche",
+            "occurrence": 0
+          },
+          {
+            "text": "Verkaufspreis jetzt 300 €",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.9.1": [
+          {
+            "text": "Mit dem Rad",
+            "occurrence": 0
+          },
+          {
+            "text": "ausgearbeiteten Vorschlägen",
+            "occurrence": 0
+          },
+          {
+            "text": "Rücktransport möglich",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.10.1": [
+          {
+            "text": "Restaurant",
+            "occurrence": 0
+          },
+          {
+            "text": "sucht",
+            "occurrence": 0
+          },
+          {
+            "text": "Kellner/in",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.11.1": [
+          {
+            "text": "gebrauchte Fahrräder",
+            "occurrence": 0
+          },
+          {
+            "text": "Werkstatt",
+            "occurrence": 0
+          },
+          {
+            "text": "Reparaturdienst",
+            "occurrence": 0
+          }
+        ],
+        "situations.0": [
+          {
+            "text": "beiden Kinder",
+            "occurrence": 0
+          },
+          {
+            "text": "neue Betten",
+            "occurrence": 0
+          },
+          {
+            "text": "höchstens 200 Euro ausgeben",
+            "occurrence": 0
+          }
+        ],
+        "situations.1": [
+          {
+            "text": "Probleme mit dem Rücken",
+            "occurrence": 0
+          },
+          {
+            "text": "Gesundheitsbett",
+            "occurrence": 0
+          }
+        ],
+        "situations.2": [
+          {
+            "text": "schönes Sofa",
+            "occurrence": 0
+          },
+          {
+            "text": "als Gästebett benutzen",
+            "occurrence": 0
+          }
+        ],
+        "situations.3": [
+          {
+            "text": "Vor Ihre Urlaubsreise",
+            "occurrence": 0
+          },
+          {
+            "text": "Fahrrad überprüfen lassen",
+            "occurrence": 0
+          }
+        ],
+        "situations.4": [
+          {
+            "text": "organisierte Radtour",
+            "occurrence": 0
+          },
+          {
+            "text": "geeignetes Angebot",
+            "occurrence": 0
+          }
+        ],
+        "situations.5": [
+          {
+            "text": "Woche Urlaub",
+            "occurrence": 0
+          },
+          {
+            "text": "Ferienort am Meer",
+            "occurrence": 0
+          }
+        ],
+        "situations.6": [
+          {
+            "text": "drei Vormittage pro Woche",
+            "occurrence": 0
+          },
+          {
+            "text": "Stelle als Küchenhilfe",
+            "occurrence": 0
+          }
+        ],
+        "situations.7": [
+          {
+            "text": "leichte Arbeit für abends",
+            "occurrence": 0
+          },
+          {
+            "text": "Geld dazuzuverdienen",
+            "occurrence": 0
+          }
+        ],
+        "situations.8": [
+          {
+            "text": "als Bedienung",
+            "occurrence": 0
+          },
+          {
+            "text": "Gaststätte arbeiten",
+            "occurrence": 0
+          }
+        ],
+        "situations.9": [
+          {
+            "text": "Familienurlaub machen",
+            "occurrence": 0
+          },
+          {
+            "text": "Kinderprogramm",
+            "occurrence": 0
+          }
+        ]
+      }
+    },
+    "b1_source_7d4b098c883331765e": {
+      "@live": {
+        "advertisements.0.1": [
+          {
+            "text": "PRAKTIKANT",
+            "occurrence": 0
+          },
+          {
+            "text": "Medien- und Veranstaltungstechnik",
+            "occurrence": 0
+          },
+          {
+            "text": "bezahlt",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.1.1": [
+          {
+            "text": "eu",
+            "occurrence": 0
+          },
+          {
+            "text": "Arbeitsmarkt",
+            "occurrence": 0
+          },
+          {
+            "text": "THEMENABEND",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.2.1": [
+          {
+            "text": "Kundenbefragungen",
+            "occurrence": 0
+          },
+          {
+            "text": "Fremdsprachenkenntnisse",
+            "occurrence": 0
+          },
+          {
+            "text": "DB",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.3.1": [
+          {
+            "text": "Tatort",
+            "occurrence": 0
+          },
+          {
+            "text": "gebürtige Schweizerin",
+            "occurrence": 0
+          },
+          {
+            "text": "Rolle",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.4.1": [
+          {
+            "text": "Halbtags­tätigkeit",
+            "occurrence": 0
+          },
+          {
+            "text": "Empfang",
+            "occurrence": 0
+          },
+          {
+            "text": "Kundenbetreuung",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.5.1": [
+          {
+            "text": "Diskussionsrunde",
+            "occurrence": 0
+          },
+          {
+            "text": "Öko-Diktatur",
+            "occurrence": 0
+          },
+          {
+            "text": "retten wir die Umwelt",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.6.1": [
+          {
+            "text": "Hotelbetriebe",
+            "occurrence": 0
+          },
+          {
+            "text": "gerade ausgelernt",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.7.1": [
+          {
+            "text": "Studenten",
+            "occurrence": 0
+          },
+          {
+            "text": "Nachhilfe",
+            "occurrence": 0
+          },
+          {
+            "text": "zeitarbeit",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.8.1": [
+          {
+            "text": "Reportagen",
+            "occurrence": 0
+          },
+          {
+            "text": "neuen Regierung",
+            "occurrence": 0
+          },
+          {
+            "text": "Zukunft Deutschlands",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.9.1": [
+          {
+            "text": "Max Frisch",
+            "occurrence": 0
+          },
+          {
+            "text": "Hessischer Rundfunk",
+            "occurrence": 0
+          },
+          {
+            "text": "Theater",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.10.1": [
+          {
+            "text": "Radio Wien",
+            "occurrence": 0
+          },
+          {
+            "text": "Architekten",
+            "occurrence": 0
+          },
+          {
+            "text": "Metropolen",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.11.1": [
+          {
+            "text": "Werbung",
+            "occurrence": 0
+          },
+          {
+            "text": "Team",
+            "occurrence": 0
+          },
+          {
+            "text": "Aufstiegsmöglichkeiten",
+            "occurrence": 0
+          },
+          {
+            "text": "werbung",
+            "occurrence": 0
+          }
+        ],
+        "situations.0": [
+          {
+            "text": "Schweizer Schauspielerin",
+            "occurrence": 0
+          },
+          {
+            "text": "Film sehen",
+            "occurrence": 0
+          }
+        ],
+        "situations.1": [
+          {
+            "text": "Ausbildung beendet",
+            "occurrence": 0
+          },
+          {
+            "text": "Stelle an der Rezeption",
+            "occurrence": 0
+          }
+        ],
+        "situations.2": [
+          {
+            "text": "Umweltschutz",
+            "occurrence": 0
+          },
+          {
+            "text": "passende Sendung",
+            "occurrence": 0
+          }
+        ],
+        "situations.3": [
+          {
+            "text": "Institut für Film und Bild",
+            "occurrence": 0
+          },
+          {
+            "text": "Praktikumsplatz",
+            "occurrence": 0
+          }
+        ],
+        "situations.4": [
+          {
+            "text": "Fernsehen",
+            "occurrence": 0
+          },
+          {
+            "text": "politische Entwicklung",
+            "occurrence": 0
+          },
+          {
+            "text": "informieren",
+            "occurrence": 0
+          }
+        ],
+        "situations.5": [
+          {
+            "text": "Großstädte",
+            "occurrence": 0
+          },
+          {
+            "text": "Entwicklung",
+            "occurrence": 0
+          },
+          {
+            "text": "Sendung im Rundfunk",
+            "occurrence": 0
+          }
+        ],
+        "situations.6": [
+          {
+            "text": "Deutschen Bahn",
+            "occurrence": 0
+          },
+          {
+            "text": "Ausbildung machen",
+            "occurrence": 0
+          }
+        ],
+        "situations.7": [
+          {
+            "text": "politisches Theater",
+            "occurrence": 0
+          },
+          {
+            "text": "am Wochenende",
+            "occurrence": 0
+          }
+        ],
+        "situations.8": [
+          {
+            "text": "mit anderen zusammen",
+            "occurrence": 0
+          },
+          {
+            "text": "Werbefirma",
+            "occurrence": 0
+          }
+        ],
+        "situations.9": [
+          {
+            "text": "Arbeiten in Europa",
+            "occurrence": 0
+          }
+        ]
+      }
+    },
+    "b1_source_2188e5da7f063d3f47": {
+      "@live": {
+        "advertisements.0.1": [
+          {
+            "text": "Koch",
+            "occurrence": 0
+          },
+          {
+            "text": "Küchenhelfer",
+            "occurrence": 0
+          },
+          {
+            "text": "Wohnen im Haus möglich",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.1.1": [
+          {
+            "text": "Juli und August",
+            "occurrence": 0
+          },
+          {
+            "text": "REISELEITER",
+            "occurrence": 0
+          },
+          {
+            "text": "BUSREISEN",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.2.1": [
+          {
+            "text": "FILMVORFÜHRER",
+            "occurrence": 0
+          },
+          {
+            "text": "Filmkunstkino",
+            "occurrence": 0
+          },
+          {
+            "text": "gesucht",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.3.1": [
+          {
+            "text": "Verkauf",
+            "occurrence": 0
+          },
+          {
+            "text": "Natur-Spielwaren",
+            "occurrence": 0
+          },
+          {
+            "text": "verkauf",
+            "occurrence": 0
+          },
+          {
+            "text": "nebenberufliche Tätigkeit",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.4.1": [
+          {
+            "text": "Seniorentreff",
+            "occurrence": 0
+          },
+          {
+            "text": "Vortrag",
+            "occurrence": 0
+          },
+          {
+            "text": "Disko",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.5.1": [
+          {
+            "text": "TANZLEHRER",
+            "occurrence": 0
+          },
+          {
+            "text": "Erfahrung",
+            "occurrence": 0
+          },
+          {
+            "text": "Anfänger­kursen",
+            "occurrence": 0
+          },
+          {
+            "text": "erfahrung",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.6.1": [
+          {
+            "text": "GESCHÄFTSFÜHRER",
+            "occurrence": 0
+          },
+          {
+            "text": "RESTAURANT-FACHMANN",
+            "occurrence": 0
+          },
+          {
+            "text": "Verantwortungsbewusstsein",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.7.1": [
+          {
+            "text": "Spielfilme aus Nordafrika",
+            "occurrence": 0
+          },
+          {
+            "text": "Algerien",
+            "occurrence": 0
+          },
+          {
+            "text": "Marokko",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.8.1": [
+          {
+            "text": "Startfotografin",
+            "occurrence": 0
+          },
+          {
+            "text": "geöffnet",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.9.1": [
+          {
+            "text": "ägyptische Schriftsteller",
+            "occurrence": 0
+          },
+          {
+            "text": "Roman",
+            "occurrence": 0
+          },
+          {
+            "text": "Frauen",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.10.1": [
+          {
+            "text": "freie Plätze",
+            "occurrence": 0
+          },
+          {
+            "text": "Drei- bis Vierjährige",
+            "occurrence": 0
+          },
+          {
+            "text": "Kindergarten",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.11.1": [
+          {
+            "text": "Walzer",
+            "occurrence": 0
+          },
+          {
+            "text": "Tango",
+            "occurrence": 0
+          },
+          {
+            "text": "Anfänger- und Auffrischungskurse",
+            "occurrence": 0
+          }
+        ],
+        "situations.0": [
+          {
+            "text": "Student",
+            "occurrence": 0
+          },
+          {
+            "text": "Geld verdienen",
+            "occurrence": 0
+          },
+          {
+            "text": "reisen gern",
+            "occurrence": 0
+          }
+        ],
+        "situations.1": [
+          {
+            "text": "Literatur",
+            "occurrence": 0
+          },
+          {
+            "text": "arabischen Ländern",
+            "occurrence": 0
+          }
+        ],
+        "situations.2": [
+          {
+            "text": "Kino arbeiten",
+            "occurrence": 0
+          }
+        ],
+        "situations.3": [
+          {
+            "text": "Restaurant arbeiten",
+            "occurrence": 0
+          },
+          {
+            "text": "wohnen",
+            "occurrence": 0
+          }
+        ],
+        "situations.4": [
+          {
+            "text": "Kindergartenplatz",
+            "occurrence": 0
+          },
+          {
+            "text": "kleinen Sohn",
+            "occurrence": 0
+          }
+        ],
+        "situations.5": [
+          {
+            "text": "nächsten Wochenende",
+            "occurrence": 0
+          },
+          {
+            "text": "Diskothek",
+            "occurrence": 0
+          }
+        ],
+        "situations.6": [
+          {
+            "text": "tanzen lernen",
+            "occurrence": 0
+          }
+        ],
+        "situations.7": [
+          {
+            "text": "Berufserfahrung",
+            "occurrence": 0
+          },
+          {
+            "text": "Gaststätten",
+            "occurrence": 0
+          },
+          {
+            "text": "Restaurant leiten",
+            "occurrence": 0
+          }
+        ],
+        "situations.8": [
+          {
+            "text": "Filme",
+            "occurrence": 0
+          },
+          {
+            "text": "afrikanischen Ländern",
+            "occurrence": 0
+          }
+        ],
+        "situations.9": [
+          {
+            "text": "Fotografiekurs",
+            "occurrence": 0
+          },
+          {
+            "text": "abends",
+            "occurrence": 0
+          }
+        ]
+      }
+    },
+    "b1_source_ba541b06070f7de3b1": {
+      "@live": {
+        "advertisements.0.1": [
+          {
+            "text": "Ausstellung",
+            "occurrence": 0
+          },
+          {
+            "text": "Märchen Mythen",
+            "occurrence": 0
+          },
+          {
+            "text": "Künstlerinnen",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.1.1": [
+          {
+            "text": "Tennishalle",
+            "occurrence": 0
+          },
+          {
+            "text": "Schwimmbad",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.2.1": [
+          {
+            "text": "BUCHHANDLUNG",
+            "occurrence": 0
+          },
+          {
+            "text": "Krimiautorin",
+            "occurrence": 0
+          },
+          {
+            "text": "liest",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.3.1": [
+          {
+            "text": "Ausstellung",
+            "occurrence": 0
+          },
+          {
+            "text": "Geschichte der Schokolade",
+            "occurrence": 0
+          },
+          {
+            "text": "Werbefilme",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.4.1": [
+          {
+            "text": "Tierpark",
+            "occurrence": 0
+          },
+          {
+            "text": "Abenteuerspielplatz",
+            "occurrence": 0
+          },
+          {
+            "text": "tierpark",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.5.1": [
+          {
+            "text": "Historische Lokomotiven",
+            "occurrence": 0
+          },
+          {
+            "text": "Bahnmuseum",
+            "occurrence": 0
+          },
+          {
+            "text": "Führungen für Kinder",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.6.1": [
+          {
+            "text": "Wandern im Wallis",
+            "occurrence": 0
+          },
+          {
+            "text": "Klettertouren",
+            "occurrence": 0
+          },
+          {
+            "text": "Bergführern",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.7.1": [
+          {
+            "text": "DAS ASCHENPUTTEL",
+            "occurrence": 0
+          },
+          {
+            "text": "Cinderella",
+            "occurrence": 0
+          },
+          {
+            "text": "Theaterhalle",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.8.1": [
+          {
+            "text": "Flussfahrten",
+            "occurrence": 0
+          },
+          {
+            "text": "Mai bis Sept.",
+            "occurrence": 0
+          },
+          {
+            "text": "Schiffe",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.9.1": [
+          {
+            "text": "TIERWELT",
+            "occurrence": 0
+          },
+          {
+            "text": "Vögel",
+            "occurrence": 0
+          },
+          {
+            "text": "fische",
+            "occurrence": 0
+          },
+          {
+            "text": "Futter und Zubehör",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.10.1": [
+          {
+            "text": "TANZ IMPULSE",
+            "occurrence": 0
+          },
+          {
+            "text": "Schule für zeitgenössischen Tanz",
+            "occurrence": 0
+          },
+          {
+            "text": "klassisches Ballett",
+            "occurrence": 0
+          },
+          {
+            "text": "tanz impulse",
+            "occurrence": 0
+          }
+        ],
+        "advertisements.11.1": [
+          {
+            "text": "Naturfreunde-Hotel",
+            "occurrence": 0
+          },
+          {
+            "text": "Wanderwege in den Bergen",
+            "occurrence": 0
+          },
+          {
+            "text": "Eigener Bahnanschluss",
+            "occurrence": 0
+          },
+          {
+            "text": "NATURFREUNDE-HOTEL",
+            "occurrence": 0
+          }
+        ],
+        "situations.0": [
+          {
+            "text": "Krimis",
+            "occurrence": 0
+          },
+          {
+            "text": "Krimiautorin",
+            "occurrence": 0
+          },
+          {
+            "text": "Vorlesen",
+            "occurrence": 0
+          }
+        ],
+        "situations.1": [
+          {
+            "text": "am Wochenende",
+            "occurrence": 0
+          },
+          {
+            "text": "Boot mieten",
+            "occurrence": 0
+          }
+        ],
+        "situations.2": [
+          {
+            "text": "Hotel in den Bergen",
+            "occurrence": 0
+          },
+          {
+            "text": "mit dem Zug anreisen",
+            "occurrence": 0
+          }
+        ],
+        "situations.3": [
+          {
+            "text": "Märchenvorstellung",
+            "occurrence": 0
+          },
+          {
+            "text": "im Theater",
+            "occurrence": 0
+          }
+        ],
+        "situations.4": [
+          {
+            "text": "angenehmes Hotel",
+            "occurrence": 0
+          },
+          {
+            "text": "Sport treiben",
+            "occurrence": 0
+          }
+        ],
+        "situations.5": [
+          {
+            "text": "Ausflug mit Kindern",
+            "occurrence": 0
+          },
+          {
+            "text": "Tiere",
+            "occurrence": 0
+          }
+        ],
+        "situations.6": [
+          {
+            "text": "im Mai",
+            "occurrence": 0
+          },
+          {
+            "text": "Schiffsfahrt",
+            "occurrence": 0
+          }
+        ],
+        "situations.7": [
+          {
+            "text": "tanzen gehen",
+            "occurrence": 0
+          },
+          {
+            "text": "tolle Disco",
+            "occurrence": 0
+          }
+        ],
+        "situations.8": [
+          {
+            "text": "Eisenbahn",
+            "occurrence": 0
+          },
+          {
+            "text": "am Wochenende",
+            "occurrence": 0
+          },
+          {
+            "text": "etwas Interessantes",
+            "occurrence": 0
+          }
+        ],
+        "situations.9": [
+          {
+            "text": "in den Bergen wandern",
+            "occurrence": 0
+          },
+          {
+            "text": "erfahren Person",
+            "occurrence": 0
+          }
+        ]
+      }
+    }
+  }
+}
