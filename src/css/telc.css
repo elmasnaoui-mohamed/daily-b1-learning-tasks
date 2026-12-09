@@ -2205,19 +2205,64 @@ body.is-telc-view>main {
 
 @media (max-width: 960px) {
   .is-telc-view .header-inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 6px 10px;
+    position: relative;
+    display: flex;
+    gap: 10px;
   }
 
   .is-telc-view .header-actions {
-    display: contents;
+    display: flex;
+    max-width: none;
+    overflow: visible;
   }
 
   .is-telc-view .telc-header-nav {
-    grid-column: 1 / -1;
-    flex-wrap: wrap;
-    padding-block-end: 4px;
+    position: absolute;
+    z-index: 21;
+    top: calc(100% + 8px);
+    inset-inline-end: 0;
+    display: none;
+    min-width: 190px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    padding: 8px;
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    background: var(--color-surface-elevated);
+    box-shadow: 0 12px 32px var(--color-shadow);
+  }
+
+  .is-telc-view .telc-header-nav.is-open {
+    display: flex;
+  }
+
+  .is-telc-view .telc-header-nav a {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .is-telc-view .telc-header-nav--landing {
+    position: static;
+    display: flex;
+    min-width: 0;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .is-telc-view .telc-header-nav--landing a {
+    width: auto;
+    justify-content: center;
+  }
+
+  .is-telc-view .telc-menu-toggle {
+    display: inline-flex;
   }
 }
 

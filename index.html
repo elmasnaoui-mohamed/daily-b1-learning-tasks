@@ -48,7 +48,7 @@
             <circle cx="12" cy="12" r="9" />
             <path d="M9.7 9a2.4 2.4 0 1 1 4.1 1.7c-1.1 1.1-1.8 1.3-1.8 3m0 3v.1" />
           </svg>
-          <span class="extension-download__label">Arabdict Translator Extension</span>
+          <span class="extension-download__label">Arabdict Extension</span>
           <span class="extension-download__short" aria-hidden="true">الإضافة</span>
         </button>
         <a class="telc-link" id="telcEntryLink" href="#/telc" aria-label="التحضير لامتحان TELC">
@@ -59,6 +59,12 @@
           <span class="telc-link__label">التحضير لـ TELC</span>
           <span class="telc-link__short" aria-hidden="true">TELC</span>
         </a>
+        <button class="telc-menu-toggle" id="telcMenuToggle" type="button" aria-controls="telcHeaderNav"
+          aria-expanded="false" aria-label="فتح قائمة التنقل" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
         <nav class="telc-header-nav" id="telcHeaderNav" aria-label="التنقل في استوديو TELC" hidden></nav>
       </div>
     </div>
@@ -66,7 +72,7 @@
 
   <dialog class="extension-guide" id="extensionGuideDialog" aria-labelledby="extensionGuideTitle">
     <header class="extension-guide__header">
-      <span class="eyebrow extension-guide__eyebrow">Arabdict Translator Extension</span>
+      <span class="eyebrow extension-guide__eyebrow">Arabdict Extension</span>
       <form method="dialog">
         <button class="extension-guide__close" type="submit" aria-label="إغلاق نافذة شرح الإضافة">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -94,7 +100,8 @@
       <ol class="extension-guide__steps">
         <li class="extension-guide__step">
           <h3><span class="extension-guide__number" aria-hidden="true">1</span> نزّل الملف وفكّ ضغطه</h3>
-          <p>نزّل الملف، ثم فكّ ضغط <bdi dir="ltr"><code>arabdict-dark-translator.zip</code></bdi>. احتفظ بالمجلد الناتج على جهازك.
+          <p>نزّل الملف، ثم فكّ ضغط <bdi dir="ltr"><code>arabdict-dark-translator.zip</code></bdi>. احتفظ بالمجلد الناتج
+            على جهازك.
           </p>
           <svg class="extension-guide__illustration" viewBox="0 0 240 110" aria-hidden="true" focusable="false">
             <rect x="31" y="12" width="72" height="82" rx="12" fill="#202a40" stroke="#3b4667" />
@@ -320,11 +327,6 @@
             <button class="button button--quiet" id="resetFiltersButton" type="reset">إعادة الضبط</button>
           </form>
 
-          <details class="lesson-collection" id="b2Collection" hidden>
-            <summary id="b2CollectionTitle"></summary>
-            <p><a id="b2CollectionSource" target="_blank" rel="noopener noreferrer">فتح قائمة التشغيل في YouTube</a></p>
-            <div class="lesson-grid" id="b2CollectionGrid"></div>
-          </details>
           <div class="lesson-grid" id="lessonGrid"></div>
           <div class="empty-state" id="emptyState" hidden>
             <span aria-hidden="true">⌕</span>
@@ -341,7 +343,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>خطة عملية لتعلّم الألمانية خطوة بخطوة <span aria-hidden="true">•</span> © <bdi>Deutsch mit Rinkute</bdi></p>
+    <p>خطة عملية لتعلّم الألمانية خطوة بخطوة <span aria-hidden="true">•</span> <bdi>Mit ❤️ von Rinkute</bdi></p>
   </footer>
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
   <button type="button" class="back-to-top" id="backToTopButton" aria-label="العودة إلى أعلى الصفحة"

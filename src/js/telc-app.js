@@ -69,10 +69,11 @@ const PUBLIC_MODULES = new Set(PUBLIC_AREAS.flatMap(([, area]) => area.modules))
 const dataCache = new Map();
 const keywordEvidenceRequests = new Map();
 
-export function createTelcApp({ root, headerRoot, entryLink, showToast = () => { } }) {
+export function createTelcApp({ root, headerRoot, entryLink, menuToggle, showToast = () => { } }) {
   const state = readState();
   let renderToken = 0;
   let activeRoute = null;
+  let menuOpen = false;
   const confirmationDialog = createConfirmationDialog();
 
   root.addEventListener("change", handleChange);
@@ -87,6 +88,21 @@ export function createTelcApp({ root, headerRoot, entryLink, showToast = () => {
   root.addEventListener("focusin", handleVocabularyFocusIn);
   root.addEventListener("focusout", handleVocabularyFocusOut);
   document.addEventListener("click", handleDocumentClick);
+  menuToggle?.addEventListener("click", () => setMenuOpen(!menuOpen));
+  headerRoot?.addEventListener("click", (event) => {
+    if (event.target instanceof Element && event.target.closest("a")) setMenuOpen(false);
+  });
+  document.addEventListener("click", (event) => {
+    if (menuOpen && event.target instanceof Node && !headerRoot?.parentElement?.contains(event.target)) {
+      setMenuOpen(false);
+    }
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menuOpen) {
+      setMenuOpen(false);
+      menuToggle?.focus();
+    }
+  });
 
   async function render(route) {
     const sameExercise = route.exercise != null && ["level", "area", "module", "exercise", "variant"]
@@ -930,6 +946,9 @@ export function createTelcApp({ root, headerRoot, entryLink, showToast = () => {
     if (!headerRoot) return;
     headerRoot.hidden = false;
     const level = route.level;
+    headerRoot.classList.toggle("telc-header-nav--landing", !level);
+    if (menuToggle) menuToggle.hidden = !level;
+    setMenuOpen(false);
     const session = level ? state.simulations[level] : null;
     const showTimer = session && (route.area === "simulation" || isSimulationExercise(route, session));
     headerRoot.innerHTML = [
@@ -946,9 +965,19 @@ export function createTelcApp({ root, headerRoot, entryLink, showToast = () => {
     confirmationDialog.close(false);
     if (entryLink) entryLink.hidden = false;
     if (headerRoot) {
+      setMenuOpen(false);
       headerRoot.hidden = true;
+      headerRoot.classList.remove("telc-header-nav--landing");
       headerRoot.innerHTML = "";
     }
+    if (menuToggle) menuToggle.hidden = true;
+  }
+
+  function setMenuOpen(open) {
+    menuOpen = open;
+    headerRoot?.classList.toggle("is-open", open);
+    menuToggle?.setAttribute("aria-expanded", String(open));
+    menuToggle?.setAttribute("aria-label", open ? "إغلاق قائمة التنقل" : "فتح قائمة التنقل");
   }
 
   function updateSimulationTimers() {

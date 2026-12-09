@@ -9,14 +9,6 @@ import {
 import { createProgressStore } from "./src/js/progress-store.js";
 import { loadLevelDocumentation } from "./src/js/documentation-data.js";
 import { createTelcApp } from "./src/js/telc-app.js";
-import b2Playlist from "./src/data/b2Playlist.json" with { type: "json" };
-
-const b2LessonsByVideoId = new Map(COURSE_LEVELS.B2.lessons.map((lesson) => [
-  new URL(lesson.url, location.href).searchParams.get("v"), lesson,
-]));
-const b2VideosByLessonId = new Map(b2Playlist.videos.map((video) => [
-  b2LessonsByVideoId.get(video.id)?.id, video,
-]));
 
 const BACK_TO_TOP_THRESHOLD = 500;
 const BACK_TO_TOP_COLLISION_SELECTOR = "a, button:not(#backToTopButton), input, select, textarea, .site-footer p";
@@ -43,6 +35,7 @@ const elements = {
   telcView: document.querySelector("#telcView"),
   telcEntryLink: document.querySelector("#telcEntryLink"),
   telcHeaderNav: document.querySelector("#telcHeaderNav"),
+  telcMenuToggle: document.querySelector("#telcMenuToggle"),
   extensionGuideOpenButton: document.querySelector("#extensionGuideOpenButton"),
   extensionGuideDialog: document.querySelector("#extensionGuideDialog"),
   continueButton: document.querySelector("#continueButton"),
@@ -82,6 +75,7 @@ function bootstrap() {
       root: elements.telcView,
       headerRoot: elements.telcHeaderNav,
       entryLink: elements.telcEntryLink,
+      menuToggle: elements.telcMenuToggle,
       showToast,
     });
     bindEvents();
@@ -512,16 +506,6 @@ function closeCustomSelect(root, restoreFocus = false) {
 
 function renderLessonList() {
   const level = COURSE_LEVELS[state.activeLevel];
-  const collection = document.querySelector("#b2Collection");
-  collection.hidden = state.activeLevel !== "B2";
-  if (!collection.hidden) {
-    document.querySelector("#b2CollectionTitle").textContent = `${b2Playlist.title} (${b2Playlist.videos.length})`;
-    document.querySelector("#b2CollectionSource").href = b2Playlist.url;
-    document.querySelector("#b2CollectionGrid").innerHTML = b2Playlist.videos.flatMap((video) => {
-      const lesson = b2LessonsByVideoId.get(video.id);
-      return lesson ? [createLessonCard({ ...lesson, title: video.title }, lesson.id - 1)] : [];
-    }).join("");
-  }
   const filters = currentFilters();
   const search = normalizeForSearch(filters.search);
   const lessons = level.lessons.filter((lesson) => {
@@ -588,7 +572,6 @@ function renderLessonDetail(levelKey, lessonId) {
   elements.telcView.hidden = true;
   document.body.classList.remove("is-telc-view");
   document.title = `${lesson.title} | ${levelKey} | Deutsch mit Rinkute`;
-  const sourceVideo = levelKey === "B2" ? b2VideosByLessonId.get(lesson.id) : null;
 
   elements.lessonView.innerHTML = `
     <header class="lesson-header">
@@ -614,12 +597,6 @@ function renderLessonDetail(levelKey, lessonId) {
       ? `<div class="video-frame"><iframe src="${escapeAttribute(embedUrl)}" title="فيديو: ${escapeAttribute(lesson.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>`
       : '<div class="video-fallback"><p>تعذّر تضمين هذا الفيديو.</p><a class="button button--secondary" href="' + escapeAttribute(lesson.url) + '" target="_blank" rel="noopener noreferrer">مشاهدة الفيديو</a></div>'}
           </section>
-
-          ${sourceVideo ? `<details class="video-card">
-            <summary>معلومات الفيديو <bdi>${Math.floor(sourceVideo.durationSeconds / 60)}:${String(sourceVideo.durationSeconds % 60).padStart(2, "0")}</bdi></summary>
-            <p dir="auto">${escapeHtml(sourceVideo.title)}</p>
-            ${sourceVideo.description ? `<p dir="auto" style="white-space: pre-line; overflow-wrap: anywhere">${escapeHtml(sourceVideo.description)}</p>` : ""}
-          </details>` : ""}
 
           <section class="learning-grid" aria-label="أهداف الدرس">
             <article><h2>ما ستتعلّمه</h2><p>${escapeHtml(lesson.what_you_learn)}</p></article>
